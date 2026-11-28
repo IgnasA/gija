@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run docs:check   # docs must match the code
+      - run: npm test             # includes the grader meta-eval
+      - run: npm run eval -- --fixtures evals/fixtures
+
+  # Real model evals cost money: run them on demand or when docs/tools change.
+  evals:
+    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-evals')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - run: npm run eval -- --trials 3 --judge --label "PR ${{ github.event.pull_request.number }}"
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-results, path: evals/results }

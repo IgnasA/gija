@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "@gija/tokens": ["./packages/tokens/src/index.ts"],
+      "@gija/ui": ["./packages/ui/src/index.ts"],
+      "@gija/ui/meta": ["./packages/ui/src/meta.ts"],
+      "@gija/docs": ["./packages/docs/src/index.ts"],
+      "@gija/lint": ["./packages/lint/src/index.ts"]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+# Button
+
+Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+
+```tsx
+import { Button } from "@gija/ui";
+```
+
+## When to use
+- Submitting forms, confirming dialogs, starting a flow (Buy now, Make an offer, Upload).
+
+## When not to use
+- Do not use raw <button> elements. **Instead:** Use Button; it handles focus rings, loading and disabled states.
+- Do not use Button for navigation to another page. **Instead:** Use an <a> link styled with Text tone="brand" until a Link component exists.
+- Do not place two primary buttons side by side. **Instead:** Pair one primary with one secondary or ghost.
+
+## Composition
+- Group buttons in a Stack direction="row" gap={2}; the primary action goes last (rightmost).
+- In modal footers and mobile CTAs use fullWidth.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "ghost" \| "critical"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. |
+| `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
+| `fullWidth` | `boolean` | no | `false` | Stretch to the container width (mobile CTAs, modal footers). |
+| `loading` | `boolean` | no | `false` | Shows a spinner, sets aria-busy and blocks clicks. |
+| `iconStart` | `ReactNode` | no |  | Decorative icon before the label. |
+| `children` | `ReactNode` | yes |  |  |
+
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style">`.
+
+## Accessibility
+- Label must describe the action ("Buy now", not "Click here").
+- Icon-only buttons are not supported yet; always include a text label.
+- Use `loading` instead of disabling during async work so screen readers announce busy state.
+
+## Examples
+### Primary + secondary pair
+```tsx
+<Stack direction="row" gap={2} justify="end">
+  <Button variant="secondary">Make an offer</Button>
+  <Button>Buy now</Button>
+</Stack>
+```
+
+### Async submit
+```tsx
+<Button type="submit" loading={isSaving} fullWidth>Upload item</Button>
+```
+
+Related: Modal, Stack

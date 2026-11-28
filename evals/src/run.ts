@@ -1,0 +1,141 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { buildManifest } from "@gija/docs";
+import { conditions } from "./conditions.ts";
+import { closeMcp, generate } from "./generate.ts";
+import { gradeA11y, gradeLint, gradeRender, gradeRequirements, gradeTypecheck, gradeVisual, overall, renderToHtml, screenshot } from "./graders.ts";
+import { markdownReport, summarise } from "./report.ts";
+import type { Generation, GradeResult, RunFile, SampleResult, Task } from "./types.ts";
+
+const HELP = `Usage: npm run eval -- [options]
+
+  --conditions a,b     Conditions to run (default: ${Object.keys(conditions).join(",")})
+  --tasks a,b          Task ids (default: all in evals/tasks/tasks.json)
+  --trials N           Samples per task × condition (default 1; use 3+ before trusting a delta)
+  --model ID           Generation model (default: $EVAL_MODEL or claude-sonnet-5-5)
+  --judge              Add the visual grader (Playwright screenshot + LLM judge)
+  --screenshots        Save a PNG of every rendered sample (no API key needed)
+  --judge-model ID     Judge model (default: same as --model)
+  --fixtures DIR       Offline: grade saved .tsx files in DIR/<condition>/<task>.tsx instead of calling a model
+  --label TEXT         Label for this run, e.g. "v2 docs: composition rules"
+  --concurrency N      Parallel generations (default 3)
+`;
+
+const { values: args } = parseArgs({
+  options: {
+    conditions: { type: "string" },
+    tasks: { type: "string" },
+    trials: { type: "string", default: "1" },
+    model: { type: "string", default: process.env.EVAL_MODEL ?? "claude-sonnet-5-5" },
+    judge: { type: "boolean", default: false },
+    screenshots: { type: "boolean", default: false },
+    "judge-model": { type: "string" },
+    fixtures: { type: "string" },
+    label: { type: "string" },
+    concurrency: { type: "string", default: "3" },
+    help: { type: "boolean", default: false },
+  },
+});
+if (args.help) {
+  console.log(HELP);
+  process.exit(0);
+}
+
+const evalsDir = fileURLToPath(new URL("..", import.meta.url));
+const allTasks: Task[] = JSON.parse(readFileSync(join(evalsDir, "tasks", "tasks.json"), "utf8"));
+const tasks = args.tasks ? allTasks.filter((t) => args.tasks!.split(",").includes(t.id)) : allTasks;
+const trials = Number(args.trials);
+
+const fixturesDir = args.fixtures;
+const conditionNames = fixturesDir
+  ? readdirSync(fixturesDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name)
+  : (args.conditions?.split(",") ?? Object.keys(conditions));
+for (const c of conditionNames) if (!fixturesDir && !conditions[c]) throw new Error(`Unknown condition "${c}"`);
+
+const needsApi = !fixturesDir || args.judge;
+if (needsApi && !process.env.ANTHROPIC_API_KEY) {
+  console.error("ANTHROPIC_API_KEY is not set. Set it, or use --fixtures for an offline run.");
+  process.exit(1);
+}
+const anthropic = needsApi ? new Anthropic() : (undefined as unknown as Anthropic);
+
+const runId = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+const outDir = join(evalsDir, "results", runId);
+mkdirSync(outDir, { recursive: true });
+
+async function sample(task: Task, condition: string, trial: number): Promise<SampleResult> {
+  const base = join(outDir, condition, `${task.id}.${trial}`);
+  mkdirSync(join(outDir, condition), { recursive: true });
+
+  let gen: Generation;
+  if (fixturesDir) {
+    const path = join(fixturesDir, condition, `${task.id}.tsx`);
+    const code = existsSync(path) ? readFileSync(path, "utf8") : null;
+    gen = { code, answer: "", toolCalls: [], inputTokens: 0, outputTokens: 0, turns: 0, ms: 0, error: code ? undefined : "no fixture" };
+  } else {
+    gen = await generate(anthropic, args.model!, conditions[condition], task);
+    writeFileSync(`${base}.answer.md`, gen.answer);
+  }
+
+  const grades: Record<string, GradeResult> = {};
+  if (gen.code) {
+    writeFileSync(`${base}.tsx`, gen.code);
+    grades.typecheck = gradeTypecheck(gen.code);
+    grades.lint = gradeLint(gen.code);
+    const rendered = await renderToHtml(gen.code);
+    grades.render = gradeRender(rendered);
+    grades.a11y = await gradeA11y(rendered.html);
+    grades.requirements = gradeRequirements(task, gen.code, rendered.html);
+    if (rendered.html?.trim()) writeFileSync(`${base}.html`, rendered.html);
+    if ((args.judge || args.screenshots) && rendered.html?.trim()) {
+      const png = `${base}.png`;
+      if (!(await screenshot(rendered.html, png))) console.warn("  (screenshot skipped: run `npx playwright install chromium`)");
+      else if (args.judge) grades.visual = await gradeVisual(anthropic, args["judge-model"] ?? args.model!, task, png);
+    }
+  } else {
+    for (const g of ["typecheck", "lint", "render", "a11y", "requirements"]) grades[g] = { score: 0, details: gen.error ?? "no code" };
+  }
+
+  const { code: _c, answer: _a, ...generation } = gen;
+  const result: SampleResult = { task: task.id, condition, trial, generation, grades, overall: overall(grades) };
+  writeFileSync(`${base}.json`, JSON.stringify(result, null, 2));
+  console.log(`  ${condition.padEnd(14)} ${task.id.padEnd(18)} #${trial}  overall ${(result.overall * 100).toFixed(0).padStart(3)}%${gen.error ? `  (${gen.error})` : ""}`);
+  return result;
+}
+
+// Simple concurrency pool.
+// In fixture mode only grade the files that exist.
+const hasFixture = (c: string, t: Task) => !fixturesDir || existsSync(join(fixturesDir, c, `${t.id}.tsx`));
+const jobs = conditionNames.flatMap((c) =>
+  tasks.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
+);
+const samples: SampleResult[] = [];
+const limit = fixturesDir ? 1 : Number(args.concurrency);
+console.log(`Running ${jobs.length} samples (${conditionNames.join(", ")}) → ${outDir}`);
+await Promise.all(
+  Array.from({ length: limit }, async () => {
+    while (jobs.length) samples.push(await jobs.shift()!());
+  }),
+);
+await closeMcp();
+
+const run: RunFile = {
+  runId,
+  label: args.label,
+  model: fixturesDir ? `fixtures:${fixturesDir}` : args.model!,
+  startedAt: new Date().toISOString(),
+  docsSourceHash: buildManifest().sourceHash,
+  conditions: conditionNames,
+  samples: samples.sort((a, b) => a.condition.localeCompare(b.condition) || a.task.localeCompare(b.task) || a.trial - b.trial),
+};
+writeFileSync(join(outDir, "results.json"), JSON.stringify(run, null, 2));
+const report = markdownReport(run);
+writeFileSync(join(outDir, "report.md"), report);
+writeFileSync(join(evalsDir, "results", "latest.txt"), runId);
+
+console.log("\n" + report.split("## Overall by task")[0]);
+for (const s of summarise(run)) if (s.failures) console.log(`⚠ ${s.condition}: ${s.failures} sample(s) produced no code`);
+console.log(`Full report: ${join(outDir, "report.md")}`);

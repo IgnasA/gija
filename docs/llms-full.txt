@@ -1,0 +1,496 @@
+# Gija design system
+
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash b0ad5f6f7d04.
+
+## Setup
+- import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
+- import { Button, Stack, Text } from "@gija/ui";
+
+## Rules
+- Import every component from "@gija/ui". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.
+- Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
+- Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).
+- If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.
+- Do not use internal `gija-*` class names; they are private to the component library.
+- One primary Button per view. In button groups the primary action goes last.
+- Every image needs meaningful alt text; every form field needs a visible label.
+
+## Components
+- [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+- [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+- [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
+- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+- [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
+- [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
+- [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
+
+## Tokens
+- [Semantic tokens](tokens.md): colour, space, radius, font and shadow CSS variables.
+
+
+# Badge
+
+Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+
+```tsx
+import { Badge } from "@gija/ui";
+```
+
+## When to use
+- Showing a status or attribute that should stand out from metadata text.
+
+## When not to use
+- Do not make badges clickable. **Instead:** Use Button variant="ghost" size="sm" for filter chips until a Chip component exists.
+- Do not use a badge for long text. **Instead:** Use Text variant="caption".
+
+## Composition
+- On an ItemCard pass the badge through the `badge` prop rather than placing it yourself.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `tone` | `"neutral" \| "success" \| "warning" \| "critical" \| "brand"` | no | `"neutral"` | Semantic meaning, which drives colour. |
+| `children` | `ReactNode` | yes |  | Short label, 1–3 words. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Colour is never the only signal; the label text must carry the meaning.
+
+## Examples
+### Sold
+```tsx
+<Badge tone="critical">Sold</Badge>
+```
+
+### Condition
+```tsx
+<Badge tone="success">New with tags</Badge>
+```
+
+Related: ItemCard
+
+
+# Button
+
+Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+
+```tsx
+import { Button } from "@gija/ui";
+```
+
+## When to use
+- Submitting forms, confirming dialogs, starting a flow (Buy now, Make an offer, Upload).
+
+## When not to use
+- Do not use raw <button> elements. **Instead:** Use Button; it handles focus rings, loading and disabled states.
+- Do not use Button for navigation to another page. **Instead:** Use an <a> link styled with Text tone="brand" until a Link component exists.
+- Do not place two primary buttons side by side. **Instead:** Pair one primary with one secondary or ghost.
+
+## Composition
+- Group buttons in a Stack direction="row" gap={2}; the primary action goes last (rightmost).
+- In modal footers and mobile CTAs use fullWidth.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `variant` | `"primary" \| "secondary" \| "ghost" \| "critical"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. |
+| `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
+| `fullWidth` | `boolean` | no | `false` | Stretch to the container width (mobile CTAs, modal footers). |
+| `loading` | `boolean` | no | `false` | Shows a spinner, sets aria-busy and blocks clicks. |
+| `iconStart` | `ReactNode` | no |  | Decorative icon before the label. |
+| `children` | `ReactNode` | yes |  |  |
+
+Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style">`.
+
+## Accessibility
+- Label must describe the action ("Buy now", not "Click here").
+- Icon-only buttons are not supported yet; always include a text label.
+- Use `loading` instead of disabling during async work so screen readers announce busy state.
+
+## Examples
+### Primary + secondary pair
+```tsx
+<Stack direction="row" gap={2} justify="end">
+  <Button variant="secondary">Make an offer</Button>
+  <Button>Buy now</Button>
+</Stack>
+```
+
+### Async submit
+```tsx
+<Button type="submit" loading={isSaving} fullWidth>Upload item</Button>
+```
+
+Related: Modal, Stack
+
+
+# Card
+
+Bordered surface that groups related content (order summary, seller info, settings section).
+
+```tsx
+import { Card } from "@gija/ui";
+```
+
+## When to use
+- Grouping a block of related content that should read as one unit.
+
+## When not to use
+- Do not build item/listing tiles from Card. **Instead:** Use ItemCard, which encodes the listing layout.
+- Do not nest Cards inside Cards. **Instead:** Use a Stack with gap inside a single Card, or Card surface="subtle" for an inset.
+
+## Composition
+- Put a Stack inside the Card to space its contents; Card only provides the surface and padding.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `padding` | `Space` | no | `4` | Inner padding as a space token step. |
+| `interactive` | `boolean` | no | `false` | Adds hover elevation. Use when the whole card is clickable. |
+| `surface` | `"canvas" \| "subtle"` | no | `"canvas"` | Surface fill. |
+| `as` | `ElementType` | no | `"div"` |  |
+| `children` | `ReactNode` | no |  |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
+
+## Accessibility
+- If interactive, render as="a" or put a single link inside; don't attach onClick to a div.
+
+## Examples
+### Order summary
+```tsx
+<Card>
+  <Stack gap={3}>
+    <Text as="h2" variant="title">Order summary</Text>
+    <Stack direction="row" justify="between">
+      <Text>Item</Text>
+      <Text weight="medium">€24.00</Text>
+    </Stack>
+  </Stack>
+</Card>
+```
+
+Related: Stack, ItemCard
+
+
+# Input
+
+Labelled single-line text field with hint, error and prefix support.
+
+```tsx
+import { Input } from "@gija/ui";
+```
+
+## When to use
+- Collecting short text, numbers, emails or prices from a member.
+
+## When not to use
+- Do not use raw <input> or <label> elements. **Instead:** Use Input; it wires label, hint and error to the control for screen readers.
+- Do not use the placeholder as the label. **Instead:** Always pass `label`; use `hint` for guidance.
+
+## Composition
+- Stack form fields vertically with gap={4}; put the submit Button last with fullWidth on mobile.
+- For prices, use type="number" inputMode="decimal" prefix="€".
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Visible label. Required — placeholders are not labels. |
+| `hint` | `string` | no |  | Helper text shown under the field. |
+| `error` | `string` | no |  | Error message. Sets aria-invalid and replaces the hint. |
+| `prefix` | `string` | no |  | Text shown inside the field before the value, e.g. "€". |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "size">`.
+
+## Accessibility
+- `label` is required by the type system.
+- Pass `error` rather than colouring the border yourself; it sets aria-invalid and aria-describedby.
+
+## Examples
+### Price field
+```tsx
+<Input label="Price" type="number" inputMode="decimal" prefix="€" hint="Buyers see this price plus fees." />
+```
+
+### With error
+```tsx
+<Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error="Add a title of at least 5 characters" />
+```
+
+Related: Button, Stack
+
+
+# ItemCard
+
+Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+
+```tsx
+import { ItemCard } from "@gija/ui";
+```
+
+## When to use
+- Anywhere a listing is shown in a feed, search results, a seller's wardrobe or 'similar items'.
+
+## When not to use
+- Do not rebuild a listing tile from Card, img and Text. **Instead:** Use ItemCard; price formatting, clamping and the favourite button's a11y are built in.
+- Do not format prices yourself. **Instead:** Pass `price` as a number and `currency`; ItemCard formats it.
+- Do not use for an order line in checkout. **Instead:** Use Card + Stack + Text.
+
+## Composition
+- Grids: Stack direction="row" wrap gap={4}, each ItemCard inside a fixed-width wrapper (e.g. 180px).
+- Pass status through `badge={<Badge tone="critical">Sold</Badge>}`.
+- Provide `href` so the title becomes the link; don't wrap the card in another <a>.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `title` | `string` | yes |  | Listing title, e.g. "Wool overshirt". Clamped to one line. |
+| `price` | `number` | yes |  | Price in major units (24.5 = €24.50). |
+| `currency` | `string` | no | `"EUR"` | ISO 4217 currency code. |
+| `imageSrc` | `string` | yes |  |  |
+| `imageAlt` | `string` | yes |  | Describe the item, not the photo ("Green wool overshirt, front view"). |
+| `brand` | `string` | no |  |  |
+| `size` | `string` | no |  |  |
+| `condition` | `string` | no |  |  |
+| `badge` | `ReactNode` | no |  | Status shown over the image. Pass a <Badge>. |
+| `href` | `string` | no |  | Link to the item page. The whole card becomes clickable. |
+| `favourited` | `boolean` | no |  | Controlled favourite state. Omit both favourite props to hide the heart. |
+| `onFavouriteToggle` | `(next: boolean) => void` | no |  |  |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- imageAlt is required; describe the garment.
+- The favourite button gets an aria-label and aria-pressed automatically.
+
+## Examples
+### Listing with badge and favourite
+```tsx
+<ItemCard
+  title="Wool overshirt"
+  price={24.5}
+  imageSrc="/items/123.jpg"
+  imageAlt="Green wool overshirt, front view"
+  brand="COS"
+  size="M"
+  condition="Very good"
+  href="/items/123"
+  badge={<Badge tone="brand">Reserved</Badge>}
+  favourited={isFav}
+  onFavouriteToggle={setFav}
+/>
+```
+
+Related: Badge, Stack
+
+
+# Modal
+
+Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
+
+```tsx
+import { Modal } from "@gija/ui";
+```
+
+## When to use
+- A decision the member must make before continuing, or a small form that shouldn't leave the page.
+
+## When not to use
+- Do not use raw <dialog> or a hand-built overlay. **Instead:** Use Modal; it handles Escape, scrim click and labelling.
+- Do not put long flows (multi-step checkout) in a modal. **Instead:** Use a full page.
+
+## Composition
+- Footer holds at most two Buttons in a Stack direction="row" gap={2} justify="end", primary last.
+- Body content goes in a Stack gap={4}.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `open` | `boolean` | yes |  |  |
+| `onClose` | `() => void` | yes |  | Called on Escape, scrim click and the close button. |
+| `title` | `string` | yes |  | Required. Rendered as the dialog's accessible name. |
+| `children` | `ReactNode` | no |  |  |
+| `footer` | `ReactNode` | no |  | Actions, usually one or two Buttons. |
+
+## Accessibility
+- `title` is required and becomes the accessible name.
+- Return focus to the trigger after closing.
+
+## Examples
+### Make an offer
+```tsx
+<Modal
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Make an offer"
+  footer={
+    <Stack direction="row" gap={2} justify="end">
+      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button onClick={submit}>Send offer</Button>
+    </Stack>
+  }
+>
+  <Input label="Your offer" type="number" inputMode="decimal" prefix="€" />
+</Modal>
+```
+
+Related: Button, Input
+
+
+# Stack
+
+Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
+
+```tsx
+import { Stack } from "@gija/ui";
+```
+
+## When to use
+- Any time you need spacing between elements — this is the only sanctioned way to add space in product code.
+- Building rows of actions, lists of cards, or vertical form layouts.
+
+## When not to use
+- Do not add margins or padding with inline styles or custom CSS. **Instead:** Wrap elements in a Stack and use `gap` / `padding`.
+- Do not use for a 2D grid of item cards. **Instead:** Use Stack direction="row" with wrap, giving each ItemCard a fixed width wrapper, until a Grid component exists.
+
+## Composition
+- Nest Stacks: a column Stack of sections, each a row Stack of controls.
+- Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.
+- Use justify="between" for a title on the left and an action on the right.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `direction` | `"row" \| "column"` | no | `"column"` | Layout axis. |
+| `gap` | `Space` | no | `0` | Gap between children, as a space token step (4 = 16px). |
+| `padding` | `Space` | no |  | Inner padding, as a space token step. |
+| `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline"` | no | `"stretch"` | Cross-axis alignment. |
+| `justify` | `"start" \| "center" \| "end" \| "between"` | no | `"start"` | Main-axis distribution. |
+| `wrap` | `boolean` | no | `false` | Allow children to wrap onto multiple lines. |
+| `as` | `ElementType` | no | `"div"` | Render as a different element, e.g. "ul", "section", "form". |
+| `children` | `ReactNode` | no |  |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
+
+## Accessibility
+- Use `as="ul"` (with children rendered as `li`) when the content is semantically a list.
+
+## Examples
+### Header row with an action
+```tsx
+<Stack direction="row" justify="between" align="center">
+  <Text as="h2" variant="title">Your wardrobe</Text>
+  <Button variant="secondary" size="sm">Edit</Button>
+</Stack>
+```
+
+Related: Card, Text
+
+
+# Text
+
+All typography: headings, body copy, captions and metadata, with semantic tone colours.
+
+```tsx
+import { Text } from "@gija/ui";
+```
+
+## When to use
+- Every piece of visible text that is not inside another component's own props (e.g. Button label, Badge).
+
+## When not to use
+- Do not use raw h1–h6, p or span with custom font sizes or colours. **Instead:** Use Text with `variant`, `tone` and `as`.
+- Do not pick a variant for its size alone when the element is a heading. **Instead:** Set `as="h2"` (etc.) for headings and choose variant for size.
+
+## Composition
+- One `heading` per page. Section titles use `title` as h2/h3.
+- Metadata under a title (brand, size, timestamps) uses variant="caption" tone="secondary".
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `variant` | `"heading" \| "title" \| "body-lg" \| "body" \| "caption"` | no | `"body"` | Typographic scale step. |
+| `tone` | `"primary" \| "secondary" \| "brand" \| "critical" \| "inverse"` | no | `"primary"` | Colour role. |
+| `weight` | `"regular" \| "medium" \| "bold"` | no |  |  |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span" \| "label" \| "strong"` | no | `"p"` | Semantic element. Headings must use h1–h6 so the page outline is correct. |
+| `maxLines` | `1 \| 2 \| 3` | no |  | Clamp to N lines with an ellipsis. |
+| `htmlFor` | `string` | no |  | For `as="label"`: the id of the associated control. |
+| `children` | `ReactNode` | no |  |  |
+
+Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
+
+## Accessibility
+- Heading levels must not skip (h1 → h3).
+- tone="secondary" meets 4.5:1 on canvas and subtle backgrounds; do not put it on brand colours.
+
+## Examples
+### Page heading
+```tsx
+<Text as="h1" variant="heading">Sell an item</Text>
+```
+
+### Metadata line
+```tsx
+<Text variant="caption" tone="secondary">Levi's · M · Very good</Text>
+```
+
+Related: Stack
+
+
+# Tokens
+
+
+
+| CSS variable | Value | Use for |
+| --- | --- | --- |
+| `var(--gija-color-bg-canvas)` | `#FFFFFF` | Page background. |
+| `var(--gija-color-bg-subtle)` | `#F6F5F3` | Section backgrounds, image placeholders. |
+| `var(--gija-color-bg-muted)` | `#ECEAE6` | Hover state on neutral surfaces. |
+| `var(--gija-color-text-primary)` | `#1C1A17` | Default body and heading text. |
+| `var(--gija-color-text-secondary)` | `#6E6A63` | Supporting metadata: brand, size, timestamps. |
+| `var(--gija-color-text-inverse)` | `#FFFFFF` | Text on brand or dark backgrounds. |
+| `var(--gija-color-text-brand)` | `#A8431F` | Links and brand-emphasised text. |
+| `var(--gija-color-text-critical)` | `#A3243A` | Error messages. |
+| `var(--gija-color-border-default)` | `#D9D6D0` | Card outlines, input borders. |
+| `var(--gija-color-border-strong)` | `#6E6A63` | Hovered input borders. |
+| `var(--gija-color-border-focus)` | `#A8431F` | Focus ring. Never remove focus styles. |
+| `var(--gija-color-border-critical)` | `#A3243A` | Invalid input border. |
+| `var(--gija-color-action-primary)` | `#A8431F` | Primary button fill. One primary action per view. |
+| `var(--gija-color-action-primary-hover)` | `#863418` |  |
+| `var(--gija-color-action-secondary)` | `#FBF1EC` | Secondary button fill. |
+| `var(--gija-color-action-secondary-hover)` | `#F5DCD0` |  |
+| `var(--gija-color-status-success-bg)` | `#E1EEDF` |  |
+| `var(--gija-color-status-success-fg)` | `#2F6B33` |  |
+| `var(--gija-color-status-warning-bg)` | `#F8ECCB` |  |
+| `var(--gija-color-status-warning-fg)` | `#7A5A08` |  |
+| `var(--gija-color-status-critical-bg)` | `#F7DCE0` |  |
+| `var(--gija-color-status-critical-fg)` | `#A3243A` |  |
+| `var(--gija-color-status-neutral-bg)` | `#ECEAE6` |  |
+| `var(--gija-color-status-neutral-fg)` | `#3D3A35` |  |
+| `var(--gija-color-overlay-scrim)` | `rgba(28, 26, 23, 0.56)` | Backdrop behind modals. |
+| `var(--gija-space-0)` | `0px` |  |
+| `var(--gija-space-1)` | `4px` |  |
+| `var(--gija-space-2)` | `8px` |  |
+| `var(--gija-space-3)` | `12px` |  |
+| `var(--gija-space-4)` | `16px` |  |
+| `var(--gija-space-6)` | `24px` |  |
+| `var(--gija-space-8)` | `32px` |  |
+| `var(--gija-space-12)` | `48px` |  |
+| `var(--gija-radius-sm)` | `4px` | Badges, small controls. |
+| `var(--gija-radius-md)` | `8px` | Buttons, inputs, cards. |
+| `var(--gija-radius-lg)` | `16px` | Modals, sheets. |
+| `var(--gija-radius-full)` | `9999px` | Pills, avatars, icon buttons. |
+| `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` |  |
+| `var(--gija-font-size-caption)` | `12px` |  |
+| `var(--gija-font-size-body)` | `14px` |  |
+| `var(--gija-font-size-body-lg)` | `16px` |  |
+| `var(--gija-font-size-title)` | `20px` |  |
+| `var(--gija-font-size-heading)` | `28px` |  |
+| `var(--gija-font-weight-regular)` | `400` |  |
+| `var(--gija-font-weight-medium)` | `500` |  |
+| `var(--gija-font-weight-bold)` | `700` |  |
+| `var(--gija-font-line-height-tight)` | `1.25` |  |
+| `var(--gija-font-line-height-base)` | `1.5` |  |
+| `var(--gija-shadow-raised)` | `0 1px 2px rgba(28, 26, 23, 0.08), 0 2px 8px rgba(28, 26, 23, 0.06)` | Hovered cards. |
+| `var(--gija-shadow-overlay)` | `0 8px 32px rgba(28, 26, 23, 0.24)` | Modals and popovers. |
+

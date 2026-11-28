@@ -1,0 +1,1030 @@
+{
+  "system": "Gija",
+  "version": "0.1.0",
+  "sourceHash": "b0ad5f6f7d04",
+  "setup": [
+    "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
+    "import { Button, Stack, Text } from \"@gija/ui\";"
+  ],
+  "rules": [
+    "Import every component from \"@gija/ui\". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.",
+    "Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.",
+    "Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).",
+    "If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.",
+    "Do not use internal `gija-*` class names; they are private to the component library.",
+    "One primary Button per view. In button groups the primary action goes last.",
+    "Every image needs meaningful alt text; every form field needs a visible label."
+  ],
+  "components": [
+    {
+      "name": "Badge",
+      "summary": "Small non-interactive status label (Sold, Reserved, New with tags, Verified).",
+      "category": "display",
+      "whenToUse": [
+        "Showing a status or attribute that should stand out from metadata text."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not make badges clickable.",
+          "instead": "Use Button variant=\"ghost\" size=\"sm\" for filter chips until a Chip component exists."
+        },
+        {
+          "rule": "Do not use a badge for long text.",
+          "instead": "Use Text variant=\"caption\"."
+        }
+      ],
+      "composition": [
+        "On an ItemCard pass the badge through the `badge` prop rather than placing it yourself."
+      ],
+      "a11y": [
+        "Colour is never the only signal; the label text must carry the meaning."
+      ],
+      "examples": [
+        {
+          "title": "Sold",
+          "code": "<Badge tone=\"critical\">Sold</Badge>"
+        },
+        {
+          "title": "Condition",
+          "code": "<Badge tone=\"success\">New with tags</Badge>"
+        }
+      ],
+      "related": [
+        "ItemCard"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"critical\" | \"brand\"",
+          "required": false,
+          "default": "\"neutral\"",
+          "description": "Semantic meaning, which drives colour."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Short label, 1–3 words."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Badge.tsx"
+    },
+    {
+      "name": "Button",
+      "summary": "Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.",
+      "category": "action",
+      "whenToUse": [
+        "Submitting forms, confirming dialogs, starting a flow (Buy now, Make an offer, Upload)."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use raw <button> elements.",
+          "instead": "Use Button; it handles focus rings, loading and disabled states."
+        },
+        {
+          "rule": "Do not use Button for navigation to another page.",
+          "instead": "Use an <a> link styled with Text tone=\"brand\" until a Link component exists."
+        },
+        {
+          "rule": "Do not place two primary buttons side by side.",
+          "instead": "Pair one primary with one secondary or ghost."
+        }
+      ],
+      "composition": [
+        "Group buttons in a Stack direction=\"row\" gap={2}; the primary action goes last (rightmost).",
+        "In modal footers and mobile CTAs use fullWidth."
+      ],
+      "a11y": [
+        "Label must describe the action (\"Buy now\", not \"Click here\").",
+        "Icon-only buttons are not supported yet; always include a text label.",
+        "Use `loading` instead of disabling during async work so screen readers announce busy state."
+      ],
+      "examples": [
+        {
+          "title": "Primary + secondary pair",
+          "code": "<Stack direction=\"row\" gap={2} justify=\"end\">\n  <Button variant=\"secondary\">Make an offer</Button>\n  <Button>Buy now</Button>\n</Stack>"
+        },
+        {
+          "title": "Async submit",
+          "code": "<Button type=\"submit\" loading={isSaving} fullWidth>Upload item</Button>"
+        }
+      ],
+      "replacesElements": [
+        "button"
+      ],
+      "related": [
+        "Modal",
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"critical\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Visual emphasis. Use one `primary` per view."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Stretch to the container width (mobile CTAs, modal footers)."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Shows a spinner, sets aria-busy and blocks clicks."
+        },
+        {
+          "name": "iconStart",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Decorative icon before the label."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ],
+      "extends": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"style\">"
+      ],
+      "source": "packages/ui/src/components/Button.tsx"
+    },
+    {
+      "name": "Card",
+      "summary": "Bordered surface that groups related content (order summary, seller info, settings section).",
+      "category": "display",
+      "whenToUse": [
+        "Grouping a block of related content that should read as one unit."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not build item/listing tiles from Card.",
+          "instead": "Use ItemCard, which encodes the listing layout."
+        },
+        {
+          "rule": "Do not nest Cards inside Cards.",
+          "instead": "Use a Stack with gap inside a single Card, or Card surface=\"subtle\" for an inset."
+        }
+      ],
+      "composition": [
+        "Put a Stack inside the Card to space its contents; Card only provides the surface and padding."
+      ],
+      "a11y": [
+        "If interactive, render as=\"a\" or put a single link inside; don't attach onClick to a div."
+      ],
+      "examples": [
+        {
+          "title": "Order summary",
+          "code": "<Card>\n  <Stack gap={3}>\n    <Text as=\"h2\" variant=\"title\">Order summary</Text>\n    <Stack direction=\"row\" justify=\"between\">\n      <Text>Item</Text>\n      <Text weight=\"medium\">€24.00</Text>\n    </Stack>\n  </Stack>\n</Card>"
+        }
+      ],
+      "related": [
+        "Stack",
+        "ItemCard"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "padding",
+          "type": "Space",
+          "required": false,
+          "default": "4",
+          "description": "Inner padding as a space token step."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Adds hover elevation. Use when the whole card is clickable."
+        },
+        {
+          "name": "surface",
+          "type": "\"canvas\" | \"subtle\"",
+          "required": false,
+          "default": "\"canvas\"",
+          "description": "Surface fill."
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "extends": [
+        "Omit<HTMLAttributes<HTMLElement>, \"style\">"
+      ],
+      "source": "packages/ui/src/components/Card.tsx"
+    },
+    {
+      "name": "Input",
+      "summary": "Labelled single-line text field with hint, error and prefix support.",
+      "category": "form",
+      "whenToUse": [
+        "Collecting short text, numbers, emails or prices from a member."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use raw <input> or <label> elements.",
+          "instead": "Use Input; it wires label, hint and error to the control for screen readers."
+        },
+        {
+          "rule": "Do not use the placeholder as the label.",
+          "instead": "Always pass `label`; use `hint` for guidance."
+        }
+      ],
+      "composition": [
+        "Stack form fields vertically with gap={4}; put the submit Button last with fullWidth on mobile.",
+        "For prices, use type=\"number\" inputMode=\"decimal\" prefix=\"€\"."
+      ],
+      "a11y": [
+        "`label` is required by the type system.",
+        "Pass `error` rather than colouring the border yourself; it sets aria-invalid and aria-describedby."
+      ],
+      "examples": [
+        {
+          "title": "Price field",
+          "code": "<Input label=\"Price\" type=\"number\" inputMode=\"decimal\" prefix=\"€\" hint=\"Buyers see this price plus fees.\" />"
+        },
+        {
+          "title": "With error",
+          "code": "<Input label=\"Title\" value={title} onChange={(e) => setTitle(e.target.value)} error=\"Add a title of at least 5 characters\" />"
+        }
+      ],
+      "replacesElements": [
+        "input",
+        "label"
+      ],
+      "related": [
+        "Button",
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label. Required — placeholders are not labels."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Helper text shown under the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message. Sets aria-invalid and replaces the hint."
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false,
+          "description": "Text shown inside the field before the value, e.g. \"€\"."
+        }
+      ],
+      "extends": [
+        "Omit<InputHTMLAttributes<HTMLInputElement>, \"style\" | \"size\">"
+      ],
+      "source": "packages/ui/src/components/Input.tsx"
+    },
+    {
+      "name": "ItemCard",
+      "summary": "Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.",
+      "category": "marketplace",
+      "whenToUse": [
+        "Anywhere a listing is shown in a feed, search results, a seller's wardrobe or 'similar items'."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not rebuild a listing tile from Card, img and Text.",
+          "instead": "Use ItemCard; price formatting, clamping and the favourite button's a11y are built in."
+        },
+        {
+          "rule": "Do not format prices yourself.",
+          "instead": "Pass `price` as a number and `currency`; ItemCard formats it."
+        },
+        {
+          "rule": "Do not use for an order line in checkout.",
+          "instead": "Use Card + Stack + Text."
+        }
+      ],
+      "composition": [
+        "Grids: Stack direction=\"row\" wrap gap={4}, each ItemCard inside a fixed-width wrapper (e.g. 180px).",
+        "Pass status through `badge={<Badge tone=\"critical\">Sold</Badge>}`.",
+        "Provide `href` so the title becomes the link; don't wrap the card in another <a>."
+      ],
+      "a11y": [
+        "imageAlt is required; describe the garment.",
+        "The favourite button gets an aria-label and aria-pressed automatically."
+      ],
+      "examples": [
+        {
+          "title": "Listing with badge and favourite",
+          "code": "<ItemCard\n  title=\"Wool overshirt\"\n  price={24.5}\n  imageSrc=\"/items/123.jpg\"\n  imageAlt=\"Green wool overshirt, front view\"\n  brand=\"COS\"\n  size=\"M\"\n  condition=\"Very good\"\n  href=\"/items/123\"\n  badge={<Badge tone=\"brand\">Reserved</Badge>}\n  favourited={isFav}\n  onFavouriteToggle={setFav}\n/>"
+        }
+      ],
+      "related": [
+        "Badge",
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Listing title, e.g. \"Wool overshirt\". Clamped to one line."
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "required": true,
+          "description": "Price in major units (24.5 = €24.50)."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "default": "\"EUR\"",
+          "description": "ISO 4217 currency code."
+        },
+        {
+          "name": "imageSrc",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "imageAlt",
+          "type": "string",
+          "required": true,
+          "description": "Describe the item, not the photo (\"Green wool overshirt, front view\")."
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "badge",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Status shown over the image. Pass a <Badge>."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Link to the item page. The whole card becomes clickable."
+        },
+        {
+          "name": "favourited",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled favourite state. Omit both favourite props to hide the heart."
+        },
+        {
+          "name": "onFavouriteToggle",
+          "type": "(next: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/ItemCard.tsx"
+    },
+    {
+      "name": "Modal",
+      "summary": "Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).",
+      "category": "overlay",
+      "whenToUse": [
+        "A decision the member must make before continuing, or a small form that shouldn't leave the page."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use raw <dialog> or a hand-built overlay.",
+          "instead": "Use Modal; it handles Escape, scrim click and labelling."
+        },
+        {
+          "rule": "Do not put long flows (multi-step checkout) in a modal.",
+          "instead": "Use a full page."
+        }
+      ],
+      "composition": [
+        "Footer holds at most two Buttons in a Stack direction=\"row\" gap={2} justify=\"end\", primary last.",
+        "Body content goes in a Stack gap={4}."
+      ],
+      "a11y": [
+        "`title` is required and becomes the accessible name.",
+        "Return focus to the trigger after closing."
+      ],
+      "examples": [
+        {
+          "title": "Make an offer",
+          "code": "<Modal\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Make an offer\"\n  footer={\n    <Stack direction=\"row\" gap={2} justify=\"end\">\n      <Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button>\n      <Button onClick={submit}>Send offer</Button>\n    </Stack>\n  }\n>\n  <Input label=\"Your offer\" type=\"number\" inputMode=\"decimal\" prefix=\"€\" />\n</Modal>"
+        }
+      ],
+      "replacesElements": [
+        "dialog"
+      ],
+      "related": [
+        "Button",
+        "Input"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called on Escape, scrim click and the close button."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Required. Rendered as the dialog's accessible name."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Actions, usually one or two Buttons."
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Modal.tsx"
+    },
+    {
+      "name": "Stack",
+      "summary": "Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.",
+      "category": "layout",
+      "whenToUse": [
+        "Any time you need spacing between elements — this is the only sanctioned way to add space in product code.",
+        "Building rows of actions, lists of cards, or vertical form layouts."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not add margins or padding with inline styles or custom CSS.",
+          "instead": "Wrap elements in a Stack and use `gap` / `padding`."
+        },
+        {
+          "rule": "Do not use for a 2D grid of item cards.",
+          "instead": "Use Stack direction=\"row\" with wrap, giving each ItemCard a fixed width wrapper, until a Grid component exists."
+        }
+      ],
+      "composition": [
+        "Nest Stacks: a column Stack of sections, each a row Stack of controls.",
+        "Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.",
+        "Use justify=\"between\" for a title on the left and an action on the right."
+      ],
+      "a11y": [
+        "Use `as=\"ul\"` (with children rendered as `li`) when the content is semantically a list."
+      ],
+      "examples": [
+        {
+          "title": "Header row with an action",
+          "code": "<Stack direction=\"row\" justify=\"between\" align=\"center\">\n  <Text as=\"h2\" variant=\"title\">Your wardrobe</Text>\n  <Button variant=\"secondary\" size=\"sm\">Edit</Button>\n</Stack>"
+        }
+      ],
+      "related": [
+        "Card",
+        "Text"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"row\" | \"column\"",
+          "required": false,
+          "default": "\"column\"",
+          "description": "Layout axis."
+        },
+        {
+          "name": "gap",
+          "type": "Space",
+          "required": false,
+          "default": "0",
+          "description": "Gap between children, as a space token step (4 = 16px)."
+        },
+        {
+          "name": "padding",
+          "type": "Space",
+          "required": false,
+          "description": "Inner padding, as a space token step."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+          "required": false,
+          "default": "\"stretch\"",
+          "description": "Cross-axis alignment."
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\"",
+          "required": false,
+          "default": "\"start\"",
+          "description": "Main-axis distribution."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Allow children to wrap onto multiple lines."
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "required": false,
+          "default": "\"div\"",
+          "description": "Render as a different element, e.g. \"ul\", \"section\", \"form\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "extends": [
+        "Omit<HTMLAttributes<HTMLElement>, \"style\">"
+      ],
+      "source": "packages/ui/src/components/Stack.tsx"
+    },
+    {
+      "name": "Text",
+      "summary": "All typography: headings, body copy, captions and metadata, with semantic tone colours.",
+      "category": "typography",
+      "whenToUse": [
+        "Every piece of visible text that is not inside another component's own props (e.g. Button label, Badge)."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use raw h1–h6, p or span with custom font sizes or colours.",
+          "instead": "Use Text with `variant`, `tone` and `as`."
+        },
+        {
+          "rule": "Do not pick a variant for its size alone when the element is a heading.",
+          "instead": "Set `as=\"h2\"` (etc.) for headings and choose variant for size."
+        }
+      ],
+      "composition": [
+        "One `heading` per page. Section titles use `title` as h2/h3.",
+        "Metadata under a title (brand, size, timestamps) uses variant=\"caption\" tone=\"secondary\"."
+      ],
+      "a11y": [
+        "Heading levels must not skip (h1 → h3).",
+        "tone=\"secondary\" meets 4.5:1 on canvas and subtle backgrounds; do not put it on brand colours."
+      ],
+      "examples": [
+        {
+          "title": "Page heading",
+          "code": "<Text as=\"h1\" variant=\"heading\">Sell an item</Text>"
+        },
+        {
+          "title": "Metadata line",
+          "code": "<Text variant=\"caption\" tone=\"secondary\">Levi's · M · Very good</Text>"
+        }
+      ],
+      "replacesElements": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p"
+      ],
+      "related": [
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"heading\" | \"title\" | \"body-lg\" | \"body\" | \"caption\"",
+          "required": false,
+          "default": "\"body\"",
+          "description": "Typographic scale step."
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"secondary\" | \"brand\" | \"critical\" | \"inverse\"",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Colour role."
+        },
+        {
+          "name": "weight",
+          "type": "\"regular\" | \"medium\" | \"bold\"",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\" | \"label\" | \"strong\"",
+          "required": false,
+          "default": "\"p\"",
+          "description": "Semantic element. Headings must use h1–h6 so the page outline is correct."
+        },
+        {
+          "name": "maxLines",
+          "type": "1 | 2 | 3",
+          "required": false,
+          "description": "Clamp to N lines with an ellipsis."
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "For `as=\"label\"`: the id of the associated control."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "extends": [
+        "Omit<HTMLAttributes<HTMLElement>, \"style\">"
+      ],
+      "source": "packages/ui/src/components/Text.tsx"
+    }
+  ],
+  "tokens": [
+    {
+      "path": "color.bg.canvas",
+      "cssVar": "--gija-color-bg-canvas",
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "Page background."
+    },
+    {
+      "path": "color.bg.subtle",
+      "cssVar": "--gija-color-bg-subtle",
+      "type": "color",
+      "value": "#F6F5F3",
+      "description": "Section backgrounds, image placeholders."
+    },
+    {
+      "path": "color.bg.muted",
+      "cssVar": "--gija-color-bg-muted",
+      "type": "color",
+      "value": "#ECEAE6",
+      "description": "Hover state on neutral surfaces."
+    },
+    {
+      "path": "color.text.primary",
+      "cssVar": "--gija-color-text-primary",
+      "type": "color",
+      "value": "#1C1A17",
+      "description": "Default body and heading text."
+    },
+    {
+      "path": "color.text.secondary",
+      "cssVar": "--gija-color-text-secondary",
+      "type": "color",
+      "value": "#6E6A63",
+      "description": "Supporting metadata: brand, size, timestamps."
+    },
+    {
+      "path": "color.text.inverse",
+      "cssVar": "--gija-color-text-inverse",
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "Text on brand or dark backgrounds."
+    },
+    {
+      "path": "color.text.brand",
+      "cssVar": "--gija-color-text-brand",
+      "type": "color",
+      "value": "#A8431F",
+      "description": "Links and brand-emphasised text."
+    },
+    {
+      "path": "color.text.critical",
+      "cssVar": "--gija-color-text-critical",
+      "type": "color",
+      "value": "#A3243A",
+      "description": "Error messages."
+    },
+    {
+      "path": "color.border.default",
+      "cssVar": "--gija-color-border-default",
+      "type": "color",
+      "value": "#D9D6D0",
+      "description": "Card outlines, input borders."
+    },
+    {
+      "path": "color.border.strong",
+      "cssVar": "--gija-color-border-strong",
+      "type": "color",
+      "value": "#6E6A63",
+      "description": "Hovered input borders."
+    },
+    {
+      "path": "color.border.focus",
+      "cssVar": "--gija-color-border-focus",
+      "type": "color",
+      "value": "#A8431F",
+      "description": "Focus ring. Never remove focus styles."
+    },
+    {
+      "path": "color.border.critical",
+      "cssVar": "--gija-color-border-critical",
+      "type": "color",
+      "value": "#A3243A",
+      "description": "Invalid input border."
+    },
+    {
+      "path": "color.action.primary",
+      "cssVar": "--gija-color-action-primary",
+      "type": "color",
+      "value": "#A8431F",
+      "description": "Primary button fill. One primary action per view."
+    },
+    {
+      "path": "color.action.primary-hover",
+      "cssVar": "--gija-color-action-primary-hover",
+      "type": "color",
+      "value": "#863418"
+    },
+    {
+      "path": "color.action.secondary",
+      "cssVar": "--gija-color-action-secondary",
+      "type": "color",
+      "value": "#FBF1EC",
+      "description": "Secondary button fill."
+    },
+    {
+      "path": "color.action.secondary-hover",
+      "cssVar": "--gija-color-action-secondary-hover",
+      "type": "color",
+      "value": "#F5DCD0"
+    },
+    {
+      "path": "color.status.success-bg",
+      "cssVar": "--gija-color-status-success-bg",
+      "type": "color",
+      "value": "#E1EEDF"
+    },
+    {
+      "path": "color.status.success-fg",
+      "cssVar": "--gija-color-status-success-fg",
+      "type": "color",
+      "value": "#2F6B33"
+    },
+    {
+      "path": "color.status.warning-bg",
+      "cssVar": "--gija-color-status-warning-bg",
+      "type": "color",
+      "value": "#F8ECCB"
+    },
+    {
+      "path": "color.status.warning-fg",
+      "cssVar": "--gija-color-status-warning-fg",
+      "type": "color",
+      "value": "#7A5A08"
+    },
+    {
+      "path": "color.status.critical-bg",
+      "cssVar": "--gija-color-status-critical-bg",
+      "type": "color",
+      "value": "#F7DCE0"
+    },
+    {
+      "path": "color.status.critical-fg",
+      "cssVar": "--gija-color-status-critical-fg",
+      "type": "color",
+      "value": "#A3243A"
+    },
+    {
+      "path": "color.status.neutral-bg",
+      "cssVar": "--gija-color-status-neutral-bg",
+      "type": "color",
+      "value": "#ECEAE6"
+    },
+    {
+      "path": "color.status.neutral-fg",
+      "cssVar": "--gija-color-status-neutral-fg",
+      "type": "color",
+      "value": "#3D3A35"
+    },
+    {
+      "path": "color.overlay.scrim",
+      "cssVar": "--gija-color-overlay-scrim",
+      "type": "color",
+      "value": "rgba(28, 26, 23, 0.56)",
+      "description": "Backdrop behind modals."
+    },
+    {
+      "path": "space.0",
+      "cssVar": "--gija-space-0",
+      "type": "dimension",
+      "value": "0px"
+    },
+    {
+      "path": "space.1",
+      "cssVar": "--gija-space-1",
+      "type": "dimension",
+      "value": "4px"
+    },
+    {
+      "path": "space.2",
+      "cssVar": "--gija-space-2",
+      "type": "dimension",
+      "value": "8px"
+    },
+    {
+      "path": "space.3",
+      "cssVar": "--gija-space-3",
+      "type": "dimension",
+      "value": "12px"
+    },
+    {
+      "path": "space.4",
+      "cssVar": "--gija-space-4",
+      "type": "dimension",
+      "value": "16px"
+    },
+    {
+      "path": "space.6",
+      "cssVar": "--gija-space-6",
+      "type": "dimension",
+      "value": "24px"
+    },
+    {
+      "path": "space.8",
+      "cssVar": "--gija-space-8",
+      "type": "dimension",
+      "value": "32px"
+    },
+    {
+      "path": "space.12",
+      "cssVar": "--gija-space-12",
+      "type": "dimension",
+      "value": "48px"
+    },
+    {
+      "path": "radius.sm",
+      "cssVar": "--gija-radius-sm",
+      "type": "dimension",
+      "value": "4px",
+      "description": "Badges, small controls."
+    },
+    {
+      "path": "radius.md",
+      "cssVar": "--gija-radius-md",
+      "type": "dimension",
+      "value": "8px",
+      "description": "Buttons, inputs, cards."
+    },
+    {
+      "path": "radius.lg",
+      "cssVar": "--gija-radius-lg",
+      "type": "dimension",
+      "value": "16px",
+      "description": "Modals, sheets."
+    },
+    {
+      "path": "radius.full",
+      "cssVar": "--gija-radius-full",
+      "type": "dimension",
+      "value": "9999px",
+      "description": "Pills, avatars, icon buttons."
+    },
+    {
+      "path": "font.family.base",
+      "cssVar": "--gija-font-family-base",
+      "type": "fontFamily",
+      "value": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
+    },
+    {
+      "path": "font.size.caption",
+      "cssVar": "--gija-font-size-caption",
+      "type": "dimension",
+      "value": "12px"
+    },
+    {
+      "path": "font.size.body",
+      "cssVar": "--gija-font-size-body",
+      "type": "dimension",
+      "value": "14px"
+    },
+    {
+      "path": "font.size.body-lg",
+      "cssVar": "--gija-font-size-body-lg",
+      "type": "dimension",
+      "value": "16px"
+    },
+    {
+      "path": "font.size.title",
+      "cssVar": "--gija-font-size-title",
+      "type": "dimension",
+      "value": "20px"
+    },
+    {
+      "path": "font.size.heading",
+      "cssVar": "--gija-font-size-heading",
+      "type": "dimension",
+      "value": "28px"
+    },
+    {
+      "path": "font.weight.regular",
+      "cssVar": "--gija-font-weight-regular",
+      "type": "fontWeight",
+      "value": 400
+    },
+    {
+      "path": "font.weight.medium",
+      "cssVar": "--gija-font-weight-medium",
+      "type": "fontWeight",
+      "value": 500
+    },
+    {
+      "path": "font.weight.bold",
+      "cssVar": "--gija-font-weight-bold",
+      "type": "fontWeight",
+      "value": 700
+    },
+    {
+      "path": "font.line-height.tight",
+      "cssVar": "--gija-font-line-height-tight",
+      "type": "number",
+      "value": 1.25
+    },
+    {
+      "path": "font.line-height.base",
+      "cssVar": "--gija-font-line-height-base",
+      "type": "number",
+      "value": 1.5
+    },
+    {
+      "path": "shadow.raised",
+      "cssVar": "--gija-shadow-raised",
+      "type": "shadow",
+      "value": "0 1px 2px rgba(28, 26, 23, 0.08), 0 2px 8px rgba(28, 26, 23, 0.06)",
+      "description": "Hovered cards."
+    },
+    {
+      "path": "shadow.overlay",
+      "cssVar": "--gija-shadow-overlay",
+      "type": "shadow",
+      "value": "0 8px 32px rgba(28, 26, 23, 0.24)",
+      "description": "Modals and popovers."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{ "name": "@gija/mcp-server", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts",
+  "bin": { "gija-mcp": "src/index.ts" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.0", "@gija/docs": "*", "@gija/lint": "*", "@gija/tokens": "*", "zod": "^4.0.0" } }

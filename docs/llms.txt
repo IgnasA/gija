@@ -1,0 +1,29 @@
+# Gija design system
+
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash b0ad5f6f7d04.
+
+## Setup
+- import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
+- import { Button, Stack, Text } from "@gija/ui";
+
+## Rules
+- Import every component from "@gija/ui". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.
+- Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
+- Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).
+- If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.
+- Do not use internal `gija-*` class names; they are private to the component library.
+- One primary Button per view. In button groups the primary action goes last.
+- Every image needs meaningful alt text; every form field needs a visible label.
+
+## Components
+- [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+- [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+- [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
+- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+- [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
+- [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
+- [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
+
+## Tokens
+- [Semantic tokens](tokens.md): colour, space, radius, font and shadow CSS variables.

@@ -1,0 +1,34 @@
+{
+  "name": "gija",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "evals"
+  ],
+  "scripts": {
+    "postinstall": "npm run tokens:build --silent",
+    "tokens:build": "tsx packages/tokens/src/build.ts",
+    "docs:build": "tsx packages/docs/src/build.ts",
+    "docs:check": "tsx packages/docs/src/build.ts --check",
+    "mcp": "tsx packages/mcp-server/src/index.ts",
+    "mcp:smoke": "tsx packages/mcp-server/src/smoke.ts",
+    "lint:code": "tsx packages/lint/src/cli.ts",
+    "eval": "tsx evals/src/run.ts",
+    "eval:compare": "tsx evals/src/compare.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

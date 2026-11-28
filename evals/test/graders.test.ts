@@ -1,0 +1,34 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { gradeA11y, gradeLint, gradeRender, gradeRequirements, gradeTypecheck, overall, renderToHtml } from "../src/graders.ts";
+import type { Task } from "../src/types.ts";
+
+const tasks: Task[] = JSON.parse(readFileSync(new URL("../tasks/tasks.json", import.meta.url), "utf8"));
+const fixture = (cond: string, id: string) => readFileSync(new URL(`../fixtures/${cond}/${id}.tsx`, import.meta.url), "utf8");
+
+async function grade(task: Task, code: string) {
+  const r = await renderToHtml(code);
+  const grades = {
+    typecheck: gradeTypecheck(code),
+    lint: gradeLint(code),
+    render: gradeRender(r),
+    a11y: await gradeA11y(r.html),
+    requirements: gradeRequirements(task, code, r.html),
+  };
+  return overall(grades);
+}
+
+// Meta-eval: if the graders can't tell known-good from known-bad, no eval number means anything.
+describe.each(["seller-wardrobe", "make-offer", "order-summary"])("graders on %s", (id) => {
+  it("score the good fixture well above the naive one", async () => {
+    const task = tasks.find((t) => t.id === id)!;
+    const good = await grade(task, fixture("good", id));
+    const naive = await grade(task, fixture("naive", id));
+    expect(good).toBeGreaterThan(0.9);
+    expect(good - naive).toBeGreaterThan(0.3);
+  });
+});
+
+it("treats an empty render as a failure", () => {
+  expect(gradeRender({ html: "" }).score).toBe(0);
+});
