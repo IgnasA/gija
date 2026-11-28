@@ -21,6 +21,13 @@ describe("tokens", () => {
   it("only exposes semantic tokens to product code", () => {
     expect(semanticTokens.every((t) => !t.path.startsWith("palette."))).toBe(true);
   });
+  // v3: secondary text is used at caption size for metadata and hints, so hold it to AAA (7:1) on canvas.
+  it("keeps small secondary text at AAA contrast on canvas", () => {
+    expect(contrast(v("color.text.secondary"), v("color.bg.canvas"))).toBeGreaterThanOrEqual(7);
+  });
+  it("keeps captions at 13px or larger", () => {
+    expect(parseInt(v("font.size.caption"))).toBeGreaterThanOrEqual(13);
+  });
   // jsdom can't measure contrast, so it's enforced here, on every pair the components actually use.
   it.each([
     ["color.text.inverse", "color.action.primary"],
