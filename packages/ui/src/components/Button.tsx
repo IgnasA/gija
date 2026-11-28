@@ -7,8 +7,10 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: "sm" | "md" | "lg";
   /** Stretch to the container width (mobile CTAs, modal footers). */
   fullWidth?: boolean;
-  /** Shows a spinner, sets aria-busy and blocks clicks. */
+  /** Shows a spinner, switches to a quieter "in progress" fill, sets aria-busy and blocks clicks. */
   loading?: boolean;
+  /** Label while loading, describing the action in progress (e.g. "Uploading…"). Defaults to the normal label. */
+  loadingLabel?: string;
   /** Decorative icon before the label. */
   iconStart?: ReactNode;
   children: ReactNode;
@@ -19,6 +21,7 @@ export function Button({
   size = "md",
   fullWidth = false,
   loading = false,
+  loadingLabel,
   iconStart,
   type = "button",
   disabled,
@@ -35,7 +38,7 @@ export function Button({
       {...rest}
     >
       {loading ? <span className="gija-button__spinner" aria-hidden="true" /> : iconStart && <span aria-hidden="true">{iconStart}</span>}
-      <span>{children}</span>
+      <span>{loading && loadingLabel ? loadingLabel : children}</span>
     </button>
   );
 }

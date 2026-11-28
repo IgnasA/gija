@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 2a6807ff23b8.
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 733f7f195a75.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.

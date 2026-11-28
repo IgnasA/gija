@@ -18,6 +18,7 @@ export const meta: ComponentMeta = {
     "Label must describe the action (\"Buy now\", not \"Click here\").",
     "Icon-only buttons are not supported yet; always include a text label.",
     "Use `loading` instead of disabling during async work so screen readers announce busy state.",
+    "Pair `loading` with `loadingLabel` naming the action in progress (\"Uploading…\", \"Sending offer…\").",
   ],
   examples: [
     {
@@ -27,7 +28,7 @@ export const meta: ComponentMeta = {
   <Button>Buy now</Button>
 </Stack>`,
     },
-    { title: "Async submit", code: `<Button type="submit" loading={isSaving} fullWidth>Upload item</Button>` },
+    { title: "Async submit", code: `<Button type="submit" loading={isSaving} loadingLabel="Uploading…" fullWidth>Upload item</Button>` },
   ],
   replacesElements: ["button"],
   related: ["Modal", "Stack"],

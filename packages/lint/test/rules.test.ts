@@ -74,6 +74,9 @@ export default () => <Stack as="form" gap={4} onSubmit={(e: FormEvent<HTMLFormEl
   it("still rejects attributes the element doesn't have", () => {
     expect(typecheck(`import { Stack } from "@gija/ui";\nexport default () => <Stack as="section" href="/x" />;`).length).toBeGreaterThan(0);
   });
+  it("accepts Button loadingLabel", () => {
+    expect(typecheck(`import { Button } from "@gija/ui";\nexport default () => <Button loading loadingLabel="Uploading…">Upload</Button>;`)).toEqual([]);
+  });
   it("accepts ItemCard status and headingLevel, and Grid", () => {
     const code = `import { Grid, ItemCard } from "@gija/ui";
 export default () => <Grid columns={3}><ItemCard title="Shirt" price={10} imageSrc="/a.jpg" imageAlt="Shirt" status="sold" headingLevel={2} /></Grid>;`;

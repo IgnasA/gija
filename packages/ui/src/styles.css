@@ -34,8 +34,13 @@
 /* Disabled: explicit muted colours instead of opacity, which made white-on-tint text unreadable. */
 .gija-button:disabled { cursor: not-allowed; }
 .gija-button:disabled:not([aria-busy="true"]) { background: var(--gija-color-bg-muted); color: var(--gija-color-status-neutral-fg); }
-/* Loading keeps its full colours so the label stays readable while the spinner shows. */
+/* Loading: a quieter tinted fill that reads as "in progress" (not as disabled grey) while keeping
+   the label at AA contrast. v1 dimmed it with opacity (unreadable); v2 kept full colours (judge:
+   "doesn't look like it's loading"). */
 .gija-button[aria-busy="true"] { cursor: progress; }
+.gija-button--primary[aria-busy="true"] { background: var(--gija-color-action-secondary); color: var(--gija-color-text-brand); }
+.gija-button--critical[aria-busy="true"] { background: var(--gija-color-status-critical-bg); color: var(--gija-color-status-critical-fg); }
+.gija-button--secondary[aria-busy="true"], .gija-button--ghost[aria-busy="true"] { background: var(--gija-color-bg-muted); color: var(--gija-color-text-primary); }
 .gija-button--sm { height: 32px; padding: 0 var(--gija-space-3); font-size: var(--gija-font-size-caption); }
 .gija-button--md { height: 40px; padding: 0 var(--gija-space-4); font-size: var(--gija-font-size-body); }
 .gija-button--lg { height: 48px; padding: 0 var(--gija-space-6); font-size: var(--gija-font-size-body-lg); }

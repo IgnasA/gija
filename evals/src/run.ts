@@ -102,7 +102,8 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
   const { code: _c, answer: _a, ...generation } = gen;
   const result: SampleResult = { task: task.id, condition, trial, generation, grades, overall: overall(grades) };
   writeFileSync(`${base}.json`, JSON.stringify(result, null, 2));
-  console.log(`  ${condition.padEnd(14)} ${task.id.padEnd(18)} #${trial}  overall ${(result.overall * 100).toFixed(0).padStart(3)}%${gen.error ? `  (${gen.error})` : ""}`);
+  const visual = grades.visual ? `  visual ${(grades.visual.score * 100).toFixed(0).padStart(3)}%` : "";
+  console.log(`  ${condition.padEnd(14)} ${task.id.padEnd(18)} #${trial}  overall ${(result.overall * 100).toFixed(0).padStart(3)}%${visual}${gen.error ? `  (${gen.error})` : ""}`);
   return result;
 }
 
@@ -136,6 +137,6 @@ const report = markdownReport(run);
 writeFileSync(join(outDir, "report.md"), report);
 writeFileSync(join(evalsDir, "results", "latest.txt"), runId);
 
-console.log("\n" + report.split("## Overall by task")[0]);
+console.log("\n" + report);
 for (const s of summarise(run)) if (s.failures) console.log(`⚠ ${s.condition}: ${s.failures} sample(s) produced no code`);
 console.log(`Full report: ${join(outDir, "report.md")}`);
