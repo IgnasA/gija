@@ -1,0 +1,66 @@
+name: A/B design judge
+# Re-renders the saved outputs of an earlier eval run with two design versions and asks the judge
+# which is better. No generation cost: only judge calls on pairs that actually look different.
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Actions run ID of an earlier eval run (the number in its URL) whose outputs to reuse
+        required: true
+      base_ref:
+        description: Git ref of the "before" design (e.g. a commit SHA or main~1)
+        required: true
+      head_ref:
+        description: Git ref of the "after" design (empty = the branch this workflow runs on)
+        default: ""
+      focus:
+        description: The one question the judge answers
+        default: "Overall visual quality: which version would a strict senior product designer rather ship?"
+      both_orders:
+        description: Judge each pair in both orders (≈2× cost, removes position bias)
+        type: boolean
+        default: true
+      tasks:
+        description: Comma-separated task ids (empty = all)
+        default: ""
+      dry_run:
+        description: Only render and count changed pairs (free)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npx playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: eval-results
+          path: evals/results
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Judge
+        run: |
+          RUN=$(cat evals/results/latest.txt)
+          ARGS=(--run "$RUN" --base "${{ inputs.base_ref }}" --focus "${{ inputs.focus }}")
+          [ -n "${{ inputs.head_ref }}" ] && ARGS+=(--head "${{ inputs.head_ref }}")
+          [ -n "${{ inputs.tasks }}" ] && ARGS+=(--tasks "${{ inputs.tasks }}")
+          [ "${{ inputs.both_orders }}" = "true" ] && ARGS+=(--both-orders)
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
+          npm run eval:ab -- "${ARGS[@]}"
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+      - name: Report
+        if: always()
+        run: cat "evals/results/$(cat evals/results/latest-ab.txt)/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ab-results, path: "evals/results/ab-*" }
