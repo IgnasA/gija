@@ -7,7 +7,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: "sm" | "md" | "lg";
   /** Stretch to the container width (mobile CTAs, modal footers). */
   fullWidth?: boolean;
-  /** Shows a spinner, switches to a quieter "in progress" fill, sets aria-busy and blocks clicks. */
+  /** Shows a spinner, sets aria-busy and blocks clicks. Keeps the variant colours; pair with `loadingLabel`. */
   loading?: boolean;
   /** Label while loading, describing the action in progress (e.g. "Uploading…"). Defaults to the normal label. */
   loadingLabel?: string;

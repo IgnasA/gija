@@ -24,7 +24,7 @@ import { Button } from "@gija/ui";
 | `variant` | `"primary" \| "secondary" \| "ghost" \| "critical"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. |
 | `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
 | `fullWidth` | `boolean` | no | `false` | Stretch to the container width (mobile CTAs, modal footers). |
-| `loading` | `boolean` | no | `false` | Shows a spinner, switches to a quieter "in progress" fill, sets aria-busy and blocks clicks. |
+| `loading` | `boolean` | no | `false` | Shows a spinner, sets aria-busy and blocks clicks. Keeps the variant colours; pair with `loadingLabel`. |
 | `loadingLabel` | `string` | no |  | Label while loading, describing the action in progress (e.g. "Uploading…"). Defaults to the normal label. |
 | `iconStart` | `ReactNode` | no |  | Decorative icon before the label. |
 | `children` | `ReactNode` | yes |  |  |

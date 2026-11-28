@@ -1,7 +1,7 @@
 {
   "system": "Gija",
   "version": "0.1.0",
-  "sourceHash": "733f7f195a75",
+  "sourceHash": "dc31b238e9b6",
   "setup": [
     "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
     "import { Button, Stack, Text } from \"@gija/ui\";"
@@ -159,7 +159,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Shows a spinner, switches to a quieter \"in progress\" fill, sets aria-busy and blocks clicks."
+          "description": "Shows a spinner, sets aria-busy and blocks clicks. Keeps the variant colours; pair with `loadingLabel`."
         },
         {
           "name": "loadingLabel",
