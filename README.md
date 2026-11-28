@@ -1,8 +1,6 @@
 # Gija: an AI-ready design system
 
-*Gija* is Lithuanian for a single strand of thread: the thing every piece of fabric is woven from.
-
-A small design system for a second-hand marketplace, built so that **AI agents can build on-brand UI with it, and so we can measure whether they do**.
+A small design system for a marketplace, built so that **AI agents can build on-brand UI with it, and so we can measure whether they do**.
 
 Most design systems are made for people reading Figma. Agents read code, types and docs. Gija treats agents as first-class consumers:
 
