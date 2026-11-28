@@ -6,7 +6,7 @@
 | `var(--gija-color-bg-subtle)` | `#F6F5F3` | Section backgrounds, image placeholders. |
 | `var(--gija-color-bg-muted)` | `#ECEAE6` | Hover state on neutral surfaces. |
 | `var(--gija-color-text-primary)` | `#1C1A17` | Default body and heading text. |
-| `var(--gija-color-text-secondary)` | `#6E6A63` | Supporting metadata: brand, size, timestamps. |
+| `var(--gija-color-text-secondary)` | `#5A564F` | Supporting metadata: brand, size, timestamps, hints. ≥7:1 on canvas so small text stays readable. |
 | `var(--gija-color-text-inverse)` | `#FFFFFF` | Text on brand or dark backgrounds. |
 | `var(--gija-color-text-brand)` | `#A8431F` | Links and brand-emphasised text. |
 | `var(--gija-color-text-critical)` | `#A3243A` | Error messages. |
@@ -40,7 +40,7 @@
 | `var(--gija-radius-lg)` | `16px` | Modals, sheets. |
 | `var(--gija-radius-full)` | `9999px` | Pills, avatars, icon buttons. |
 | `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` |  |
-| `var(--gija-font-size-caption)` | `12px` |  |
+| `var(--gija-font-size-caption)` | `13px` |  |
 | `var(--gija-font-size-body)` | `14px` |  |
 | `var(--gija-font-size-body-lg)` | `16px` |  |
 | `var(--gija-font-size-title)` | `20px` |  |

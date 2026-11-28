@@ -1,7 +1,7 @@
 {
   "system": "Gija",
   "version": "0.1.0",
-  "sourceHash": "dc31b238e9b6",
+  "sourceHash": "f6f5dc9b708c",
   "setup": [
     "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
     "import { Button, Stack, Text } from \"@gija/ui\";"
@@ -852,8 +852,8 @@
       "path": "color.text.secondary",
       "cssVar": "--gija-color-text-secondary",
       "type": "color",
-      "value": "#6E6A63",
-      "description": "Supporting metadata: brand, size, timestamps."
+      "value": "#5A564F",
+      "description": "Supporting metadata: brand, size, timestamps, hints. ≥7:1 on canvas so small text stays readable."
     },
     {
       "path": "color.text.inverse",
@@ -1071,7 +1071,7 @@
       "path": "font.size.caption",
       "cssVar": "--gija-font-size-caption",
       "type": "dimension",
-      "value": "12px"
+      "value": "13px"
     },
     {
       "path": "font.size.body",

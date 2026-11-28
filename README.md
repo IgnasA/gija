@@ -137,6 +137,19 @@ Three $0.15–0.23 runs of `upload-form` only (llms-full + mcp, 3 trials each), 
 - **What's left is the brief and the type scale.** 3/6 notes still want the label to say "Upload" (the judge reading the brief literally: a rubric fix), and 5/6 flag the small, low-contrast hint text.
 - **Caching, measured:** warming the cache before running in parallel took llms-full from $0.030 to $0.015 per sample (0% → 66% cache hits) and mcp from $0.033 to $0.023. The whole run went from $0.228 to **$0.148 (−35%)**. A full PR run is now estimated at **~$0.95** (was $2.30).
 
+### v3: larger, higher-contrast secondary text: a null result ([PR #4](https://github.com/IgnasA/gija/pull/4))
+
+Caption 12→13px and secondary text 5.4:1→7.3:1 (AAA), aimed at the judge's most frequent complaint. Full run, $0.98:
+
+| | v2 | v3 |
+| --- | --- | --- |
+| Mean visual (llms-full / mcp) | 76.2 / 76.5 | 76.2 / 77.1 |
+| Notes flagging "small / low-contrast" text | 21 / 42 | **21 / 42** |
+
+Text that now passes AAA is called "small and low-contrast" exactly as often as before, so that note is a stock remark, not a reading of the screenshot. The judge also claimed twice that a sold item "still shows an active favourite heart", which it doesn't. Merged on accessibility grounds, recorded as a **null result for the eval**. Conclusion: absolute 1–5 judging can't detect small design changes; next step is pairwise A/B judging of the same agent code rendered with both designs.
+
+Measured cost at full scale: cache hits 94% (llms-full) and 87% (mcp), generation $0.013 and $0.024 per sample, judge $0.20 per run, **$0.98 total** (was $2.30).
+
 ### Offline fixtures
 
 `npm run eval -- --fixtures evals/fixtures --screenshots` grades hand-written "good" vs "naive" outputs with no API key. The naive wardrobe passes `price="€24.50"` and renders **€NaN** on every card; the naive offer dialog uses `<Modal isOpen>` and renders **nothing**, which is why an empty render counts as a failure.
