@@ -19,6 +19,11 @@ export default () => <Stack gap={4}><Text as="h1" variant="heading">Hi</Text><Bu
       expect.arrayContaining(["no-hardcoded-spacing", "no-hardcoded-color", "no-inline-style"]),
     );
   });
+  it("labels radius as radius, not colour, and ignores colourless borders", () => {
+    expect(rules(`export default () => <img style={{ borderRadius: 8 }} />;`)).toEqual(["no-inline-style", "no-hardcoded-radius"]);
+    expect(rules(`export default () => <hr style={{ border: 0 }} />;`)).toEqual(["no-inline-style"]);
+    expect(rules(`export default () => <hr style={{ borderTop: "1px solid grey" }} />;`)).toEqual(["no-inline-style", "no-hardcoded-color"]);
+  });
   it("allows token-based inline values but still warns about inline style", () => {
     expect(rules(`export default () => <div style={{ padding: "var(--gija-space-4)" }} />;`)).toEqual(["no-inline-style"]);
   });

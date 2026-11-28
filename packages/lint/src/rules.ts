@@ -22,7 +22,12 @@ for (const m of componentMeta) for (const el of m.replacesElements ?? []) replac
 
 const COLOR_LITERAL = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(/;
 const SPACING_KEYS = /^(margin|padding|gap|rowGap|columnGap|inset|top|right|bottom|left)/;
-const COLOR_KEYS = /(color|background|border|fill|stroke|shadow|outline)/i;
+// Keys whose whole value is a colour.
+const COLOR_KEYS = /^(color|background|backgroundColor|fill|stroke|boxShadow|textShadow|border(Top|Right|Bottom|Left)?Color|outlineColor|caretColor|accentColor)$/;
+// Shorthands that may contain a colour among other parts ("1px solid #ddd"); flagged only if a colour is present.
+const COLOR_SHORTHAND_KEYS = /^(border(Top|Right|Bottom|Left)?|outline)$/;
+const NAMED_COLOR = /\b(black|white|red|green|blue|gr[ae]y|silver|orange|yellow|purple|pink|brown|navy|teal|beige)\b/i;
+const RADIUS_KEYS = /radius/i;
 const TOKEN_VAR = /var\(\s*(--gija-[a-z0-9-]+)\s*\)/g;
 
 function levenshtein(a: string, b: string) {
@@ -97,8 +102,13 @@ export function runRules(source: string, fileName = "Generated.tsx"): Violation[
               const usesToken = valueText.includes("var(--gija-");
               if (SPACING_KEYS.test(key) && !usesToken && !/^['"`]?(0|auto|0px)['"`]?$/.test(valueText))
                 report(prop, "no-hardcoded-spacing", "error", `Hard-coded ${key}: ${valueText}.`, "Use Stack gap/padding, or var(--gija-space-N).");
-              if (COLOR_KEYS.test(key) && !usesToken && !/^['"`](transparent|inherit|currentColor|none)['"`]$/.test(valueText))
+              const isColorValue =
+                (COLOR_KEYS.test(key) && !/^['"`](transparent|inherit|currentColor|none)['"`]$/.test(valueText)) ||
+                (COLOR_SHORTHAND_KEYS.test(key) && (COLOR_LITERAL.test(valueText) || NAMED_COLOR.test(valueText)));
+              if (isColorValue && !usesToken)
                 report(prop, "no-hardcoded-color", "error", `Hard-coded ${key}: ${valueText}.`, "Use a component tone/variant, or a semantic var(--gija-color-…).");
+              if (RADIUS_KEYS.test(key) && !usesToken && !/^['"`]?0(px)?['"`]?$/.test(valueText))
+                report(prop, "no-hardcoded-radius", "error", `Hard-coded ${key}: ${valueText}.`, "Use var(--gija-radius-sm|md|lg|full), or a component that owns its shape.");
             }
           }
         }

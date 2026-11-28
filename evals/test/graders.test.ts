@@ -32,3 +32,7 @@ describe.each(["seller-wardrobe", "make-offer", "order-summary"])("graders on %s
 it("treats an empty render as a failure", () => {
   expect(gradeRender({ html: "" }).score).toBe(0);
 });
+
+it("doesn't penalise an agent for rendering its own <main>", async () => {
+  expect((await gradeA11y(`<main><h1>Favourites</h1><p>Nothing yet</p></main>`)).details).toEqual([]);
+});
