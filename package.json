@@ -18,7 +18,9 @@
     "eval:compare": "tsx evals/src/compare.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "eval:ab": "tsx evals/src/ab.ts"
+    "eval:ab": "tsx evals/src/ab.ts",
+    "showcase:build": "tsx showcase/build.ts",
+    "replay:build": "tsx showcase/replay-build.ts"
   },
   "devDependencies": {
     "@types/jsdom": "^21.1.7",

@@ -19,6 +19,20 @@ components/*.meta.ts ┘         │
         └──────────────► evals/ ──────────┘  tasks × conditions → graders → report
 ```
 
+## See it
+
+- **[Component showcase](https://claude.ai/artifact/HZT3ESs7togtDK4FJmegSS)**: every component rendered live from `@gija/ui`, the tokens, the rules agents get with each component, and real `validate_code` output.
+- **[Agent replay](https://claude.ai/artifact/78TBkNAaZEN6LL8Say8QGT)**: a step-through of one recorded eval session (v1 baseline, seller header, MCP). The agent looks up five components, `validate_code` rejects `padding={5}`, it reads the spacing scale, fixes it to 6 and scores 96%.
+
+Both are single self-contained HTML files built from this repo:
+
+```bash
+npm run showcase:build   # showcase/dist/index.html, from the current components and docs
+npm run replay:build     # showcase/dist/replay.html, from evals/baselines/v1-baseline.json
+```
+
+The replay re-runs the MCP tools from the commit the run used (its docs hash must match the one the run recorded), because the run saved tool inputs but not outputs. It renders the agent's code with that commit's design.
+
 ## Quick start
 
 ```bash
@@ -49,6 +63,7 @@ Using it from Claude Code: the repo ships `.mcp.json` (registers the `gija` serv
 | `packages/lint` | Design rules written as fix-it messages for agents (raw elements, hard-coded colour/spacing, hallucinated tokens with "did you mean", foreign UI libs, Tailwind, private classes) + an in-memory type-check against the real component types. |
 | `packages/mcp-server` | `list_components`, `get_component`, `get_tokens`, `search_docs`, `validate_code`, plus an `llms.txt` resource. Docs are built from source at startup, so the server can't serve stale docs. |
 | `evals` | Tasks, conditions, graders, runner, reports, comparisons. |
+| `showcase` | Builds the component showcase and the agent replay pages. |
 
 ## The evals
 
