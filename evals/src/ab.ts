@@ -73,7 +73,7 @@ mkdirSync(outDir, { recursive: true });
 console.log(`A/B ${versions.base.label} → ${versions.head.label} on ${samples.length} outputs of ${source.runId} → ${outDir}`);
 console.log(`Focus: ${args.focus}`);
 
-type Outcome = Verdict | "identical" | "unrenderable";
+type Outcome = Verdict | "identical" | "unrenderable" | "failed";
 interface PairResult {
   task: string;
   condition: string;
@@ -81,6 +81,8 @@ interface PairResult {
   outcome: Outcome;
   judgements: PairJudgement[];
   costUsd: number;
+  /** Why the judge call failed (outcome "failed"); such pairs count neither way. */
+  error?: string;
 }
 const results: PairResult[] = [];
 let abortedReason: string | undefined;
@@ -124,8 +126,9 @@ for (const s of samples) {
         abortedReason = String(e instanceof Error ? e.message : e);
         break;
       }
-      console.warn(`  (judge failed for ${s.task} #${s.trial}: ${e instanceof Error ? e.message.slice(0, 120) : e})`);
-      continue;
+      result.outcome = "failed";
+      result.error = e instanceof Error ? e.message.slice(0, 200) : String(e);
+      result.costUsd = result.judgements.reduce((t, j) => t + (j.costUsd ?? 0), 0);
     }
   }
   results.push(result);
@@ -135,7 +138,8 @@ for (const s of samples) {
 
 // ---------- summary ----------
 const count = (o: Outcome, rs = results) => rs.filter((r) => r.outcome === o).length;
-const changed = results.filter((r) => !["identical", "unrenderable"].includes(r.outcome));
+const changed = results.filter((r) => !["identical", "unrenderable", "failed"].includes(r.outcome));
+const failed = results.filter((r) => r.outcome === "failed");
 const head = count("head");
 const baseWins = count("base");
 const ties = count("tie");
@@ -149,7 +153,7 @@ const verdict =
 
 const byTask = [...new Set(results.map((r) => r.task))].map((t) => {
   const rs = results.filter((r) => r.task === t);
-  return `| ${t} | ${count("head", rs)} | ${count("base", rs)} | ${count("tie", rs)} | ${count("identical", rs)} |`;
+  return `| ${t} | ${count("head", rs)} | ${count("base", rs)} | ${count("tie", rs)} | ${count("identical", rs)} | ${count("failed", rs)} |`;
 });
 
 const report = [
@@ -161,14 +165,15 @@ const report = [
   "",
   `**Verdict: ${verdict}**${args["dry-run"] ? "" : ` — head ${head}, base ${baseWins}, tie ${ties} (sign test p = ${p.toFixed(3)})`}`,
   "",
-  `${results.length} pairs: ${changed.length} visibly different, ${count("identical")} pixel-identical (not judged), ${count("unrenderable")} unrenderable.`,
+  `${results.length} pairs: ${changed.length} judged, ${count("identical")} pixel-identical (not judged), ${count("unrenderable")} unrenderable, ${failed.length} judge failures (counted neither way).`,
+  ...failed.map((r) => `- ⚠ judge failed on ${r.condition}/${r.task} #${r.trial}: ${r.error}`),
   args["dry-run"]
     ? `Estimated cost to judge: ~$${(changed.length * perCall * (args["both-orders"] ? 2 : 1)).toFixed(2)}`
     : `Spent: $${spent.toFixed(2)}. Position check: Image A picked in ${pickedA}/${allJudgements.length} decisive judgements (≈50% means no position bias).`,
   ...(abortedReason ? ["", `✖ Aborted early: ${abortedReason.slice(0, 160)}`] : []),
   "",
-  "| Task | Head wins | Base wins | Tie | Identical |",
-  "| --- | --- | --- | --- | --- |",
+  "| Task | Head wins | Base wins | Tie | Identical | Failed |",
+  "| --- | --- | --- | --- | --- | --- |",
   ...byTask,
   "",
   "## Judge reasons",
