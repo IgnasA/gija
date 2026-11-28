@@ -137,7 +137,7 @@ Three $0.15–0.23 runs of `upload-form` only (llms-full + mcp, 3 trials each), 
 - **What's left is the brief and the type scale.** 3/6 notes still want the label to say "Upload" (the judge reading the brief literally: a rubric fix), and 5/6 flag the small, low-contrast hint text.
 - **Caching, measured:** warming the cache before running in parallel took llms-full from $0.030 to $0.015 per sample (0% → 66% cache hits) and mcp from $0.033 to $0.023. The whole run went from $0.228 to **$0.148 (−35%)**. A full PR run is now estimated at **~$0.95** (was $2.30).
 
-### v3: larger, higher-contrast secondary text: a null result ([PR #4](https://github.com/IgnasA/gija/pull/4))
+### v3: larger, higher-contrast secondary text ([PR #4](https://github.com/IgnasA/gija/pull/4)): invisible to absolute judging, decisive under A/B
 
 Caption 12→13px and secondary text 5.4:1→7.3:1 (AAA), aimed at the judge's most frequent complaint. Full run, $0.98:
 
@@ -146,7 +146,17 @@ Caption 12→13px and secondary text 5.4:1→7.3:1 (AAA), aimed at the judge's m
 | Mean visual (llms-full / mcp) | 76.2 / 76.5 | 76.2 / 77.1 |
 | Notes flagging "small / low-contrast" text | 21 / 42 | **21 / 42** |
 
-Text that now passes AAA is called "small and low-contrast" exactly as often as before, so that note is a stock remark, not a reading of the screenshot. The judge also claimed twice that a sold item "still shows an active favourite heart", which it doesn't. Merged on accessibility grounds, recorded as a **null result for the eval**. Conclusion: absolute 1–5 judging can't detect small design changes; next step is pairwise A/B judging of the same agent code rendered with both designs.
+Text that now passes AAA is called "small and low-contrast" exactly as often as before, so that note is a stock remark, not a reading of the screenshot. The judge also claimed twice that a sold item "still shows an active favourite heart", which it doesn't. Merged on accessibility grounds while the absolute eval showed nothing.
+
+**Then the pairwise A/B judge settled it.** The 42 saved outputs of the v3 run were re-rendered with the design before v3 (`7dfa882`) and after, and judged in both orders on "readability of small secondary text" ($0.47, no regeneration):
+
+| | Absolute 1–5 judge | Pairwise A/B judge |
+| --- | --- | --- |
+| v3 vs before | no change (76→76; complaint rate 21/42 → 21/42) | **v3 wins 36–0, 0 ties** (sign test p ≈ 3×10⁻¹¹) |
+| Position bias | – | Image A picked 36/72 (exactly 50%) |
+| Pairs skipped as pixel-identical | – | 6 (screens without secondary text) |
+
+Every judged pair was won by v3 in *both* orders. The judge's reasons cite real measurements: one hint is 179px wide before and 194px after, a 0.92 ratio that matches 12→13px exactly. **Lesson: use absolute scores for gates and regressions, and pairwise comparisons of the same agent code for design decisions.** Caveat: the question named the changed property, so this shows the change is visible and in the right direction; an overall-quality A/B is the follow-up.
 
 Measured cost at full scale: cache hits 94% (llms-full) and 87% (mcp), generation $0.013 and $0.024 per sample, judge $0.20 per run, **$0.98 total** (was $2.30).
 
