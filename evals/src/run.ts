@@ -13,6 +13,7 @@ import { gradeA11y, gradeLint, gradeRender, gradeRequirements, gradeTypecheck, g
 import { markdownReport, summarise } from "./report.ts";
 import type { Generation, GradeResult, RunFile, SampleResult, Task } from "./types.ts";
 import { FatalRunError, isFatalApiError } from "./errors.ts";
+import { runWarmPool } from "./pool.ts";
 
 const HELP = `Usage: npm run eval -- [options]
 
@@ -154,34 +155,20 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
   return result;
 }
 
-// Simple concurrency pool.
+// One job group per condition (they share a cacheable system prompt); see runWarmPool.
 // In fixture mode only grade the files that exist.
 const hasFixture = (c: string, t: Task) => !fixturesDir || existsSync(join(fixturesDir, c, `${t.id}.tsx`));
-const jobs = regradeRun
-  ? regradeRun.samples
-      .filter((s) => conditionNames.includes(s.condition) && tasks.some((t) => t.id === s.task))
-      .map((s) => () => sample(tasks.find((t) => t.id === s.task)!, s.condition, s.trial))
-  : conditionNames.flatMap((c) =>
-      tasks.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
-    );
-const samples: SampleResult[] = [];
-let abortedReason: string | undefined;
-const totalJobs = jobs.length;
-const limit = savedDir ? 1 : Number(args.concurrency);
-console.log(`${regradeRun ? `Re-grading ${regradeRun.runId}:` : "Running"} ${jobs.length} samples (${conditionNames.join(", ")}) → ${outDir}`);
-await Promise.all(
-  Array.from({ length: limit }, async () => {
-    while (jobs.length && !abortedReason) {
-      try {
-        samples.push(await jobs.shift()!());
-      } catch (e) {
-        // Billing/auth errors will fail every remaining call: stop, but keep what we have.
-        if (e instanceof FatalRunError) abortedReason ??= e.message;
-        else throw e;
-      }
-    }
-  }),
+const groups: (() => Promise<SampleResult>)[][] = conditionNames.map((c) =>
+  regradeRun
+    ? regradeRun.samples
+        .filter((s) => s.condition === c && tasks.some((t) => t.id === s.task))
+        .map((s) => () => sample(tasks.find((t) => t.id === s.task)!, s.condition, s.trial))
+    : tasks.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
 );
+const totalJobs = groups.reduce((n, g) => n + g.length, 0);
+const limit = savedDir ? 1 : Number(args.concurrency);
+console.log(`${regradeRun ? `Re-grading ${regradeRun.runId}:` : "Running"} ${totalJobs} samples (${conditionNames.join(", ")}) → ${outDir}`);
+const { results: samples, abortedReason } = await runWarmPool(groups, limit);
 await closeMcp();
 
 // Money actually spent by this invocation: new generations plus new judge calls (carried grades cost nothing).
