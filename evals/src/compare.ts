@@ -2,7 +2,7 @@
  * Compare two runs: did the change (new docs, a new tool, a new model) actually help?
  *   npm run eval:compare -- <baselineRunId> [candidateRunId|latest]
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GRADERS, summarise } from "./report.ts";
@@ -10,11 +10,13 @@ import type { RunFile } from "./types.ts";
 
 const resultsDir = fileURLToPath(new URL("../results", import.meta.url));
 const resolveId = (id: string) => (id === "latest" ? readFileSync(join(resultsDir, "latest.txt"), "utf8").trim() : id);
-const load = (id: string): RunFile => JSON.parse(readFileSync(join(resultsDir, resolveId(id), "results.json"), "utf8"));
+/** Accepts a run id, "latest", or a path to a results.json file (e.g. a committed baseline). */
+const load = (id: string): RunFile =>
+  JSON.parse(readFileSync(id.endsWith(".json") && existsSync(id) ? id : join(resultsDir, resolveId(id), "results.json"), "utf8"));
 
 const [a, b = "latest"] = process.argv.slice(2);
 if (!a) {
-  console.error("Usage: npm run eval:compare -- <baselineRunId> [candidateRunId|latest]");
+  console.error("Usage: npm run eval:compare -- <baseline runId|results.json> [candidate runId|latest]");
   process.exit(2);
 }
 const base = load(a);
@@ -29,8 +31,9 @@ const delta = (x: number, y: number) => {
   return d === 0 ? "±0" : d > 0 ? `+${d}` : `${d}`;
 };
 
-console.log(`Baseline  ${base.runId} ${base.label ?? ""} (docs ${base.docsSourceHash})`);
-console.log(`Candidate ${cand.runId} ${cand.label ?? ""} (docs ${cand.docsSourceHash})\n`);
+console.log(`## Compared with baseline\n`);
+console.log(`- Baseline: \`${base.runId}\` ${base.label ?? ""} (docs ${base.docsSourceHash})`);
+console.log(`- Candidate: \`${cand.runId}\` ${cand.label ?? ""} (docs ${cand.docsSourceHash})\n`);
 const metrics = ["passRate", "overall", ...GRADERS];
 console.log(`| Condition | ${metrics.join(" | ")} | Input tok |`);
 console.log(`| --- | ${metrics.map(() => "---").join(" | ")} | --- |`);

@@ -54,6 +54,7 @@ jobs:
         if: always()
         run: |
           RUN=$(cat evals/results/latest.txt 2>/dev/null) && cat "evals/results/$RUN/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "No report produced" >> "$GITHUB_STEP_SUMMARY"
+          npm run --silent eval:compare -- evals/baselines/v1-baseline.json latest >> "$GITHUB_STEP_SUMMARY" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: eval-results, path: evals/results }
