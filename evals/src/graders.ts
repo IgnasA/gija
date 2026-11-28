@@ -3,7 +3,7 @@
  * you can read when a number moves. The LLM judge is optional and never the only signal.
  */
 import Anthropic from "@anthropic-ai/sdk";
-import { build } from "esbuild";
+import { build, type Plugin } from "esbuild";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -15,6 +15,7 @@ import ts from "typescript";
 import { runRules, lintScore, typecheck } from "@gija/lint";
 import { toCss } from "@gija/tokens";
 import type { GradeResult, Task } from "./types.ts";
+import { currentDesign, designCss, type DesignVersion } from "./design.ts";
 import { costOf } from "./pricing.ts";
 
 const evalsDir = fileURLToPath(new URL("..", import.meta.url));
@@ -65,7 +66,15 @@ export function gradeRequirements(task: Task, code: string, html: string | null)
 // ---------- render ----------
 
 let renderCounter = 0;
-export async function renderToHtml(code: string): Promise<{ html: string | null; error?: string }> {
+/** Points `@gija/ui` / `@gija/tokens` imports at a specific design version's sources. */
+const designPlugin = (d: DesignVersion): Plugin => ({
+  name: "gija-design-version",
+  setup(b) {
+    b.onResolve({ filter: /^@gija\/(ui|tokens)$/ }, (args) => ({ path: join(d.packagesDir, args.path.split("/")[1], "src", "index.ts") }));
+  },
+});
+
+export async function renderToHtml(code: string, design: DesignVersion = currentDesign): Promise<{ html: string | null; error?: string }> {
   mkdirSync(tmpDir, { recursive: true });
   const outFile = join(tmpDir, `render-${process.pid}-${renderCounter++}.mjs`);
   try {
@@ -80,6 +89,7 @@ export async function renderToHtml(code: string): Promise<{ html: string | null;
       loader: { ".css": "empty" },
       // React must be the same instance react-dom/server uses.
       external: ["react", "react-dom", "react/jsx-runtime"],
+      plugins: [designPlugin(design)],
     });
     writeFileSync(outFile, result.outputFiles[0].text);
     const mod = await import(pathToFileURL(outFile).href);
@@ -135,12 +145,12 @@ export async function gradeA11y(html: string | null): Promise<GradeResult> {
 const placeholderSvg = (n: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><rect width="100%" height="100%" fill="#D9D6D0"/><text x="50%" y="50%" font-family="sans-serif" font-size="20" fill="#6E6A63" text-anchor="middle">${n}</text></svg>`;
 
-export function pageHtml(html: string) {
-  const css = toCss() + readFileSync(join(evalsDir, "..", "packages", "ui", "src", "styles.css"), "utf8");
+export function pageHtml(html: string, css = toCss() + readFileSync(join(evalsDir, "..", "packages", "ui", "src", "styles.css"), "utf8")) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>${css} body{margin:0;padding:24px;background:var(--gija-color-bg-canvas)}</style></head><body>${html}</body></html>`;
 }
 
-export async function screenshot(html: string, outPath: string): Promise<boolean> {
+export async function screenshot(html: string, outPath: string, design?: DesignVersion): Promise<boolean> {
+  const css = design ? await designCss(design) : undefined;
   let chromium: typeof import("playwright").chromium;
   try {
     ({ chromium } = await import("playwright"));
@@ -158,7 +168,7 @@ export async function screenshot(html: string, outPath: string): Promise<boolean
       const url = route.request().url();
       if (/\.(jpe?g|png|webp|gif|svg)(\?|$)/i.test(url))
         return route.fulfill({ contentType: "image/svg+xml", body: placeholderSvg(url.split("/").pop() ?? "") });
-      return route.fulfill({ contentType: "text/html", body: pageHtml(html) });
+      return route.fulfill({ contentType: "text/html", body: pageHtml(html, css) });
     });
     await page.route(/^https?:\/\/(?!gija\.local)/, (route) => route.fulfill({ contentType: "image/svg+xml", body: placeholderSvg("external") }));
     await page.goto("http://gija.local/", { waitUntil: "networkidle" });

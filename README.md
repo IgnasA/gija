@@ -165,6 +165,21 @@ Measured cost at full scale: cache hits 94% (llms-full) and 87% (mcp), generatio
 
 Every report shows **Spent by this run**, a per-condition **cache hit** rate and **generation $/sample**; `eval:compare` shows the cost change against the baseline (v1's costs were back-filled from its token counts). Prices live in `evals/src/pricing.ts`.
 
+## A/B testing a design change
+
+Absolute 1–5 judging couldn't see v3's text change at all (see the v3 result above). `eval:ab` asks a sharper question: take the **same saved agent code**, render it with the design **before** and **after** a change, and ask the judge which is better.
+
+```bash
+npm run eval:ab -- --run <runId> --base main~1 --focus "Readability of small secondary text" --dry-run   # free: count changed pairs, estimate cost
+npm run eval:ab -- --run <runId> --base main~1 --focus "Readability of small secondary text" --both-orders
+```
+
+- **No generation cost, no generation noise.** The agent code is identical on both sides; only the design differs.
+- **Pixel-identical pairs are skipped** (the change doesn't touch that screen), so you only pay for pairs that differ.
+- **Position bias is controlled:** order is randomised, and `--both-orders` judges each pair twice and only counts a win when both orders agree. The report also shows how often "Image A" was picked.
+- **Verdict with a sign test:** head wins vs base wins, with an exact two-sided p-value; ties are excluded.
+- In CI: **Actions → A/B design judge → Run workflow**, giving the run ID of an earlier eval run (its `eval-results` artifact is reused), a base ref and a focus question.
+
 ## How to use this to improve the system
 
 1. Run a baseline: `npm run eval -- --trials 3 --label "v1"`.
@@ -176,7 +191,8 @@ Every report shows **Spent by this run**, a per-condition **cache hit** rate and
 
 - [x] Run the real evals across all three conditions (v1 baseline)
 - [x] `Grid` component and the other v1 findings (v2)
-- [ ] Anchor the visual judge: reference screenshots per task, measured contrast passed in as facts, ~10 hand-scored samples to check agreement
+- [x] Pairwise A/B judging of design changes (`eval:ab`)
+- [ ] Anchor the absolute judge: reference screenshots per task, measured contrast passed in as facts, ~10 hand-scored samples to check agreement
 - [ ] Button `href` (button-styled link) so docs and briefs stop conflicting
 - [ ] Caption size / secondary text contrast: still the judge's most frequent complaint (18 mentions per run)
 - [x] Cut eval cost: prompt caching, default conditions, `--regrade`, targeted runs
