@@ -124,6 +124,21 @@ What it showed:
 - **The docs contradicted a brief.** Button docs say "don't use Button for navigation"; one agent obeyed and made "Browse items" a link, failing a task that asked for a button. The gap is a button-styled link (Button `href`).
 - **A full run costs about $2.30** (Sonnet 5.5: ~$2.00 generation, ~$0.33 judge). MCP is the most expensive condition (~$0.05/sample) because every tool turn re-sends the conversation. When the API credit ran out mid-run, the runner crashed and lost 36 completed samples; it now aborts cleanly and keeps partial results.
 
+### v2.2: settling the loading button with targeted runs ([PR #3](https://github.com/IgnasA/gija/pull/3))
+
+Three $0.15–0.23 runs of `upload-form` only (llms-full + mcp, 3 trials each), instead of $2.30 full runs:
+
+| Run | Loading button | Visual (llms-full / mcp) | "Washed out / looks disabled" |
+| --- | --- | --- | --- |
+| A | brand tint + "Uploading…" | 77 / 79 | 6 of 6 notes |
+| B (same code as A) | brand tint + "Uploading…" | 79 / 79 | 6 of 6 notes |
+| C | **full colour + spinner + "Uploading…"** | 77 / **83** | **0 of 6 notes** |
+
+- **Noise floor, measured:** runs A and B were identical code. The judge scores in ~6-point steps, and identical code moved up to 2 points. With n=3, only treat visual deltas of ≥4–6 points as signal.
+- **The loading question is settled qualitatively.** Full colour plus spinner plus label removed the main complaint without bringing back v2's "doesn't look like it's loading". The score change is within noise; the judge's notes are the clearer signal.
+- **What's left is the brief and the type scale.** 3/6 notes still want the label to say "Upload" (the judge reading the brief literally: a rubric fix), and 5/6 flag the small, low-contrast hint text.
+- **Caching, measured:** warming the cache before running in parallel took llms-full from $0.030 to $0.015 per sample (0% → 66% cache hits) and mcp from $0.033 to $0.023. The whole run went from $0.228 to **$0.148 (−35%)**. A full PR run is now estimated at **~$0.95** (was $2.30).
+
 ### Offline fixtures
 
 `npm run eval -- --fixtures evals/fixtures --screenshots` grades hand-written "good" vs "naive" outputs with no API key. The naive wardrobe passes `price="€24.50"` and renders **€NaN** on every card; the naive offer dialog uses `<Modal isOpen>` and renders **nothing**, which is why an empty render counts as a failure.
