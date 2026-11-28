@@ -36,3 +36,10 @@ it("treats an empty render as a failure", () => {
 it("doesn't penalise an agent for rendering its own <main>", async () => {
   expect((await gradeA11y(`<main><h1>Favourites</h1><p>Nothing yet</p></main>`)).details).toEqual([]);
 });
+
+import { isFatalApiError } from "../src/errors.ts";
+it("treats billing and auth errors as fatal, other API errors as per-sample", () => {
+  expect(isFatalApiError(new Error('400 {"message":"Your credit balance is too low to access the Anthropic API."}'))).toBe(true);
+  expect(isFatalApiError("401 authentication_error: invalid x-api-key")).toBe(true);
+  expect(isFatalApiError(new Error("529 overloaded_error"))).toBe(false);
+});
