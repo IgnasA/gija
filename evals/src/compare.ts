@@ -35,14 +35,15 @@ console.log(`## Compared with baseline\n`);
 console.log(`- Baseline: \`${base.runId}\` ${base.label ?? ""} (docs ${base.docsSourceHash})`);
 console.log(`- Candidate: \`${cand.runId}\` ${cand.label ?? ""} (docs ${cand.docsSourceHash})\n`);
 const metrics = ["passRate", "overall", ...GRADERS];
-console.log(`| Condition | ${metrics.join(" | ")} | Input tok |`);
-console.log(`| --- | ${metrics.map(() => "---").join(" | ")} | --- |`);
+console.log(`| Condition | ${metrics.join(" | ")} | Input tok | $/sample |`);
+console.log(`| --- | ${metrics.map(() => "---").join(" | ")} | --- | --- |`);
 for (const x of sb) {
   const y = sa.find((s) => s.condition === x.condition);
   if (!y) continue;
   const get = (s: typeof x, m: string) => (m === "passRate" ? s.passRate : m === "overall" ? s.overall : s.graders[m]);
   const cells = metrics.map((m) => `${fmt(get(x, m))} (${delta(get(y, m), get(x, m))})`);
-  console.log(`| ${x.condition} | ${cells.join(" | ")} | ${Math.round(x.avgInputTokens)} (${Math.round(x.avgInputTokens - y.avgInputTokens)}) |`);
+  const cost = Number.isNaN(x.avgCost) ? "–" : `$${x.avgCost.toFixed(4)}${Number.isNaN(y.avgCost) ? "" : ` (${x.avgCost - y.avgCost >= 0 ? "+" : ""}${(((x.avgCost - y.avgCost) / y.avgCost) * 100).toFixed(0)}%)`}`;
+  console.log(`| ${x.condition} | ${cells.join(" | ")} | ${Math.round(x.avgInputTokens)} (${Math.round(x.avgInputTokens - y.avgInputTokens)}) | ${cost} |`);
 }
 const n = Math.min(...sb.map((s) => s.n));
 if (n < 3) console.log(`\nNote: ${n} sample(s) per condition. Differences under ~10 points are likely noise; rerun with --trials 3.`);

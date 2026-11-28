@@ -15,6 +15,7 @@ import ts from "typescript";
 import { runRules, lintScore, typecheck } from "@gija/lint";
 import { toCss } from "@gija/tokens";
 import type { GradeResult, Task } from "./types.ts";
+import { costOf } from "./pricing.ts";
 
 const evalsDir = fileURLToPath(new URL("..", import.meta.url));
 const tmpDir = join(evalsDir, ".virtual");
@@ -191,7 +192,7 @@ export async function gradeVisual(anthropic: Anthropic, model: string, task: Tas
   const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
   const json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
   const mean = JUDGE_CRITERIA.reduce((s, k) => s + Number(json[k]), 0) / JUDGE_CRITERIA.length;
-  return { score: (mean - 1) / 4, details: json };
+  return { score: (mean - 1) / 4, details: json, costUsd: costOf(model, res.usage) };
 }
 
 // ---------- overall ----------

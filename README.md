@@ -32,9 +32,11 @@ npm run mcp:smoke            # spawn the MCP server and call every tool
 # Evals
 npm run eval -- --fixtures evals/fixtures --screenshots   # offline: grade saved outputs
 export ANTHROPIC_API_KEY=...
-npm run eval -- --trials 3                                # real run, all conditions
-npm run eval -- --conditions mcp --judge                  # + screenshot + LLM visual judge
-npm run eval:compare -- <baselineRunId> latest            # did my change help?
+npm run eval -- --trials 3                                # real run: llms-full + mcp (est. ~$1 with caching)
+npm run eval -- --conditions all --trials 3 --judge       # + no-docs baseline + LLM visual judge
+npm run eval -- --tasks upload-form --trials 5            # targeted experiment on one task
+npm run eval -- --regrade <runId>                         # re-score saved outputs with current graders: $0
+npm run eval:compare -- evals/baselines/v1-baseline.json latest   # did my change help?
 ```
 
 Using it from Claude Code: the repo ships `.mcp.json` (registers the `gija` server) and a `build-with-gija` skill in `.claude/skills/`. Open the repo in Claude Code and ask for a screen.
@@ -126,6 +128,17 @@ What it showed:
 
 `npm run eval -- --fixtures evals/fixtures --screenshots` grades hand-written "good" vs "naive" outputs with no API key. The naive wardrobe passes `price="€24.50"` and renders **€NaN** on every card; the naive offer dialog uses `<Modal isOpen>` and renders **nothing**, which is why an empty render counts as a failure.
 
+## Keeping eval cost down
+
+| Lever | How | Why |
+| --- | --- | --- |
+| Prompt caching | Automatic: the system prompt (docs + tools) and, on MCP turns, the whole conversation so far are marked cacheable | Cache reads cost ~10% of normal input; llms-full re-sends ~10k identical tokens per task, MCP re-sends its history every turn |
+| Skip the no-docs baseline | Default conditions are `llms-full,mcp`; use `--conditions all` only when the model changes | `exports-only` always passes 0%; re-running it tells you nothing new |
+| Re-grade instead of regenerate | `--regrade <runId>` (or a downloaded CI `eval-results` artifact) | Grader/rubric changes don't need new generations; the visual grade is carried over unless you pass `--judge` |
+| Targeted runs | `--tasks a,b` locally, or the *tasks* input on **Actions → CI → Run workflow** | One task × 5 trials gives a clearer answer than a full run at a fraction of the cost |
+
+Every report shows **Spent by this run**, a per-condition **cache hit** rate and **generation $/sample**; `eval:compare` shows the cost change against the baseline (v1's costs were back-filled from its token counts). Prices live in `evals/src/pricing.ts`.
+
 ## How to use this to improve the system
 
 1. Run a baseline: `npm run eval -- --trials 3 --label "v1"`.
@@ -140,7 +153,8 @@ What it showed:
 - [ ] Anchor the visual judge: reference screenshots per task, measured contrast passed in as facts, ~10 hand-scored samples to check agreement
 - [ ] Button `href` (button-styled link) so docs and briefs stop conflicting
 - [ ] Caption size / secondary text contrast: still the judge's most frequent complaint (18 mentions per run)
-- [ ] Cut eval cost: prompt caching, Batch API for single-turn conditions, re-grade saved outputs without regenerating
+- [x] Cut eval cost: prompt caching, default conditions, `--regrade`, targeted runs
+- [ ] Batch API for single-turn conditions and the judge (another ~50% on those)
 - [ ] Hybrid condition: `llms.txt` index in the prompt + `get_component` / `validate_code` tools, to get MCP's reliability at closer to pasted-docs cost
 - [ ] Figma variables ↔ `tokens.json` sync; Style Dictionary outputs for iOS/Android
 - [ ] Visual regression on components (Playwright snapshots)

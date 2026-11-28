@@ -15,6 +15,10 @@ export interface ConditionSummary {
   avgOutputTokens: number;
   avgToolCalls: number;
   avgSeconds: number;
+  /** Mean generation USD per sample (judge excluded, so runs with/without --judge compare); NaN if unknown. */
+  avgCost: number;
+  /** Share of input tokens served from the prompt cache. */
+  cacheHitRate: number;
   failures: number;
 }
 
@@ -38,6 +42,11 @@ export function summarise(run: RunFile): ConditionSummary[] {
       avgOutputTokens: mean(samples.map((s) => s.generation.outputTokens)),
       avgToolCalls: mean(samples.map((s) => s.generation.toolCalls.length)),
       avgSeconds: mean(samples.map((s) => s.generation.ms / 1000)),
+      avgCost: mean(
+        samples.filter((s) => s.generation.costUsd !== undefined).map((s) => s.generation.costUsd!),
+      ),
+      cacheHitRate:
+        samples.reduce((t, s) => t + (s.generation.cacheReadTokens ?? 0), 0) / Math.max(1, samples.reduce((t, s) => t + s.generation.inputTokens, 0)),
       failures: samples.filter((s) => s.generation.error).length,
     };
   });
@@ -62,13 +71,15 @@ export function markdownReport(run: RunFile): string {
     "",
     `Model \`${run.model}\` · docs source hash \`${run.docsSourceHash}\` · ${run.samples.length} samples · ${run.startedAt}`,
     "",
+    run.costUsd !== undefined ? `**Spent by this run: $${run.costUsd.toFixed(2)}**${run.samples.some((s) => s.regradedFrom) ? " (re-grade: generation was not repeated)" : ""}` : "",
+    "",
     "## Summary",
     "",
-    `| Condition | Pass rate | Overall | ${graders.join(" | ")} | Input tok | Output tok | Tool calls | Seconds |`,
-    `| --- | --- | --- | ${graders.map(() => "---").join(" | ")} | --- | --- | --- | --- |`,
+    `| Condition | Pass rate | Overall | ${graders.join(" | ")} | Input tok | Cache hit | Output tok | Tool calls | Seconds | Gen $/sample |`,
+    `| --- | --- | --- | ${graders.map(() => "---").join(" | ")} | --- | --- | --- | --- | --- | --- |`,
     ...summary.map(
       (s) =>
-        `| ${s.condition} | **${pct(s.passRate)}** | ${pct(s.overall)} | ${graders.map((g) => pct(s.graders[g])).join(" | ")} | ${Math.round(s.avgInputTokens)} | ${Math.round(s.avgOutputTokens)} | ${s.avgToolCalls.toFixed(1)} | ${s.avgSeconds.toFixed(1)} |`,
+        `| ${s.condition} | **${pct(s.passRate)}** | ${pct(s.overall)} | ${graders.map((g) => pct(s.graders[g])).join(" | ")} | ${Math.round(s.avgInputTokens)} | ${pct(s.cacheHitRate)} | ${Math.round(s.avgOutputTokens)} | ${s.avgToolCalls.toFixed(1)} | ${s.avgSeconds.toFixed(1)} | ${Number.isNaN(s.avgCost) ? "–" : `$${s.avgCost.toFixed(4)}`} |`,
     ),
     "",
     "Pass = type-checks, renders, zero lint errors and every required component/text present.",
