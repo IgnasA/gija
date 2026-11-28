@@ -19,7 +19,8 @@
         "inputTokens": 294,
         "outputTokens": 809,
         "turns": 1,
-        "ms": 5782
+        "ms": 5782,
+        "costUsd": 0.008678
       },
       "grades": {
         "typecheck": {
@@ -98,7 +99,8 @@
         "inputTokens": 294,
         "outputTokens": 1139,
         "turns": 1,
-        "ms": 8015
+        "ms": 8015,
+        "costUsd": 0.011978
       },
       "grades": {
         "typecheck": {
@@ -187,7 +189,8 @@
         "inputTokens": 294,
         "outputTokens": 983,
         "turns": 1,
-        "ms": 6701
+        "ms": 6701,
+        "costUsd": 0.010418
       },
       "grades": {
         "typecheck": {
@@ -271,7 +274,8 @@
         "inputTokens": 282,
         "outputTokens": 986,
         "turns": 1,
-        "ms": 6966
+        "ms": 6966,
+        "costUsd": 0.010424
       },
       "grades": {
         "typecheck": {
@@ -371,7 +375,8 @@
         "inputTokens": 282,
         "outputTokens": 994,
         "turns": 1,
-        "ms": 7632
+        "ms": 7632,
+        "costUsd": 0.010504
       },
       "grades": {
         "typecheck": {
@@ -478,7 +483,8 @@
         "inputTokens": 282,
         "outputTokens": 974,
         "turns": 1,
-        "ms": 7536
+        "ms": 7536,
+        "costUsd": 0.010304
       },
       "grades": {
         "typecheck": {
@@ -611,7 +617,8 @@
         "inputTokens": 304,
         "outputTokens": 1176,
         "turns": 1,
-        "ms": 7662
+        "ms": 7662,
+        "costUsd": 0.012368
       },
       "grades": {
         "typecheck": {
@@ -662,7 +669,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: 8.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 33,
                 "column": 22
               }
@@ -714,7 +721,8 @@
         "inputTokens": 304,
         "outputTokens": 1128,
         "turns": 1,
-        "ms": 7460
+        "ms": 7460,
+        "costUsd": 0.011888
       },
       "grades": {
         "typecheck": {
@@ -765,7 +773,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: 8.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 30,
                 "column": 22
               }
@@ -817,7 +825,8 @@
         "inputTokens": 304,
         "outputTokens": 1388,
         "turns": 1,
-        "ms": 9155
+        "ms": 9155,
+        "costUsd": 0.014488
       },
       "grades": {
         "typecheck": {
@@ -868,7 +877,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: 8.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 41,
                 "column": 24
               }
@@ -920,7 +929,8 @@
         "inputTokens": 302,
         "outputTokens": 1735,
         "turns": 1,
-        "ms": 11630
+        "ms": 11630,
+        "costUsd": 0.017954
       },
       "grades": {
         "typecheck": {
@@ -971,7 +981,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded border: 0.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 78,
                 "column": 13
               },
@@ -979,7 +989,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderTop: \"1px solid currentColor\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 79,
                 "column": 13
               }
@@ -1015,7 +1025,7 @@
             "spacing": 2,
             "consistency": 2,
             "task_fit": 2,
-            "notes": "Amounts are not right-aligned and sit jammed against labels (\"jeans€28.00\", \"Shipping€3.49\", \"Total€33.59\"), the fee amount floats at an arbitrary x-position, the total is only bold at the same small size so it lacks emphasis, and rows have cramped, uneven vertical spacing; the full-width Pay now button is the one clear primary action and is fine."
+            "notes": "Amounts are not right-aligned and sit jammed against labels (\"jeans\u20ac28.00\", \"Shipping\u20ac3.49\", \"Total\u20ac33.59\"), the fee amount floats at an arbitrary x-position, the total is only bold at the same small size so it lacks emphasis, and rows have cramped, uneven vertical spacing; the full-width Pay now button is the one clear primary action and is fine."
           }
         }
       },
@@ -1030,7 +1040,8 @@
         "inputTokens": 302,
         "outputTokens": 2101,
         "turns": 1,
-        "ms": 14096
+        "ms": 14096,
+        "costUsd": 0.021614
       },
       "grades": {
         "typecheck": {
@@ -1047,7 +1058,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Colour literal \"rgba(0, 0, 0, 0.12)\".",
-                "fix": "Use a semantic var(--gija-color-…) or a component tone.",
+                "fix": "Use a semantic var(--gija-color-\u2026) or a component tone.",
                 "line": 28,
                 "column": 15
               },
@@ -1103,7 +1114,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: 8.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 52,
                 "column": 24
               },
@@ -1219,7 +1230,7 @@
             "spacing": 4,
             "consistency": 5,
             "task_fit": 5,
-            "notes": "Line items are cleanly label-left and amount-right, the total is correct (€33.59) and bold, and the single full-width 'Pay now' button is clearly primary; the total could be larger to stand out more, and the gap between it and the button is slightly tight."
+            "notes": "Line items are cleanly label-left and amount-right, the total is correct (\u20ac33.59) and bold, and the single full-width 'Pay now' button is clearly primary; the total could be larger to stand out more, and the gap between it and the button is slightly tight."
           }
         }
       },
@@ -1234,7 +1245,8 @@
         "inputTokens": 302,
         "outputTokens": 1466,
         "turns": 1,
-        "ms": 9557
+        "ms": 9557,
+        "costUsd": 0.015264
       },
       "grades": {
         "typecheck": {
@@ -1310,7 +1322,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: 8.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 53,
                 "column": 24
               },
@@ -1326,7 +1338,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded border: 0.",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 73,
                 "column": 15
               },
@@ -1334,7 +1346,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderTop: \"1px solid #e5e5e5\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 74,
                 "column": 15
               },
@@ -1394,7 +1406,8 @@
         "inputTokens": 314,
         "outputTokens": 1012,
         "turns": 1,
-        "ms": 6893
+        "ms": 6893,
+        "costUsd": 0.010748
       },
       "grades": {
         "typecheck": {
@@ -1450,7 +1463,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: \"50%\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 16,
                 "column": 22
               }
@@ -1501,7 +1514,8 @@
         "inputTokens": 314,
         "outputTokens": 995,
         "turns": 1,
-        "ms": 6294
+        "ms": 6294,
+        "costUsd": 0.010578
       },
       "grades": {
         "typecheck": {
@@ -1582,7 +1596,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: \"50%\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 16,
                 "column": 15
               },
@@ -1590,7 +1604,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded background: \"#e5e1da\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 17,
                 "column": 15
               }
@@ -1641,7 +1655,8 @@
         "inputTokens": 314,
         "outputTokens": 1197,
         "turns": 1,
-        "ms": 8317
+        "ms": 8317,
+        "costUsd": 0.012598
       },
       "grades": {
         "typecheck": {
@@ -1712,7 +1727,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded borderRadius: \"50%\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 25,
                 "column": 15
               },
@@ -1720,7 +1735,7 @@
                 "rule": "no-hardcoded-color",
                 "severity": "error",
                 "message": "Hard-coded background: \"#e8e4dc\".",
-                "fix": "Use a component tone/variant, or a semantic var(--gija-color-…).",
+                "fix": "Use a component tone/variant, or a semantic var(--gija-color-\u2026).",
                 "line": 26,
                 "column": 15
               },
@@ -1811,7 +1826,8 @@
         "inputTokens": 327,
         "outputTokens": 2790,
         "turns": 1,
-        "ms": 17349
+        "ms": 17349,
+        "costUsd": 0.028554
       },
       "grades": {
         "typecheck": {
@@ -1953,7 +1969,7 @@
             "spacing": 4,
             "consistency": 3,
             "task_fit": 4,
-            "notes": "The 3×2 grid is consistent and the heading > count > items order is clear, but the Sold label is bare small text on a faded image while Reserved gets a pill badge, so the two statuses are inconsistent and Sold is easy to miss; listing titles are also only slightly stronger than the brand and size meta lines."
+            "notes": "The 3\u00d72 grid is consistent and the heading > count > items order is clear, but the Sold label is bare small text on a faded image while Reserved gets a pill badge, so the two statuses are inconsistent and Sold is easy to miss; listing titles are also only slightly stronger than the brand and size meta lines."
           }
         }
       },
@@ -1968,7 +1984,8 @@
         "inputTokens": 327,
         "outputTokens": 2725,
         "turns": 1,
-        "ms": 16207
+        "ms": 16207,
+        "costUsd": 0.027904
       },
       "grades": {
         "typecheck": {
@@ -2159,7 +2176,7 @@
             "spacing": 3,
             "consistency": 3,
             "task_fit": 3,
-            "notes": "The heading 'Anna's wardrobe' is the same size and weight as the '6 items' caption and the card text, so heading > count > items does not hold, and within each card the title, brand, size/condition and price all look alike (the price is not emphasised). The grid itself is even and aligned, but the Sold and Reserved states are weak: the labels are tiny, 'Sold' has no background and sits on a faded image, and the 'Reserved' chip is low-contrast. The sold item's price is struck through (€29.00), which suggests a price drop rather than a sale, and the favourite buttons are inconsistent (the sold one is faded, and the filled and outline hearts are hard to tell apart), though the grid does read as consistent."
+            "notes": "The heading 'Anna's wardrobe' is the same size and weight as the '6 items' caption and the card text, so heading > count > items does not hold, and within each card the title, brand, size/condition and price all look alike (the price is not emphasised). The grid itself is even and aligned, but the Sold and Reserved states are weak: the labels are tiny, 'Sold' has no background and sits on a faded image, and the 'Reserved' chip is low-contrast. The sold item's price is struck through (\u20ac29.00), which suggests a price drop rather than a sale, and the favourite buttons are inconsistent (the sold one is faded, and the filled and outline hearts are hard to tell apart), though the grid does read as consistent."
           }
         }
       },
@@ -2174,7 +2191,8 @@
         "inputTokens": 327,
         "outputTokens": 2135,
         "turns": 1,
-        "ms": 13994
+        "ms": 13994,
+        "costUsd": 0.022004
       },
       "grades": {
         "typecheck": {
@@ -2261,7 +2279,7 @@
             "spacing": 3,
             "consistency": 4,
             "task_fit": 1,
-            "notes": "The grid is consistent and the heading > count > items order works, but every price shows '€NaN' (a data bug), no item is marked Sold or Reserved, there are no favourite controls, and the item-count caption is tiny and tight under the heading, so the core requirements are unmet."
+            "notes": "The grid is consistent and the heading > count > items order works, but every price shows '\u20acNaN' (a data bug), no item is marked Sold or Reserved, there are no favourite controls, and the item-count caption is tiny and tight under the heading, so the core requirements are unmet."
           }
         }
       },
@@ -2276,7 +2294,8 @@
         "inputTokens": 298,
         "outputTokens": 1073,
         "turns": 1,
-        "ms": 6605
+        "ms": 6605,
+        "costUsd": 0.011326
       },
       "grades": {
         "typecheck": {
@@ -2346,7 +2365,8 @@
         "inputTokens": 298,
         "outputTokens": 1193,
         "turns": 1,
-        "ms": 7309
+        "ms": 7309,
+        "costUsd": 0.012526
       },
       "grades": {
         "typecheck": {
@@ -2411,7 +2431,8 @@
         "inputTokens": 298,
         "outputTokens": 1479,
         "turns": 1,
-        "ms": 9516
+        "ms": 9516,
+        "costUsd": 0.015386
       },
       "grades": {
         "typecheck": {
@@ -2491,7 +2512,8 @@
         "inputTokens": 8718,
         "outputTokens": 934,
         "turns": 1,
-        "ms": 7057
+        "ms": 7057,
+        "costUsd": 0.026776
       },
       "grades": {
         "typecheck": {
@@ -2549,7 +2571,8 @@
         "inputTokens": 8718,
         "outputTokens": 980,
         "turns": 1,
-        "ms": 7884
+        "ms": 7884,
+        "costUsd": 0.027236
       },
       "grades": {
         "typecheck": {
@@ -2607,7 +2630,8 @@
         "inputTokens": 8718,
         "outputTokens": 990,
         "turns": 1,
-        "ms": 7230
+        "ms": 7230,
+        "costUsd": 0.027336
       },
       "grades": {
         "typecheck": {
@@ -2665,7 +2689,8 @@
         "inputTokens": 8706,
         "outputTokens": 1088,
         "turns": 1,
-        "ms": 8757
+        "ms": 8757,
+        "costUsd": 0.028292
       },
       "grades": {
         "typecheck": {
@@ -2722,7 +2747,8 @@
         "inputTokens": 8706,
         "outputTokens": 779,
         "turns": 1,
-        "ms": 6824
+        "ms": 6824,
+        "costUsd": 0.025202
       },
       "grades": {
         "typecheck": {
@@ -2779,7 +2805,8 @@
         "inputTokens": 8706,
         "outputTokens": 916,
         "turns": 1,
-        "ms": 7301
+        "ms": 7301,
+        "costUsd": 0.026572
       },
       "grades": {
         "typecheck": {
@@ -2836,7 +2863,8 @@
         "inputTokens": 8728,
         "outputTokens": 527,
         "turns": 1,
-        "ms": 2957
+        "ms": 2957,
+        "costUsd": 0.022726
       },
       "grades": {
         "typecheck": {
@@ -2895,7 +2923,8 @@
         "inputTokens": 8728,
         "outputTokens": 531,
         "turns": 1,
-        "ms": 3185
+        "ms": 3185,
+        "costUsd": 0.022766
       },
       "grades": {
         "typecheck": {
@@ -2939,7 +2968,7 @@
             "spacing": 4,
             "consistency": 4,
             "task_fit": 4,
-            "notes": "The dialog is clean: the error sits directly under the red-bordered input and 'Send offer' is clearly the filled primary beside a muted Cancel. Small flaws remain: the error text is tiny (~12px) and the gap above it is tight, the € prefix is low-contrast grey, the close icon is faint, and 'Send offer' stays fully active despite the invalid value instead of being disabled or flagged."
+            "notes": "The dialog is clean: the error sits directly under the red-bordered input and 'Send offer' is clearly the filled primary beside a muted Cancel. Small flaws remain: the error text is tiny (~12px) and the gap above it is tight, the \u20ac prefix is low-contrast grey, the close icon is faint, and 'Send offer' stays fully active despite the invalid value instead of being disabled or flagged."
           }
         }
       },
@@ -2954,7 +2983,8 @@
         "inputTokens": 8728,
         "outputTokens": 508,
         "turns": 1,
-        "ms": 2659
+        "ms": 2659,
+        "costUsd": 0.022536
       },
       "grades": {
         "typecheck": {
@@ -3013,7 +3043,8 @@
         "inputTokens": 8726,
         "outputTokens": 1291,
         "turns": 1,
-        "ms": 8508
+        "ms": 8508,
+        "costUsd": 0.030362
       },
       "grades": {
         "typecheck": {
@@ -3056,7 +3087,7 @@
             "spacing": 4,
             "consistency": 4,
             "task_fit": 5,
-            "notes": "Label-left/amount-right alignment is clean, the arithmetic is correct (€33.59), and the full-width Pay now button is the single clear action; however, the total is only modestly emphasised (bold, slightly larger) with no divider separating it from the line items, and the body text is small."
+            "notes": "Label-left/amount-right alignment is clean, the arithmetic is correct (\u20ac33.59), and the full-width Pay now button is the single clear action; however, the total is only modestly emphasised (bold, slightly larger) with no divider separating it from the line items, and the body text is small."
           }
         }
       },
@@ -3071,7 +3102,8 @@
         "inputTokens": 8726,
         "outputTokens": 1533,
         "turns": 1,
-        "ms": 9909
+        "ms": 9909,
+        "costUsd": 0.032782
       },
       "grades": {
         "typecheck": {
@@ -3129,7 +3161,8 @@
         "inputTokens": 8726,
         "outputTokens": 1365,
         "turns": 1,
-        "ms": 9102
+        "ms": 9102,
+        "costUsd": 0.031102
       },
       "grades": {
         "typecheck": {
@@ -3187,7 +3220,8 @@
         "inputTokens": 8738,
         "outputTokens": 1105,
         "turns": 1,
-        "ms": 7824
+        "ms": 7824,
+        "costUsd": 0.028526
       },
       "grades": {
         "typecheck": {
@@ -3246,7 +3280,8 @@
         "inputTokens": 8738,
         "outputTokens": 1091,
         "turns": 1,
-        "ms": 8251
+        "ms": 8251,
+        "costUsd": 0.028386
       },
       "grades": {
         "typecheck": {
@@ -3305,7 +3340,8 @@
         "inputTokens": 8738,
         "outputTokens": 1042,
         "turns": 1,
-        "ms": 7851
+        "ms": 7851,
+        "costUsd": 0.027896
       },
       "grades": {
         "typecheck": {
@@ -3364,7 +3400,8 @@
         "inputTokens": 8751,
         "outputTokens": 2136,
         "turns": 1,
-        "ms": 14015
+        "ms": 14015,
+        "costUsd": 0.038862
       },
       "grades": {
         "typecheck": {
@@ -3438,7 +3475,8 @@
         "inputTokens": 8751,
         "outputTokens": 1949,
         "turns": 1,
-        "ms": 11836
+        "ms": 11836,
+        "costUsd": 0.036992
       },
       "grades": {
         "typecheck": {
@@ -3512,7 +3550,8 @@
         "inputTokens": 8751,
         "outputTokens": 2032,
         "turns": 1,
-        "ms": 12487
+        "ms": 12487,
+        "costUsd": 0.037822
       },
       "grades": {
         "typecheck": {
@@ -3586,7 +3625,8 @@
         "inputTokens": 8722,
         "outputTokens": 836,
         "turns": 1,
-        "ms": 5380
+        "ms": 5380,
+        "costUsd": 0.025804
       },
       "grades": {
         "typecheck": {
@@ -3644,7 +3684,8 @@
         "inputTokens": 8722,
         "outputTokens": 804,
         "turns": 1,
-        "ms": 5154
+        "ms": 5154,
+        "costUsd": 0.025484
       },
       "grades": {
         "typecheck": {
@@ -3708,7 +3749,8 @@
         "inputTokens": 8722,
         "outputTokens": 604,
         "turns": 1,
-        "ms": 3535
+        "ms": 3535,
+        "costUsd": 0.023484
       },
       "grades": {
         "typecheck": {
@@ -3808,7 +3850,8 @@
         "inputTokens": 15939,
         "outputTokens": 1287,
         "turns": 4,
-        "ms": 10305
+        "ms": 10305,
+        "costUsd": 0.044748
       },
       "grades": {
         "typecheck": {
@@ -3907,7 +3950,8 @@
         "inputTokens": 15776,
         "outputTokens": 1115,
         "turns": 4,
-        "ms": 8229
+        "ms": 8229,
+        "costUsd": 0.042702
       },
       "grades": {
         "typecheck": {
@@ -4006,7 +4050,8 @@
         "inputTokens": 15743,
         "outputTokens": 1066,
         "turns": 4,
-        "ms": 8474
+        "ms": 8474,
+        "costUsd": 0.042146
       },
       "grades": {
         "typecheck": {
@@ -4099,7 +4144,8 @@
         "inputTokens": 13894,
         "outputTokens": 974,
         "turns": 4,
-        "ms": 9960
+        "ms": 9960,
+        "costUsd": 0.037528
       },
       "grades": {
         "typecheck": {
@@ -4191,7 +4237,8 @@
         "inputTokens": 13805,
         "outputTokens": 874,
         "turns": 4,
-        "ms": 8768
+        "ms": 8768,
+        "costUsd": 0.03635
       },
       "grades": {
         "typecheck": {
@@ -4283,7 +4330,8 @@
         "inputTokens": 13778,
         "outputTokens": 800,
         "turns": 4,
-        "ms": 7683
+        "ms": 7683,
+        "costUsd": 0.035556
       },
       "grades": {
         "typecheck": {
@@ -4374,14 +4422,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Button, Input, Modal, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeAnOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const numeric = Number(offer);\n  const error = offer === \"\" || Number.isNaN(numeric) || numeric < 20 ? \"Offers must be at least €20\" : undefined;\n\n  const submit = () => {\n    if (!error) setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text variant=\"body\" tone=\"secondary\">\n          Listed price: €40\n        </Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Button, Input, Modal, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeAnOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const numeric = Number(offer);\n  const error = offer === \"\" || Number.isNaN(numeric) || numeric < 20 ? \"Offers must be at least \u20ac20\" : undefined;\n\n  const submit = () => {\n    if (!error) setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text variant=\"body\" tone=\"secondary\">\n          Listed price: \u20ac40\n        </Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16179,
         "outputTokens": 1231,
         "turns": 4,
-        "ms": 9168
+        "ms": 9168,
+        "costUsd": 0.044668
       },
       "grades": {
         "typecheck": {
@@ -4474,14 +4523,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Modal, Input, Button, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const numeric = Number(offer);\n  const error =\n    offer === \"\" || Number.isNaN(numeric) || numeric < 20\n      ? \"Offers must be at least €20\"\n      : undefined;\n\n  const submit = () => {\n    if (error) return;\n    setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text tone=\"secondary\">Listed price: €40</Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Modal, Input, Button, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const numeric = Number(offer);\n  const error =\n    offer === \"\" || Number.isNaN(numeric) || numeric < 20\n      ? \"Offers must be at least \u20ac20\"\n      : undefined;\n\n  const submit = () => {\n    if (error) return;\n    setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text tone=\"secondary\">Listed price: \u20ac40</Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16176,
         "outputTokens": 1225,
         "turns": 4,
-        "ms": 8755
+        "ms": 8755,
+        "costUsd": 0.044602
       },
       "grades": {
         "typecheck": {
@@ -4574,14 +4624,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Button, Input, Modal, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const amount = Number(offer);\n  const error =\n    offer === \"\" || Number.isNaN(amount) || amount < 20\n      ? \"Offers must be at least €20\"\n      : undefined;\n\n  const submit = () => {\n    if (error) return;\n    setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text variant=\"body\" tone=\"secondary\">\n          Listed price: €40\n        </Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Button, Input, Modal, Stack, Text } from \"@gija/ui\";\n\nexport default function MakeOfferDialog() {\n  const [open, setOpen] = useState(true);\n  const [offer, setOffer] = useState(\"15\");\n\n  const amount = Number(offer);\n  const error =\n    offer === \"\" || Number.isNaN(amount) || amount < 20\n      ? \"Offers must be at least \u20ac20\"\n      : undefined;\n\n  const submit = () => {\n    if (error) return;\n    setOpen(false);\n  };\n\n  return (\n    <Modal\n      open={open}\n      onClose={() => setOpen(false)}\n      title=\"Make an offer\"\n      footer={\n        <Stack direction=\"row\" gap={2} justify=\"end\">\n          <Button variant=\"secondary\" onClick={() => setOpen(false)}>\n            Cancel\n          </Button>\n          <Button onClick={submit}>Send offer</Button>\n        </Stack>\n      }\n    >\n      <Stack gap={4}>\n        <Text variant=\"body\" tone=\"secondary\">\n          Listed price: \u20ac40\n        </Text>\n        <Input\n          label=\"Your offer\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          value={offer}\n          onChange={(e) => setOffer(e.target.value)}\n          error={error}\n        />\n      </Stack>\n    </Modal>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16182,
         "outputTokens": 1237,
         "turns": 4,
-        "ms": 8861
+        "ms": 8861,
+        "costUsd": 0.044734
       },
       "grades": {
         "typecheck": {
@@ -4668,14 +4719,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h1\" variant=\"title\">Order summary</Text>\n        <Stack gap={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text>Levi's 501 jeans</Text>\n            <Text weight=\"medium\">€28.00</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Buyer protection fee</Text>\n            <Text weight=\"medium\">€2.10</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Shipping</Text>\n            <Text weight=\"medium\">€3.49</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n          <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n          <Text variant=\"body-lg\" weight=\"bold\">€33.59</Text>\n        </Stack>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h1\" variant=\"title\">Order summary</Text>\n        <Stack gap={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text>Levi's 501 jeans</Text>\n            <Text weight=\"medium\">\u20ac28.00</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Buyer protection fee</Text>\n            <Text weight=\"medium\">\u20ac2.10</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Shipping</Text>\n            <Text weight=\"medium\">\u20ac3.49</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n          <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n          <Text variant=\"body-lg\" weight=\"bold\">\u20ac33.59</Text>\n        </Stack>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 14671,
         "outputTokens": 1169,
         "turns": 4,
-        "ms": 8166
+        "ms": 8166,
+        "costUsd": 0.041032
       },
       "grades": {
         "typecheck": {
@@ -4718,7 +4770,7 @@
             "spacing": 4,
             "consistency": 4,
             "task_fit": 5,
-            "notes": "Labels sit left and amounts right, the total is bold and larger, the sums are correct (€33.59), and the full-width rust 'Pay now' button is the single clear action; it would improve with a divider above the total, slightly more room before the button, and a consistent label colour (the item label is dark while the fee and shipping labels are grey)."
+            "notes": "Labels sit left and amounts right, the total is bold and larger, the sums are correct (\u20ac33.59), and the full-width rust 'Pay now' button is the single clear action; it would improve with a divider above the total, slightly more room before the button, and a consistent label colour (the item label is dark while the fee and shipping labels are grey)."
           }
         }
       },
@@ -4761,14 +4813,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h2\" variant=\"title\">Order summary</Text>\n        <Stack gap={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text>Levi's 501 jeans</Text>\n            <Text weight=\"medium\">€28.00</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Buyer protection fee</Text>\n            <Text weight=\"medium\">€2.10</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Shipping</Text>\n            <Text weight=\"medium\">€3.49</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n          <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n          <Text variant=\"body-lg\" weight=\"bold\">€33.59</Text>\n        </Stack>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h2\" variant=\"title\">Order summary</Text>\n        <Stack gap={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text>Levi's 501 jeans</Text>\n            <Text weight=\"medium\">\u20ac28.00</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Buyer protection fee</Text>\n            <Text weight=\"medium\">\u20ac2.10</Text>\n          </Stack>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text tone=\"secondary\">Shipping</Text>\n            <Text weight=\"medium\">\u20ac3.49</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n          <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n          <Text variant=\"body-lg\" weight=\"bold\">\u20ac33.59</Text>\n        </Stack>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 14671,
         "outputTokens": 1169,
         "turns": 4,
-        "ms": 8743
+        "ms": 8743,
+        "costUsd": 0.041032
       },
       "grades": {
         "typecheck": {
@@ -4811,7 +4864,7 @@
             "spacing": 4,
             "consistency": 4,
             "task_fit": 5,
-            "notes": "Label-left/amount-right alignment is clean, the total is bold and larger, the sum is correct (€33.59), and the full-width rust 'Pay now' button is the single clear action; it needs a divider above the total, the grey fee/shipping labels sit against dark amounts, and the button label could be heavier."
+            "notes": "Label-left/amount-right alignment is clean, the total is bold and larger, the sum is correct (\u20ac33.59), and the full-width rust 'Pay now' button is the single clear action; it needs a divider above the total, the grey fee/shipping labels sit against dark amounts, and the button label could be heavier."
           }
         }
       },
@@ -4854,14 +4907,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nconst formatEuro = (cents: number) => `€${(cents / 100).toFixed(2)}`;\n\nconst lines = [\n  { label: \"Levi's 501 jeans\", amount: 2800 },\n  { label: \"Buyer protection fee\", amount: 210 },\n  { label: \"Shipping\", amount: 349 },\n];\n\nconst total = lines.reduce((sum, line) => sum + line.amount, 0);\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h2\" variant=\"title\">Order summary</Text>\n        <Stack gap={2}>\n          {lines.map((line) => (\n            <Stack key={line.label} direction=\"row\" justify=\"between\" align=\"baseline\">\n              <Text tone={line.label === \"Levi's 501 jeans\" ? \"primary\" : \"secondary\"}>{line.label}</Text>\n              <Text weight=\"medium\">{formatEuro(line.amount)}</Text>\n            </Stack>\n          ))}\n        </Stack>\n        <Card surface=\"subtle\" padding={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n            <Text variant=\"body-lg\" weight=\"bold\">{formatEuro(total)}</Text>\n          </Stack>\n        </Card>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { Button, Card, Stack, Text } from \"@gija/ui\";\n\nconst formatEuro = (cents: number) => `\u20ac${(cents / 100).toFixed(2)}`;\n\nconst lines = [\n  { label: \"Levi's 501 jeans\", amount: 2800 },\n  { label: \"Buyer protection fee\", amount: 210 },\n  { label: \"Shipping\", amount: 349 },\n];\n\nconst total = lines.reduce((sum, line) => sum + line.amount, 0);\n\nexport default function CheckoutOrderSummary() {\n  return (\n    <Card>\n      <Stack gap={4}>\n        <Text as=\"h2\" variant=\"title\">Order summary</Text>\n        <Stack gap={2}>\n          {lines.map((line) => (\n            <Stack key={line.label} direction=\"row\" justify=\"between\" align=\"baseline\">\n              <Text tone={line.label === \"Levi's 501 jeans\" ? \"primary\" : \"secondary\"}>{line.label}</Text>\n              <Text weight=\"medium\">{formatEuro(line.amount)}</Text>\n            </Stack>\n          ))}\n        </Stack>\n        <Card surface=\"subtle\" padding={3}>\n          <Stack direction=\"row\" justify=\"between\" align=\"baseline\">\n            <Text variant=\"body-lg\" weight=\"bold\">Total</Text>\n            <Text variant=\"body-lg\" weight=\"bold\">{formatEuro(total)}</Text>\n          </Stack>\n        </Card>\n        <Button fullWidth size=\"lg\">Pay now</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 14774,
         "outputTokens": 1357,
         "turns": 4,
-        "ms": 9713
+        "ms": 9713,
+        "costUsd": 0.043118
       },
       "grades": {
         "typecheck": {
@@ -4959,7 +5013,7 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Profile photo of Marius K.\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\n              ★ 4.9 (128 reviews)\n            </Text>\n            <Text variant=\"caption\" tone=\"secondary\">\n              Kaunas, Lithuania\n            </Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Profile photo of Marius K.\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\n              \u2605 4.9 (128 reviews)\n            </Text>\n            <Text variant=\"caption\" tone=\"secondary\">\n              Kaunas, Lithuania\n            </Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           },
           {
@@ -4971,14 +5025,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Profile photo of Marius K.\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\n              ★ 4.9 (128 reviews)\n            </Text>\n            <Text variant=\"caption\" tone=\"secondary\">\n              Kaunas, Lithuania\n            </Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Profile photo of Marius K.\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\n              \u2605 4.9 (128 reviews)\n            </Text>\n            <Text variant=\"caption\" tone=\"secondary\">\n              Kaunas, Lithuania\n            </Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 32177,
         "outputTokens": 1973,
         "turns": 6,
-        "ms": 12927
+        "ms": 12927,
+        "costUsd": 0.084084
       },
       "grades": {
         "typecheck": {
@@ -5077,7 +5132,7 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Marius K. profile photo\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">★ 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Marius K. profile photo\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\u2605 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           },
           {
@@ -5089,14 +5144,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Marius K. profile photo\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">★ 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" gap={4} align=\"center\" justify=\"between\" wrap>\n        <Stack direction=\"row\" gap={4} align=\"center\">\n          <img\n            src=\"/images/item-1.jpg\"\n            alt=\"Marius K. profile photo\"\n            width={72}\n            height={72}\n          />\n          <Stack gap={1}>\n            <Stack direction=\"row\" gap={2} align=\"center\" wrap>\n              <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n              <Badge tone=\"success\">Verified</Badge>\n            </Stack>\n            <Text variant=\"caption\" tone=\"secondary\">\u2605 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((f) => !f)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 32203,
         "outputTokens": 1980,
         "turns": 6,
-        "ms": 13780
+        "ms": 13780,
+        "costUsd": 0.084206
       },
       "grades": {
         "typecheck": {
@@ -5195,7 +5251,7 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" justify=\"between\" align=\"center\" gap={4} wrap>\n        <Stack gap={2}>\n          <Stack direction=\"row\" align=\"center\" gap={2} wrap>\n            <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n            <Badge tone=\"success\">Verified</Badge>\n          </Stack>\n          <Stack direction=\"row\" align=\"center\" gap={3} wrap>\n            <Text variant=\"caption\" tone=\"secondary\">★ 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((value) => !value)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={5}>\n      <Stack direction=\"row\" justify=\"between\" align=\"center\" gap={4} wrap>\n        <Stack gap={2}>\n          <Stack direction=\"row\" align=\"center\" gap={2} wrap>\n            <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n            <Badge tone=\"success\">Verified</Badge>\n          </Stack>\n          <Stack direction=\"row\" align=\"center\" gap={3} wrap>\n            <Text variant=\"caption\" tone=\"secondary\">\u2605 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((value) => !value)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           },
           {
@@ -5207,14 +5263,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" justify=\"between\" align=\"center\" gap={4} wrap>\n        <Stack gap={2}>\n          <Stack direction=\"row\" align=\"center\" gap={2} wrap>\n            <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n            <Badge tone=\"success\">Verified</Badge>\n          </Stack>\n          <Stack direction=\"row\" align=\"center\" gap={3} wrap>\n            <Text variant=\"caption\" tone=\"secondary\">★ 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((value) => !value)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, Button, Card, Stack, Text } from \"@gija/ui\";\n\nexport default function SellerProfileHeader() {\n  const [following, setFollowing] = useState(false);\n\n  return (\n    <Card padding={6}>\n      <Stack direction=\"row\" justify=\"between\" align=\"center\" gap={4} wrap>\n        <Stack gap={2}>\n          <Stack direction=\"row\" align=\"center\" gap={2} wrap>\n            <Text as=\"h1\" variant=\"heading\">Marius K.</Text>\n            <Badge tone=\"success\">Verified</Badge>\n          </Stack>\n          <Stack direction=\"row\" align=\"center\" gap={3} wrap>\n            <Text variant=\"caption\" tone=\"secondary\">\u2605 4.9 (128 reviews)</Text>\n            <Text variant=\"caption\" tone=\"secondary\">Kaunas, Lithuania</Text>\n          </Stack>\n        </Stack>\n        <Stack direction=\"row\" gap={2}>\n          <Button variant=\"secondary\">Message</Button>\n          <Button onClick={() => setFollowing((value) => !value)} aria-pressed={following}>\n            {following ? \"Following\" : \"Follow\"}\n          </Button>\n        </Stack>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 32224,
         "outputTokens": 1912,
         "turns": 6,
-        "ms": 13100
+        "ms": 13100,
+        "costUsd": 0.083568
       },
       "grades": {
         "typecheck": {
@@ -5314,7 +5371,8 @@
         "inputTokens": 28340,
         "outputTokens": 2940,
         "turns": 6,
-        "ms": 23237
+        "ms": 23237,
+        "costUsd": 0.08608
       },
       "grades": {
         "typecheck": {
@@ -5373,7 +5431,7 @@
             "spacing": 3,
             "consistency": 3,
             "task_fit": 3,
-            "notes": "The heading > caption > items hierarchy is clear, the 4-column grid is tidy, and the Sold/Reserved badges carry text labels, but the sold item looks identical to available ones (no dimming, and it still has a favourite button), the badges are small and low-contrast, the truncated 'Cashmere crew-neck ju…' title and the wrapped 'New with tags' metadata make card heights uneven, the grid leaves a big empty area on the right, and the favourite hearts are small and low-contrast."
+            "notes": "The heading > caption > items hierarchy is clear, the 4-column grid is tidy, and the Sold/Reserved badges carry text labels, but the sold item looks identical to available ones (no dimming, and it still has a favourite button), the badges are small and low-contrast, the truncated 'Cashmere crew-neck ju\u2026' title and the wrapped 'New with tags' metadata make card heights uneven, the grid leaves a big empty area on the right, and the favourite hearts are small and low-contrast."
           }
         }
       },
@@ -5423,7 +5481,8 @@
         "inputTokens": 20571,
         "outputTokens": 2866,
         "turns": 5,
-        "ms": 21700
+        "ms": 21700,
+        "costUsd": 0.069802
       },
       "grades": {
         "typecheck": {
@@ -5525,14 +5584,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Badge, ItemCard, Stack, Text } from \"@gija/ui\";\n\ntype Listing = {\n  id: number;\n  title: string;\n  brand: string;\n  size: string;\n  condition: string;\n  price: number;\n  imageAlt: string;\n  status?: \"sold\" | \"reserved\";\n};\n\nconst LISTINGS: Listing[] = [\n  { id: 1, title: \"Wool overshirt\", brand: \"COS\", size: \"M\", condition: \"Very good\", price: 24.5, imageAlt: \"Green wool overshirt, front view\" },\n  { id: 2, title: \"501 straight jeans\", brand: \"Levi's\", size: \"W30 L32\", condition: \"Good\", price: 32, imageAlt: \"Mid-blue straight-leg denim jeans\" },\n  { id: 3, title: \"Floral midi dress\", brand: \"Sézane\", size: \"S\", condition: \"New with tags\", price: 58, imageAlt: \"Floral print midi dress with long sleeves\", status: \"reserved\" },\n  { id: 4, title: \"Leather ankle boots\", brand: \"Dr. Martens\", size: \"EU 39\", condition: \"Good\", price: 65, imageAlt: \"Black leather ankle boots, side view\", status: \"sold\" },\n  { id: 5, title: \"Cashmere knit jumper\", brand: \"Uniqlo\", size: \"S\", condition: \"Very good\", price: 29.9, imageAlt: \"Oatmeal cashmere crew-neck jumper\" },\n  { id: 6, title: \"Trench coat\", brand: \"Mango\", size: \"M\", condition: \"Satisfactory\", price: 41, imageAlt: \"Beige double-breasted trench coat, front view\" },\n];\n\nexport default function Wardrobe() {\n  const [favourites, setFavourites] = useState<Record<number, boolean>>({ 2: true });\n\n  return (\n    <Stack as=\"section\" gap={6} padding={4}>\n      <Stack gap={1}>\n        <Text as=\"h1\" variant=\"heading\">Anna's wardrobe</Text>\n        <Text variant=\"caption\" tone=\"secondary\">{LISTINGS.length} items</Text>\n      </Stack>\n      <Stack direction=\"row\" wrap gap={4}>\n        {LISTINGS.map((item) => (\n          <div key={item.id} style={{ width: 180 }}>\n            <ItemCard\n              title={item.title}\n              price={item.price}\n              currency=\"EUR\"\n              imageSrc={`/images/item-${item.id}.jpg`}\n              imageAlt={item.imageAlt}\n              brand={item.brand}\n              size={item.size}\n              condition={item.condition}\n              href={`/items/${item.id}`}\n              badge={\n                item.status === \"sold\" ? (\n                  <Badge tone=\"critical\">Sold</Badge>\n                ) : item.status === \"reserved\" ? (\n                  <Badge tone=\"brand\">Reserved</Badge>\n                ) : undefined\n              }\n              favourited={!!favourites[item.id]}\n              onFavouriteToggle={(next) => setFavourites((prev) => ({ ...prev, [item.id]: next }))}\n            />\n          </div>\n        ))}\n      </Stack>\n    </Stack>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Badge, ItemCard, Stack, Text } from \"@gija/ui\";\n\ntype Listing = {\n  id: number;\n  title: string;\n  brand: string;\n  size: string;\n  condition: string;\n  price: number;\n  imageAlt: string;\n  status?: \"sold\" | \"reserved\";\n};\n\nconst LISTINGS: Listing[] = [\n  { id: 1, title: \"Wool overshirt\", brand: \"COS\", size: \"M\", condition: \"Very good\", price: 24.5, imageAlt: \"Green wool overshirt, front view\" },\n  { id: 2, title: \"501 straight jeans\", brand: \"Levi's\", size: \"W30 L32\", condition: \"Good\", price: 32, imageAlt: \"Mid-blue straight-leg denim jeans\" },\n  { id: 3, title: \"Floral midi dress\", brand: \"S\u00e9zane\", size: \"S\", condition: \"New with tags\", price: 58, imageAlt: \"Floral print midi dress with long sleeves\", status: \"reserved\" },\n  { id: 4, title: \"Leather ankle boots\", brand: \"Dr. Martens\", size: \"EU 39\", condition: \"Good\", price: 65, imageAlt: \"Black leather ankle boots, side view\", status: \"sold\" },\n  { id: 5, title: \"Cashmere knit jumper\", brand: \"Uniqlo\", size: \"S\", condition: \"Very good\", price: 29.9, imageAlt: \"Oatmeal cashmere crew-neck jumper\" },\n  { id: 6, title: \"Trench coat\", brand: \"Mango\", size: \"M\", condition: \"Satisfactory\", price: 41, imageAlt: \"Beige double-breasted trench coat, front view\" },\n];\n\nexport default function Wardrobe() {\n  const [favourites, setFavourites] = useState<Record<number, boolean>>({ 2: true });\n\n  return (\n    <Stack as=\"section\" gap={6} padding={4}>\n      <Stack gap={1}>\n        <Text as=\"h1\" variant=\"heading\">Anna's wardrobe</Text>\n        <Text variant=\"caption\" tone=\"secondary\">{LISTINGS.length} items</Text>\n      </Stack>\n      <Stack direction=\"row\" wrap gap={4}>\n        {LISTINGS.map((item) => (\n          <div key={item.id} style={{ width: 180 }}>\n            <ItemCard\n              title={item.title}\n              price={item.price}\n              currency=\"EUR\"\n              imageSrc={`/images/item-${item.id}.jpg`}\n              imageAlt={item.imageAlt}\n              brand={item.brand}\n              size={item.size}\n              condition={item.condition}\n              href={`/items/${item.id}`}\n              badge={\n                item.status === \"sold\" ? (\n                  <Badge tone=\"critical\">Sold</Badge>\n                ) : item.status === \"reserved\" ? (\n                  <Badge tone=\"brand\">Reserved</Badge>\n                ) : undefined\n              }\n              favourited={!!favourites[item.id]}\n              onFavouriteToggle={(next) => setFavourites((prev) => ({ ...prev, [item.id]: next }))}\n            />\n          </div>\n        ))}\n      </Stack>\n    </Stack>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 20596,
         "outputTokens": 2804,
         "turns": 5,
-        "ms": 19764
+        "ms": 19764,
+        "costUsd": 0.069232
       },
       "grades": {
         "typecheck": {
@@ -5640,14 +5700,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"24.00\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input\n          label=\"Title\"\n          name=\"title\"\n          value={title}\n          onChange={(e) => setTitle(e.target.value)}\n        />\n        <Input\n          label=\"Brand\"\n          name=\"brand\"\n          value={brand}\n          onChange={(e) => setBrand(e.target.value)}\n        />\n        <Input\n          label=\"Size\"\n          name=\"size\"\n          value={size}\n          onChange={(e) => setSize(e.target.value)}\n        />\n        <Input\n          label=\"Price (EUR)\"\n          name=\"price\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"24.00\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input\n          label=\"Title\"\n          name=\"title\"\n          value={title}\n          onChange={(e) => setTitle(e.target.value)}\n        />\n        <Input\n          label=\"Brand\"\n          name=\"brand\"\n          value={brand}\n          onChange={(e) => setBrand(e.target.value)}\n        />\n        <Input\n          label=\"Size\"\n          name=\"size\"\n          value={size}\n          onChange={(e) => setSize(e.target.value)}\n        />\n        <Input\n          label=\"Price (EUR)\"\n          name=\"price\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16085,
         "outputTokens": 1302,
         "turns": 4,
-        "ms": 9664
+        "ms": 9664,
+        "costUsd": 0.04519
       },
       "grades": {
         "typecheck": {
@@ -5740,14 +5801,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"35\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input label=\"Title\" value={title} onChange={(e) => setTitle(e.target.value)} />\n        <Input label=\"Brand\" value={brand} onChange={(e) => setBrand(e.target.value)} />\n        <Input label=\"Size\" value={size} onChange={(e) => setSize(e.target.value)} />\n        <Input\n          label=\"Price (EUR)\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"35\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input label=\"Title\" value={title} onChange={(e) => setTitle(e.target.value)} />\n        <Input label=\"Brand\" value={brand} onChange={(e) => setBrand(e.target.value)} />\n        <Input label=\"Size\" value={size} onChange={(e) => setSize(e.target.value)} />\n        <Input\n          label=\"Price (EUR)\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16034,
         "outputTokens": 1200,
         "turns": 4,
-        "ms": 8828
+        "ms": 8828,
+        "costUsd": 0.044068
       },
       "grades": {
         "typecheck": {
@@ -5791,7 +5853,7 @@
             "spacing": 4,
             "consistency": 4,
             "task_fit": 5,
-            "notes": "Clean single-column form with clear labels, even field spacing, a visible hint under price, and a spinner on a dimmed Upload button; the card sits top-left with lots of empty space, the hint is quite small and light, and the € prefix is slightly low-contrast, but these are minor polish issues."
+            "notes": "Clean single-column form with clear labels, even field spacing, a visible hint under price, and a spinner on a dimmed Upload button; the card sits top-left with lots of empty space, the hint is quite small and light, and the \u20ac prefix is slightly low-contrast, but these are minor polish issues."
           }
         }
       },
@@ -5840,14 +5902,15 @@
           {
             "name": "validate_code",
             "input": {
-              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"35\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input label=\"Title\" value={title} onChange={(e) => setTitle(e.target.value)} />\n        <Input label=\"Brand\" value={brand} onChange={(e) => setBrand(e.target.value)} />\n        <Input label=\"Size\" value={size} onChange={(e) => setSize(e.target.value)} />\n        <Input\n          label=\"Price (EUR)\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"€\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
+              "code": "import { useState } from \"react\";\nimport { Button, Card, Input, Stack, Text } from \"@gija/ui\";\n\nexport default function UploadItemForm() {\n  const [title, setTitle] = useState(\"Vintage denim jacket\");\n  const [brand, setBrand] = useState(\"Levi's\");\n  const [size, setSize] = useState(\"M\");\n  const [price, setPrice] = useState(\"35\");\n\n  return (\n    <Card padding={6}>\n      <Stack as=\"form\" gap={4} onSubmit={(e) => e.preventDefault()}>\n        <Text as=\"h1\" variant=\"heading\">Upload an item</Text>\n        <Input label=\"Title\" value={title} onChange={(e) => setTitle(e.target.value)} />\n        <Input label=\"Brand\" value={brand} onChange={(e) => setBrand(e.target.value)} />\n        <Input label=\"Size\" value={size} onChange={(e) => setSize(e.target.value)} />\n        <Input\n          label=\"Price (EUR)\"\n          type=\"number\"\n          inputMode=\"decimal\"\n          prefix=\"\u20ac\"\n          hint=\"Buyers pay a small fee on top\"\n          value={price}\n          onChange={(e) => setPrice(e.target.value)}\n        />\n        <Button type=\"submit\" loading fullWidth>Upload</Button>\n      </Stack>\n    </Card>\n  );\n}\n"
             }
           }
         ],
         "inputTokens": 16034,
         "outputTokens": 1200,
         "turns": 4,
-        "ms": 8838
+        "ms": 8838,
+        "costUsd": 0.044068
       },
       "grades": {
         "typecheck": {
@@ -5897,5 +5960,6 @@
       },
       "overall": 0.9625
     }
-  ]
+  ],
+  "costNote": "generation costUsd backfilled from token counts at Sonnet 5.5 base rates ($2/$10 per MTok; no caching in v1). Judge cost was not recorded."
 }

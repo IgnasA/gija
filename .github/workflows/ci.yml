@@ -16,6 +16,12 @@ on:
       label:
         description: Label for this run (e.g. "v1 baseline")
         default: manual run
+      tasks:
+        description: Comma-separated task ids to run (empty = all). E.g. "upload-form" for a ~$0.50 targeted run
+        default: ""
+      conditions:
+        description: Conditions ("llms-full,mcp" by default; "all" adds the exports-only baseline)
+        default: llms-full,mcp
 
 jobs:
   check:
@@ -48,7 +54,9 @@ jobs:
           JUDGE=""
           if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ inputs.judge }}" = "true" ]; then JUDGE="--judge"; fi
           LABEL="${{ inputs.label || format('PR {0}', github.event.pull_request.number) }}"
-          npm run eval -- --trials "${{ inputs.trials || '3' }}" $JUDGE --label "$LABEL"
+          TASKS=""
+          if [ -n "${{ inputs.tasks }}" ]; then TASKS="--tasks ${{ inputs.tasks }}"; fi
+          npm run eval -- --trials "${{ inputs.trials || '3' }}" --conditions "${{ inputs.conditions || 'llms-full,mcp' }}" $TASKS $JUDGE --label "$LABEL"
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
       - name: Report
         if: always()
