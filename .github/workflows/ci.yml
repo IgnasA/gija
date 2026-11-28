@@ -54,6 +54,9 @@ jobs:
         if: always()
         run: |
           RUN=$(cat evals/results/latest.txt 2>/dev/null) && cat "evals/results/$RUN/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "No report produced" >> "$GITHUB_STEP_SUMMARY"
+          npm run --silent eval:compare -- evals/baselines/v1-baseline.json latest | tee -a "$GITHUB_STEP_SUMMARY" || true
+          # Judge notes per sample, so they can be read from the log without downloading the artifact.
+          [ -f evals/results/latest.txt ] && node -e 'const r=require("./evals/results/"+require("fs").readFileSync("evals/results/latest.txt","utf8").trim()+"/results.json");for(const s of r.samples){const v=s.grades.visual;if(v)console.log(`JUDGE ${s.condition} ${s.task} #${s.trial} ${Math.round(v.score*100)}% :: ${v.details.notes}`)}' || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: eval-results, path: evals/results }

@@ -24,7 +24,8 @@ import { Button } from "@gija/ui";
 | `variant` | `"primary" \| "secondary" \| "ghost" \| "critical"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. |
 | `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
 | `fullWidth` | `boolean` | no | `false` | Stretch to the container width (mobile CTAs, modal footers). |
-| `loading` | `boolean` | no | `false` | Shows a spinner, sets aria-busy and blocks clicks. |
+| `loading` | `boolean` | no | `false` | Shows a spinner, switches to a quieter "in progress" fill, sets aria-busy and blocks clicks. |
+| `loadingLabel` | `string` | no |  | Label while loading, describing the action in progress (e.g. "Uploading…"). Defaults to the normal label. |
 | `iconStart` | `ReactNode` | no |  | Decorative icon before the label. |
 | `children` | `ReactNode` | yes |  |  |
 
@@ -34,6 +35,7 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style">`.
 - Label must describe the action ("Buy now", not "Click here").
 - Icon-only buttons are not supported yet; always include a text label.
 - Use `loading` instead of disabling during async work so screen readers announce busy state.
+- Pair `loading` with `loadingLabel` naming the action in progress ("Uploading…", "Sending offer…").
 
 ## Examples
 ### Primary + secondary pair
@@ -46,7 +48,7 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style">`.
 
 ### Async submit
 ```tsx
-<Button type="submit" loading={isSaving} fullWidth>Upload item</Button>
+<Button type="submit" loading={isSaving} loadingLabel="Uploading…" fullWidth>Upload item</Button>
 ```
 
 Related: Modal, Stack

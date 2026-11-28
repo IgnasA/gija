@@ -77,30 +77,71 @@ The report shows the pass rate (type-checks, renders, zero lint errors, all requ
 
 **Meta-eval**: `evals/test/graders.test.ts` checks that the graders score known-good fixtures well above known-bad ones. If they can't tell the two apart, no eval number means anything.
 
-### What the offline fixtures already show
+## Results
 
-`npm run eval -- --fixtures evals/fixtures --screenshots`: hand-written "good" vs "naive" outputs.
+### v1 baseline (Sonnet 5.5, 7 tasks × 3 conditions × 3 trials, visual judge on)
 
-| Condition | Pass rate | Overall | typecheck | lint | render | a11y | requirements |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| good | 100% | 100% | 100% | 98% | 100% | 100% | 100% |
-| naive | 0% | 34% | 33% | 5% | 67% | 42% | 52% |
+Stored in [`evals/baselines/v1-baseline.json`](evals/baselines/v1-baseline.json); CI compares every eval run against it.
 
-- The naive wardrobe passes `price="€24.50"` to `ItemCard`. It renders, but every price shows **€NaN**. The type-check catches it; a screenshot-only review might not.
-- The naive offer dialog uses `<Modal isOpen>` and renders **nothing**. Hence "empty render = fail".
-- Even the good wardrobe takes a lint warning: the ItemCard docs recommend a fixed-width wrapper, which needs an inline style. **The eval found a gap in the system (no Grid component)**, recorded with a `// GIJA-GAP:` comment. That's the loop: evals → gaps → roadmap.
+| Condition | Pass rate | Overall | typecheck | lint | a11y | visual | Tokens / sample | Seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| exports-only | **0%** | 66% | 19% | 63% | 92% | 48% | ~1.7k | 9.3 |
+| llms-full | **95%** | 94% | 95% | 99% | 99% | 77% | ~9.8k | 7.5 |
+| mcp | **100%** | 95% | 100% | 99% | 99% | 76% | ~20k | 11.4 |
+
+What it showed:
+
+- **Without docs, agents guess like CSS.** 48 of 66 type errors were `gap` passed as a string. The rest were `direction="horizontal"`, `justify="space-between"`, `variant="danger"` and an invented `size` prop on Text. Everything rendered, so a screenshot review would have missed most of it.
+- **Pasted docs and MCP reached the same quality, but MCP cost about 2× the tokens.** With 8 components, pasting the docs is cheaper. MCP's edge was reliability: in all 3 seller-header runs `validate_code` caught an invalid `padding={5}` and the agent fixed it, while the one llms-full failure was a type error that loop would have caught.
+- **Once agents used the system correctly, the remaining defects were in Gija itself.** Both docs conditions hit the same problems: ItemCard hard-coded `<h3>` (heading-order failures), no Grid (inline-style wrappers), `Stack as="form"` mistyped `onSubmit`, and judge notes about indistinct sold items, unreadable disabled buttons, a faint close icon and small error text.
+- **Two grader bugs**: lint labelled `borderRadius` as a colour, and the a11y wrapper's `<main>` penalised agents that wrote their own `<main>`.
+
+### v2: eval-driven fixes ([PR #1](https://github.com/IgnasA/gija/pull/1))
+
+Changes: `ItemCard headingLevel` + `status`, a `Grid` component, `Badge emphasis="strong"`, explicit disabled colours, a distinct loading state with `loadingLabel`, a polymorphic `Stack`, both grader bugs, and a runner that survives API failures.
+
+Final run vs the v1 baseline (same model, tasks and trials):
+
+| Condition | Pass rate | typecheck | lint | a11y | visual | Tokens / sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| llms-full | 95% (±0) | **100% (+5)** | **100% (+1)** | **100% (+1)** | 75% (−2) | ~11.1k |
+| mcp | 100% (±0) | 100% (±0) | **100% (+1)** | **100% (+1)** | 77% (+1) | ~18.4k |
+
+What it showed:
+
+- **Agents adopted new APIs immediately.** Every docs/MCP run used `Grid`, `status`, `headingLevel` and `loadingLabel` correctly. Wardrobe visual rose **+8 (llms-full) and +10 (mcp)**, and every deterministic check is at 100%.
+- **The visual judge can't settle fine-grained design questions.** Three loading-button designs got three contradictory verdicts:
+
+  | Version | Loading button | Judge's main complaint |
+  | --- | --- | --- |
+  | v1 | opacity 0.5 | "low-contrast white on salmon" |
+  | v2 | full colour | "doesn't look like it's loading" (6×) |
+  | v2.1 | brand tint + "Uploading…" | "washed out" (the text is 5.4:1, which passes AA and is unit-tested) and "label should say Upload" |
+
+  Deterministic graders were stable throughout. The judge needs anchoring (reference screenshots, measured facts, a hand-checked calibration set) before small visual deltas mean anything. With n=3, treat visual deltas under ~6 points as noise.
+- **The docs contradicted a brief.** Button docs say "don't use Button for navigation"; one agent obeyed and made "Browse items" a link, failing a task that asked for a button. The gap is a button-styled link (Button `href`).
+- **A full run costs about $2.30** (Sonnet 5.5: ~$2.00 generation, ~$0.33 judge). MCP is the most expensive condition (~$0.05/sample) because every tool turn re-sends the conversation. When the API credit ran out mid-run, the runner crashed and lost 36 completed samples; it now aborts cleanly and keeps partial results.
+
+### Offline fixtures
+
+`npm run eval -- --fixtures evals/fixtures --screenshots` grades hand-written "good" vs "naive" outputs with no API key. The naive wardrobe passes `price="€24.50"` and renders **€NaN** on every card; the naive offer dialog uses `<Modal isOpen>` and renders **nothing**, which is why an empty render counts as a failure.
 
 ## How to use this to improve the system
 
 1. Run a baseline: `npm run eval -- --trials 3 --label "v1"`.
 2. Read the "most frequent rule violations" and the failing samples' `.tsx` / `.answer.md`.
 3. Change *one* thing: a meta rule, an example, a tool description, a component API.
-4. Re-run and `npm run eval:compare -- <v1-run> latest`. Keep the change only if it helps. Under 3 trials per condition, treat deltas below ~10 points as noise.
+4. Re-run and `npm run eval:compare -- evals/baselines/v1-baseline.json latest` (a run id or a results.json path both work). Keep the change only if it helps. Under 3 trials per condition, treat deltas below ~10 points as noise.
 
 ## Next steps
 
-- [ ] Run the real evals across all three conditions and record v1 → v2 deltas from doc changes
-- [ ] `Grid` component (closes the GIJA-GAP above)
+- [x] Run the real evals across all three conditions (v1 baseline)
+- [x] `Grid` component and the other v1 findings (v2)
+- [ ] Anchor the visual judge: reference screenshots per task, measured contrast passed in as facts, ~10 hand-scored samples to check agreement
+- [ ] Button `href` (button-styled link) so docs and briefs stop conflicting
+- [ ] Caption size / secondary text contrast: still the judge's most frequent complaint (18 mentions per run)
+- [ ] Cut eval cost: prompt caching, Batch API for single-turn conditions, re-grade saved outputs without regenerating
+- [ ] Hybrid condition: `llms.txt` index in the prompt + `get_component` / `validate_code` tools, to get MCP's reliability at closer to pasted-docs cost
 - [ ] Figma variables ↔ `tokens.json` sync; Style Dictionary outputs for iOS/Android
 - [ ] Visual regression on components (Playwright snapshots)
 - [ ] Mine `GIJA-GAP` comments from real usage into a dashboard

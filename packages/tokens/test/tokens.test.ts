@@ -31,6 +31,15 @@ describe("tokens", () => {
     ["color.status.warning-fg", "color.status.warning-bg"],
     ["color.status.critical-fg", "color.status.critical-bg"],
     ["color.status.neutral-fg", "color.status.neutral-bg"],
+    // Strong badges: inverse text on solid fills
+    ["color.text.inverse", "color.text.primary"],
+    ["color.text.inverse", "color.status.success-fg"],
+    ["color.text.inverse", "color.status.warning-fg"],
+    ["color.text.inverse", "color.status.critical-fg"],
+    // Disabled button
+    ["color.status.neutral-fg", "color.bg.muted"],
+    // Loading secondary/ghost button
+    ["color.text.primary", "color.bg.muted"],
   ])("%s on %s meets WCAG AA (4.5:1)", (fg, bg) => {
     expect(contrast(v(fg), v(bg))).toBeGreaterThanOrEqual(4.5);
   });

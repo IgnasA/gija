@@ -1,7 +1,7 @@
-import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from "react";
+import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from "react";
 import { cx, space, type Space } from "../internal.ts";
 
-export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
+export interface StackProps {
   /** Layout axis. */
   direction?: "row" | "column";
   /** Gap between children, as a space token step (4 = 16px). */
@@ -14,26 +14,34 @@ export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
   justify?: "start" | "center" | "end" | "between";
   /** Allow children to wrap onto multiple lines. */
   wrap?: boolean;
-  /** Render as a different element, e.g. "ul", "section", "form". */
+  /** Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. */
   as?: ElementType;
+  className?: string;
   children?: ReactNode;
 }
+
+/** Stack's own props plus every attribute of the `as` element (so `as="form"` gets a typed `onSubmit`). */
+export type PolymorphicStackProps<T extends ElementType> = StackProps & { as?: T } & Omit<
+    ComponentPropsWithoutRef<T>,
+    keyof StackProps | "style"
+  >;
 
 const justifyMap = { start: "flex-start", center: "center", end: "flex-end", between: "space-between" } as const;
 const alignMap = { start: "flex-start", center: "center", end: "flex-end", stretch: "stretch", baseline: "baseline" } as const;
 
-export function Stack({
+export function Stack<T extends ElementType = "div">({
   direction = "column",
   gap = 0,
   padding,
   align = "stretch",
   justify = "start",
   wrap = false,
-  as: Tag = "div",
+  as,
   className,
   children,
   ...rest
-}: StackProps) {
+}: PolymorphicStackProps<T>) {
+  const Tag: ElementType = as ?? "div";
   const style: CSSProperties = {
     flexDirection: direction,
     gap: space(gap),

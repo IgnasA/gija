@@ -12,12 +12,13 @@ import { Stack } from "@gija/ui";
 
 ## When not to use
 - Do not add margins or padding with inline styles or custom CSS. **Instead:** Wrap elements in a Stack and use `gap` / `padding`.
-- Do not use for a 2D grid of item cards. **Instead:** Use Stack direction="row" with wrap, giving each ItemCard a fixed width wrapper, until a Grid component exists.
+- Do not use for a 2D grid of item cards. **Instead:** Use Grid.
 
 ## Composition
 - Nest Stacks: a column Stack of sections, each a row Stack of controls.
 - Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.
 - Use justify="between" for a title on the left and an action on the right.
+- `as` changes the element and its typed attributes: as="form" gives a typed onSubmit, as="section" takes aria-labelledby.
 
 ## Props
 | Prop | Type | Required | Default | Description |
@@ -28,10 +29,9 @@ import { Stack } from "@gija/ui";
 | `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline"` | no | `"stretch"` | Cross-axis alignment. |
 | `justify` | `"start" \| "center" \| "end" \| "between"` | no | `"start"` | Main-axis distribution. |
 | `wrap` | `boolean` | no | `false` | Allow children to wrap onto multiple lines. |
-| `as` | `ElementType` | no | `"div"` | Render as a different element, e.g. "ul", "section", "form". |
+| `as` | `ElementType` | no |  | Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. |
+| `className` | `string` | no |  |  |
 | `children` | `ReactNode` | no |  |  |
-
-Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 
 ## Accessibility
 - Use `as="ul"` (with children rendered as `li`) when the content is semantically a list.

@@ -110,7 +110,8 @@ const IMPACT_COST: Record<string, number> = { critical: 0.25, serious: 0.15, mod
  */
 export async function gradeA11y(html: string | null): Promise<GradeResult> {
   if (!html?.trim()) return { score: 0, details: "not rendered" };
-  const dom = new JSDOM(`<!doctype html><html lang="en"><head><title>eval</title></head><body><main>${html}</main></body></html>`, {
+  // Plain wrapper, not <main>: an agent that renders its own <main> shouldn't be penalised for nesting.
+  const dom = new JSDOM(`<!doctype html><html lang="en"><head><title>eval</title></head><body><div id="root">${html}</div></body></html>`, {
     runScripts: "outside-only",
     // axe probes canvas APIs jsdom doesn't implement; those warnings are noise here.
     virtualConsole: new VirtualConsole(),
@@ -118,7 +119,7 @@ export async function gradeA11y(html: string | null): Promise<GradeResult> {
   dom.window.eval(axeSource);
   const axe = (dom.window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<{ violations: { id: string; impact: string; help: string; nodes: unknown[] }[] }> } }).axe;
   const res = await axe.run(dom.window.document, {
-    rules: { "color-contrast": { enabled: false }, region: { enabled: false }, "page-has-heading-one": { enabled: false } },
+    rules: { "color-contrast": { enabled: false }, region: { enabled: false }, "page-has-heading-one": { enabled: false }, "landmark-one-main": { enabled: false } },
   });
   dom.window.close();
   const cost = res.violations.reduce((s, v) => s + (IMPACT_COST[v.impact] ?? 0.05) * Math.min(v.nodes.length, 3), 0);

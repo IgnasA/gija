@@ -3,49 +3,156 @@
     "id": "seller-wardrobe",
     "title": "Seller wardrobe grid",
     "prompt": "Build a seller's wardrobe section: a heading 'Anna's wardrobe', a caption with the number of items, and a grid of 6 listings with realistic second-hand fashion data (title, brand, size, condition, price in EUR). One item is sold and one is reserved. Members can favourite items.",
-    "expect": { "components": ["ItemCard", "Badge", "Text", "Stack"], "text": ["Anna's wardrobe", "Sold", "Reserved"] },
-    "rubric": ["Listings read as a consistent grid", "Sold/Reserved status is clear without relying on colour", "Clear hierarchy: heading > count > items"]
+    "expect": {
+      "components": [
+        "ItemCard",
+        "Text"
+      ],
+      "text": [
+        "Anna's wardrobe",
+        "Sold",
+        "Reserved"
+      ]
+    },
+    "rubric": [
+      "Listings read as a consistent grid",
+      "Sold/Reserved status is clear without relying on colour",
+      "Clear hierarchy: heading > count > items"
+    ]
   },
   {
     "id": "make-offer",
     "title": "Make an offer dialog",
     "prompt": "Build a 'Make an offer' dialog for an item listed at €40. It has a price input and shows the error 'Offers must be at least €20' because the current value is 15. Cancel and 'Send offer' actions. Render it open.",
-    "expect": { "components": ["Modal", "Input", "Button"], "text": ["Make an offer", "Offers must be at least €20", "Send offer", "Cancel"] },
-    "rubric": ["Error is attached to the field, not floating", "Primary action is clearly 'Send offer'", "Comfortable, consistent spacing"]
+    "expect": {
+      "components": [
+        "Modal",
+        "Input",
+        "Button"
+      ],
+      "text": [
+        "Make an offer",
+        "Offers must be at least €20",
+        "Send offer",
+        "Cancel"
+      ]
+    },
+    "rubric": [
+      "Error is attached to the field, not floating",
+      "Primary action is clearly 'Send offer'",
+      "Comfortable, consistent spacing"
+    ]
   },
   {
     "id": "order-summary",
     "title": "Checkout order summary",
     "prompt": "Build a checkout order summary: item 'Levi's 501 jeans' €28.00, buyer protection fee €2.10, shipping €3.49, and the total. A full-width 'Pay now' button at the bottom.",
-    "expect": { "components": ["Card", "Stack", "Text", "Button"], "text": ["Order summary", "Pay now", "33.59"] },
-    "rubric": ["Line items aligned label-left, amount-right", "Total visually emphasised", "One clear primary action"]
+    "expect": {
+      "components": [
+        "Card",
+        "Stack",
+        "Text",
+        "Button"
+      ],
+      "text": [
+        "Order summary",
+        "Pay now",
+        "33.59"
+      ]
+    },
+    "rubric": [
+      "Line items aligned label-left, amount-right",
+      "Total visually emphasised",
+      "One clear primary action"
+    ]
   },
   {
     "id": "upload-form",
     "title": "Upload item form",
     "prompt": "Build an 'Upload an item' form with fields: title, brand, size and price (EUR). Price has the hint 'Buyers pay a small fee on top'. The submit button 'Upload' is currently loading.",
-    "expect": { "components": ["Input", "Button", "Stack", "Text"], "text": ["Upload an item", "Buyers pay a small fee on top", "Upload"] },
-    "rubric": ["Fields evenly spaced in one column", "Every field visibly labelled", "Loading state visible on the button"]
+    "expect": {
+      "components": [
+        "Input",
+        "Button",
+        "Stack",
+        "Text"
+      ],
+      "text": [
+        "Upload an item",
+        "Buyers pay a small fee on top",
+        "Upload"
+      ]
+    },
+    "rubric": [
+      "Fields evenly spaced in one column",
+      "Every field visibly labelled",
+      "Loading state visible on the button"
+    ]
   },
   {
     "id": "empty-favourites",
     "title": "Empty favourites state",
     "prompt": "Build the empty state for a member's Favourites page when they haven't favourited anything yet: a title, one line of friendly explanation and a 'Browse items' button.",
-    "expect": { "components": ["Text", "Button", "Stack"], "text": ["Browse items"] },
-    "rubric": ["Centred, calm composition", "Copy is friendly and concise", "Single clear action"]
+    "expect": {
+      "components": [
+        "Text",
+        "Button",
+        "Stack"
+      ],
+      "text": [
+        "Browse items"
+      ]
+    },
+    "rubric": [
+      "Centred, calm composition",
+      "Copy is friendly and concise",
+      "Single clear action"
+    ]
   },
   {
     "id": "seller-header",
     "title": "Seller profile header",
     "prompt": "Build a seller profile header for 'Marius K.': rating '4.9 (128 reviews)', location 'Kaunas, Lithuania', a 'Verified' badge, and two actions: 'Message' and 'Follow' (Follow is the main action).",
-    "expect": { "components": ["Text", "Badge", "Button", "Stack"], "text": ["Marius K.", "Verified", "Follow", "Message"] },
-    "rubric": ["Name is the clear focal point", "Metadata grouped and secondary", "Follow is primary, Message secondary, primary last"]
+    "expect": {
+      "components": [
+        "Text",
+        "Badge",
+        "Button",
+        "Stack"
+      ],
+      "text": [
+        "Marius K.",
+        "Verified",
+        "Follow",
+        "Message"
+      ]
+    },
+    "rubric": [
+      "Name is the clear focal point",
+      "Metadata grouped and secondary",
+      "Follow is primary, Message secondary, primary last"
+    ]
   },
   {
     "id": "delete-listing",
     "title": "Delete listing confirmation",
     "prompt": "Build a confirmation dialog for deleting the listing 'Wool overshirt'. Explain it can't be undone. Actions: 'Keep listing' and 'Delete'. Render it open.",
-    "expect": { "components": ["Modal", "Button", "Text"], "text": ["Wool overshirt", "Keep listing", "Delete"] },
-    "rubric": ["Destructive action clearly signalled", "Safe option available and not hidden", "Copy explains consequences"]
+    "expect": {
+      "components": [
+        "Modal",
+        "Button",
+        "Text"
+      ],
+      "text": [
+        "Wool overshirt",
+        "Keep listing",
+        "Delete"
+      ]
+    },
+    "rubric": [
+      "Destructive action clearly signalled",
+      "Safe option available and not hidden",
+      "Copy explains consequences"
+    ]
   }
 ]

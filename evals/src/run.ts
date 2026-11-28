@@ -9,6 +9,7 @@ import { closeMcp, generate } from "./generate.ts";
 import { gradeA11y, gradeLint, gradeRender, gradeRequirements, gradeTypecheck, gradeVisual, overall, renderToHtml, screenshot } from "./graders.ts";
 import { markdownReport, summarise } from "./report.ts";
 import type { Generation, GradeResult, RunFile, SampleResult, Task } from "./types.ts";
+import { FatalRunError, isFatalApiError } from "./errors.ts";
 
 const HELP = `Usage: npm run eval -- [options]
 
@@ -80,6 +81,8 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
     writeFileSync(`${base}.answer.md`, gen.answer);
   }
 
+  if (gen.error && isFatalApiError(gen.error)) throw new FatalRunError(gen.error);
+
   const grades: Record<string, GradeResult> = {};
   if (gen.code) {
     writeFileSync(`${base}.tsx`, gen.code);
@@ -93,7 +96,14 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
     if ((args.judge || args.screenshots) && rendered.html?.trim()) {
       const png = `${base}.png`;
       if (!(await screenshot(rendered.html, png))) console.warn("  (screenshot skipped: run `npx playwright install chromium`)");
-      else if (args.judge) grades.visual = await gradeVisual(anthropic, args["judge-model"] ?? args.model!, task, png);
+      else if (args.judge) {
+        try {
+          grades.visual = await gradeVisual(anthropic, args["judge-model"] ?? args.model!, task, png);
+        } catch (e) {
+          if (isFatalApiError(e)) throw new FatalRunError(String(e instanceof Error ? e.message : e));
+          console.warn(`  (visual judge failed for ${task.id} #${trial}: ${e instanceof Error ? e.message.slice(0, 120) : e})`);
+        }
+      }
     }
   } else {
     for (const g of ["typecheck", "lint", "render", "a11y", "requirements"]) grades[g] = { score: 0, details: gen.error ?? "no code" };
@@ -102,7 +112,8 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
   const { code: _c, answer: _a, ...generation } = gen;
   const result: SampleResult = { task: task.id, condition, trial, generation, grades, overall: overall(grades) };
   writeFileSync(`${base}.json`, JSON.stringify(result, null, 2));
-  console.log(`  ${condition.padEnd(14)} ${task.id.padEnd(18)} #${trial}  overall ${(result.overall * 100).toFixed(0).padStart(3)}%${gen.error ? `  (${gen.error})` : ""}`);
+  const visual = grades.visual ? `  visual ${(grades.visual.score * 100).toFixed(0).padStart(3)}%` : "";
+  console.log(`  ${condition.padEnd(14)} ${task.id.padEnd(18)} #${trial}  overall ${(result.overall * 100).toFixed(0).padStart(3)}%${visual}${gen.error ? `  (${gen.error})` : ""}`);
   return result;
 }
 
@@ -113,18 +124,28 @@ const jobs = conditionNames.flatMap((c) =>
   tasks.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
 );
 const samples: SampleResult[] = [];
+let abortedReason: string | undefined;
+const totalJobs = jobs.length;
 const limit = fixturesDir ? 1 : Number(args.concurrency);
 console.log(`Running ${jobs.length} samples (${conditionNames.join(", ")}) → ${outDir}`);
 await Promise.all(
   Array.from({ length: limit }, async () => {
-    while (jobs.length) samples.push(await jobs.shift()!());
+    while (jobs.length && !abortedReason) {
+      try {
+        samples.push(await jobs.shift()!());
+      } catch (e) {
+        // Billing/auth errors will fail every remaining call: stop, but keep what we have.
+        if (e instanceof FatalRunError) abortedReason ??= e.message;
+        else throw e;
+      }
+    }
   }),
 );
 await closeMcp();
 
 const run: RunFile = {
   runId,
-  label: args.label,
+  label: abortedReason ? `${args.label ?? "run"} (ABORTED after ${samples.length}/${totalJobs} samples)` : args.label,
   model: fixturesDir ? `fixtures:${fixturesDir}` : args.model!,
   startedAt: new Date().toISOString(),
   docsSourceHash: buildManifest().sourceHash,
@@ -136,6 +157,10 @@ const report = markdownReport(run);
 writeFileSync(join(outDir, "report.md"), report);
 writeFileSync(join(evalsDir, "results", "latest.txt"), runId);
 
-console.log("\n" + report.split("## Overall by task")[0]);
+console.log("\n" + report);
+if (abortedReason) {
+  console.error(`\n✖ Run aborted after ${samples.length}/${totalJobs} samples: ${abortedReason.slice(0, 200)}`);
+  process.exitCode = 1;
+}
 for (const s of summarise(run)) if (s.failures) console.log(`⚠ ${s.condition}: ${s.failures} sample(s) produced no code`);
 console.log(`Full report: ${join(outDir, "report.md")}`);

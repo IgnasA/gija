@@ -9,7 +9,10 @@ export const meta: ComponentMeta = {
     { rule: "Do not make badges clickable.", instead: "Use Button variant=\"ghost\" size=\"sm\" for filter chips until a Chip component exists." },
     { rule: "Do not use a badge for long text.", instead: "Use Text variant=\"caption\"." },
   ],
-  composition: ["On an ItemCard pass the badge through the `badge` prop rather than placing it yourself."],
+  composition: [
+    "Sold/Reserved on listings: use ItemCard `status`, not a Badge.",
+    "Use emphasis=\"strong\" only for states that must be seen at a glance; one strong badge per item at most.",
+  ],
   a11y: ["Colour is never the only signal; the label text must carry the meaning."],
   examples: [
     { title: "Sold", code: `<Badge tone="critical">Sold</Badge>` },
