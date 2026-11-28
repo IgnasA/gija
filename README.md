@@ -96,9 +96,31 @@ What it showed:
 - **Once agents used the system correctly, the remaining defects were in Gija itself.** Both docs conditions hit the same problems: ItemCard hard-coded `<h3>` (heading-order failures), no Grid (inline-style wrappers), `Stack as="form"` mistyped `onSubmit`, and judge notes about indistinct sold items, unreadable disabled buttons, a faint close icon and small error text.
 - **Two grader bugs**: lint labelled `borderRadius` as a colour, and the a11y wrapper's `<main>` penalised agents that wrote their own `<main>`.
 
-### v2: eval-driven fixes
+### v2: eval-driven fixes ([PR #1](https://github.com/IgnasA/gija/pull/1))
 
-Fixes all of the above: `ItemCard headingLevel` + `status`, a `Grid` component, `Badge emphasis="strong"`, readable disabled/loading buttons, a polymorphic `Stack`, and both grader bugs. The comparison against v1 is in the PR's eval run summary.
+Changes: `ItemCard headingLevel` + `status`, a `Grid` component, `Badge emphasis="strong"`, explicit disabled colours, a distinct loading state with `loadingLabel`, a polymorphic `Stack`, both grader bugs, and a runner that survives API failures.
+
+Final run vs the v1 baseline (same model, tasks and trials):
+
+| Condition | Pass rate | typecheck | lint | a11y | visual | Tokens / sample |
+| --- | --- | --- | --- | --- | --- | --- |
+| llms-full | 95% (±0) | **100% (+5)** | **100% (+1)** | **100% (+1)** | 75% (−2) | ~11.1k |
+| mcp | 100% (±0) | 100% (±0) | **100% (+1)** | **100% (+1)** | 77% (+1) | ~18.4k |
+
+What it showed:
+
+- **Agents adopted new APIs immediately.** Every docs/MCP run used `Grid`, `status`, `headingLevel` and `loadingLabel` correctly. Wardrobe visual rose **+8 (llms-full) and +10 (mcp)**, and every deterministic check is at 100%.
+- **The visual judge can't settle fine-grained design questions.** Three loading-button designs got three contradictory verdicts:
+
+  | Version | Loading button | Judge's main complaint |
+  | --- | --- | --- |
+  | v1 | opacity 0.5 | "low-contrast white on salmon" |
+  | v2 | full colour | "doesn't look like it's loading" (6×) |
+  | v2.1 | brand tint + "Uploading…" | "washed out" (the text is 5.4:1, which passes AA and is unit-tested) and "label should say Upload" |
+
+  Deterministic graders were stable throughout. The judge needs anchoring (reference screenshots, measured facts, a hand-checked calibration set) before small visual deltas mean anything. With n=3, treat visual deltas under ~6 points as noise.
+- **The docs contradicted a brief.** Button docs say "don't use Button for navigation"; one agent obeyed and made "Browse items" a link, failing a task that asked for a button. The gap is a button-styled link (Button `href`).
+- **A full run costs about $2.30** (Sonnet 5.5: ~$2.00 generation, ~$0.33 judge). MCP is the most expensive condition (~$0.05/sample) because every tool turn re-sends the conversation. When the API credit ran out mid-run, the runner crashed and lost 36 completed samples; it now aborts cleanly and keeps partial results.
 
 ### Offline fixtures
 
@@ -115,6 +137,10 @@ Fixes all of the above: `ItemCard headingLevel` + `status`, a `Grid` component, 
 
 - [x] Run the real evals across all three conditions (v1 baseline)
 - [x] `Grid` component and the other v1 findings (v2)
+- [ ] Anchor the visual judge: reference screenshots per task, measured contrast passed in as facts, ~10 hand-scored samples to check agreement
+- [ ] Button `href` (button-styled link) so docs and briefs stop conflicting
+- [ ] Caption size / secondary text contrast: still the judge's most frequent complaint (18 mentions per run)
+- [ ] Cut eval cost: prompt caching, Batch API for single-turn conditions, re-grade saved outputs without regenerating
 - [ ] Hybrid condition: `llms.txt` index in the prompt + `get_component` / `validate_code` tools, to get MCP's reliability at closer to pasted-docs cost
 - [ ] Figma variables ↔ `tokens.json` sync; Style Dictionary outputs for iOS/Android
 - [ ] Visual regression on components (Playwright snapshots)
