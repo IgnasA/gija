@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash b0ad5f6f7d04.
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 2a6807ff23b8.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
@@ -19,8 +19,9 @@
 - [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
 - [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
 - [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
 - [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
-- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
 - [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
 - [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
 - [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
@@ -45,12 +46,14 @@ import { Badge } from "@gija/ui";
 - Do not use a badge for long text. **Instead:** Use Text variant="caption".
 
 ## Composition
-- On an ItemCard pass the badge through the `badge` prop rather than placing it yourself.
+- Sold/Reserved on listings: use ItemCard `status`, not a Badge.
+- Use emphasis="strong" only for states that must be seen at a glance; one strong badge per item at most.
 
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `tone` | `"neutral" \| "success" \| "warning" \| "critical" \| "brand"` | no | `"neutral"` | Semantic meaning, which drives colour. |
+| `emphasis` | `"subtle" \| "strong"` | no | `"subtle"` | `strong` is a solid fill for statuses that must be noticed at a glance (e.g. over photos). |
 | `children` | `ReactNode` | yes |  | Short label, 1–3 words. |
 | `className` | `string` | no |  |  |
 
@@ -174,6 +177,52 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 Related: Stack, ItemCard
 
 
+# Grid
+
+Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
+
+```tsx
+import { Grid } from "@gija/ui";
+```
+
+## When to use
+- Laying out repeated items (ItemCards, Cards) in rows and columns.
+
+## When not to use
+- Do not build grids from Stack wrap with fixed-width wrapper divs. **Instead:** Use Grid; cells stay equal width without inline styles.
+- Do not use Grid for a single row of actions or a form. **Instead:** Use Stack direction="row".
+
+## Composition
+- Put ItemCards directly inside Grid; no wrapper divs.
+- For a small known set, pick `columns` that divides the item count evenly (6 items → columns={3}) so the last row isn't left with orphans.
+- For feeds of unknown length, omit `columns` and let `minColumnWidth` decide.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `columns` | `2 \| 3 \| 4 \| 5 \| 6` | no |  | Fixed number of columns. Omit to fit as many columns as `minColumnWidth` allows. |
+| `minColumnWidth` | `number` | no | `160` | Minimum column width in px, used when `columns` is omitted. |
+| `gap` | `Space` | no | `4` | Gap between cells, as a space token step. |
+| `as` | `"div" \| "ul" \| "section"` | no | `"div"` | Use "ul" when the items are a list (wrap each child in <li>). |
+| `className` | `string` | no |  |  |
+| `children` | `ReactNode` | no |  |  |
+
+## Accessibility
+- When the items are semantically a list, use as="ul" and wrap each child in <li>.
+
+## Examples
+### Wardrobe of six listings
+```tsx
+<Grid columns={3} gap={4}>
+  {items.map((item) => (
+    <ItemCard key={item.id} {...item} />
+  ))}
+</Grid>
+```
+
+Related: ItemCard, Stack
+
+
 # Input
 
 Labelled single-line text field with hint, error and prefix support.
@@ -223,7 +272,7 @@ Related: Button, Stack
 
 # ItemCard
 
-Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
 
 ```tsx
 import { ItemCard } from "@gija/ui";
@@ -235,11 +284,12 @@ import { ItemCard } from "@gija/ui";
 ## When not to use
 - Do not rebuild a listing tile from Card, img and Text. **Instead:** Use ItemCard; price formatting, clamping and the favourite button's a11y are built in.
 - Do not format prices yourself. **Instead:** Pass `price` as a number and `currency`; ItemCard formats it.
+- Do not pass Sold or Reserved through `badge`. **Instead:** Use `status="sold"` or `status="reserved"`; it adds a strong label, dims sold items and removes their favourite button.
 - Do not use for an order line in checkout. **Instead:** Use Card + Stack + Text.
 
 ## Composition
-- Grids: Stack direction="row" wrap gap={4}, each ItemCard inside a fixed-width wrapper (e.g. 180px).
-- Pass status through `badge={<Badge tone="critical">Sold</Badge>}`.
+- Lay ItemCards out in a Grid. Don't wrap them in fixed-width divs.
+- Set `headingLevel` one below the heading above the grid: under an h1 page title use headingLevel={2}; under an h2 section use 3 (the default).
 - Provide `href` so the title becomes the link; don't wrap the card in another <a>.
 
 ## Props
@@ -253,7 +303,9 @@ import { ItemCard } from "@gija/ui";
 | `brand` | `string` | no |  |  |
 | `size` | `string` | no |  |  |
 | `condition` | `string` | no |  |  |
-| `badge` | `ReactNode` | no |  | Status shown over the image. Pass a <Badge>. |
+| `status` | `"available" \| "reserved" \| "sold"` | no | `"available"` | Listing status. Shows a strong label; sold items are dimmed and can't be favourited. |
+| `badge` | `ReactNode` | no |  | Extra label over the image (e.g. "New"). Not for Sold/Reserved: use `status`. Hidden when a status label is shown. |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | no | `3` | Heading level of the title: one below the section heading the card sits under. |
 | `href` | `string` | no |  | Link to the item page. The whole card becomes clickable. |
 | `favourited` | `boolean` | no |  | Controlled favourite state. Omit both favourite props to hide the heart. |
 | `onFavouriteToggle` | `(next: boolean) => void` | no |  |  |
@@ -261,27 +313,34 @@ import { ItemCard } from "@gija/ui";
 
 ## Accessibility
 - imageAlt is required; describe the garment.
+- Heading levels must not skip: match `headingLevel` to the page outline.
 - The favourite button gets an aria-label and aria-pressed automatically.
 
 ## Examples
-### Listing with badge and favourite
+### Wardrobe grid under a page heading
 ```tsx
-<ItemCard
-  title="Wool overshirt"
-  price={24.5}
-  imageSrc="/items/123.jpg"
-  imageAlt="Green wool overshirt, front view"
-  brand="COS"
-  size="M"
-  condition="Very good"
-  href="/items/123"
-  badge={<Badge tone="brand">Reserved</Badge>}
-  favourited={isFav}
-  onFavouriteToggle={setFav}
-/>
+<Stack gap={6}>
+  <Text as="h1" variant="heading">Anna's wardrobe</Text>
+  <Grid columns={3}>
+    <ItemCard
+      title="Wool overshirt"
+      price={24.5}
+      imageSrc="/items/123.jpg"
+      imageAlt="Green wool overshirt, front view"
+      brand="COS"
+      size="M"
+      condition="Very good"
+      href="/items/123"
+      status="reserved"
+      headingLevel={2}
+      favourited={isFav}
+      onFavouriteToggle={setFav}
+    />
+  </Grid>
+</Stack>
 ```
 
-Related: Badge, Stack
+Related: Grid, Badge
 
 
 # Modal
@@ -351,12 +410,13 @@ import { Stack } from "@gija/ui";
 
 ## When not to use
 - Do not add margins or padding with inline styles or custom CSS. **Instead:** Wrap elements in a Stack and use `gap` / `padding`.
-- Do not use for a 2D grid of item cards. **Instead:** Use Stack direction="row" with wrap, giving each ItemCard a fixed width wrapper, until a Grid component exists.
+- Do not use for a 2D grid of item cards. **Instead:** Use Grid.
 
 ## Composition
 - Nest Stacks: a column Stack of sections, each a row Stack of controls.
 - Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.
 - Use justify="between" for a title on the left and an action on the right.
+- `as` changes the element and its typed attributes: as="form" gives a typed onSubmit, as="section" takes aria-labelledby.
 
 ## Props
 | Prop | Type | Required | Default | Description |
@@ -367,10 +427,9 @@ import { Stack } from "@gija/ui";
 | `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline"` | no | `"stretch"` | Cross-axis alignment. |
 | `justify` | `"start" \| "center" \| "end" \| "between"` | no | `"start"` | Main-axis distribution. |
 | `wrap` | `boolean` | no | `false` | Allow children to wrap onto multiple lines. |
-| `as` | `ElementType` | no | `"div"` | Render as a different element, e.g. "ul", "section", "form". |
+| `as` | `ElementType` | no |  | Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. |
+| `className` | `string` | no |  |  |
 | `children` | `ReactNode` | no |  |  |
-
-Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 
 ## Accessibility
 - Use `as="ul"` (with children rendered as `li`) when the content is semantically a list.

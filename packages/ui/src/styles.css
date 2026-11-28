@@ -1,6 +1,7 @@
 /* Gija component styles. Every value comes from a token (see @gija/tokens). */
 
 .gija-stack { display: flex; box-sizing: border-box; min-width: 0; }
+.gija-grid { display: grid; box-sizing: border-box; margin: 0; padding: 0; list-style: none; }
 
 /* Text */
 .gija-text { margin: 0; font-family: var(--gija-font-family-base); line-height: var(--gija-font-line-height-base); }
@@ -30,7 +31,11 @@
   transition: background-color 120ms ease;
 }
 .gija-button:focus-visible { outline: 2px solid var(--gija-color-border-focus); outline-offset: 2px; }
-.gija-button:disabled { cursor: not-allowed; opacity: 0.5; }
+/* Disabled: explicit muted colours instead of opacity, which made white-on-tint text unreadable. */
+.gija-button:disabled { cursor: not-allowed; }
+.gija-button:disabled:not([aria-busy="true"]) { background: var(--gija-color-bg-muted); color: var(--gija-color-status-neutral-fg); }
+/* Loading keeps its full colours so the label stays readable while the spinner shows. */
+.gija-button[aria-busy="true"] { cursor: progress; }
 .gija-button--sm { height: 32px; padding: 0 var(--gija-space-3); font-size: var(--gija-font-size-caption); }
 .gija-button--md { height: 40px; padding: 0 var(--gija-space-4); font-size: var(--gija-font-size-body); }
 .gija-button--lg { height: 48px; padding: 0 var(--gija-space-6); font-size: var(--gija-font-size-body-lg); }
@@ -59,6 +64,12 @@
 .gija-badge--warning { background: var(--gija-color-status-warning-bg); color: var(--gija-color-status-warning-fg); }
 .gija-badge--critical { background: var(--gija-color-status-critical-bg); color: var(--gija-color-status-critical-fg); }
 .gija-badge--brand { background: var(--gija-color-action-secondary); color: var(--gija-color-text-brand); }
+.gija-badge--strong { color: var(--gija-color-text-inverse); font-weight: var(--gija-font-weight-bold); }
+.gija-badge--strong.gija-badge--neutral { background: var(--gija-color-text-primary); }
+.gija-badge--strong.gija-badge--success { background: var(--gija-color-status-success-fg); }
+.gija-badge--strong.gija-badge--warning { background: var(--gija-color-status-warning-fg); }
+.gija-badge--strong.gija-badge--critical { background: var(--gija-color-status-critical-fg); }
+.gija-badge--strong.gija-badge--brand { background: var(--gija-color-action-primary); }
 
 /* Card */
 .gija-card { box-sizing: border-box; border: 1px solid var(--gija-color-border-default); border-radius: var(--gija-radius-md); }
@@ -83,7 +94,7 @@
   font: inherit; font-size: var(--gija-font-size-body); color: var(--gija-color-text-primary);
 }
 .gija-input__message { font-size: var(--gija-font-size-caption); color: var(--gija-color-text-secondary); }
-.gija-input__message--error { color: var(--gija-color-text-critical); }
+.gija-input__message--error { color: var(--gija-color-text-critical); font-size: var(--gija-font-size-body); font-weight: var(--gija-font-weight-medium); }
 
 /* ItemCard */
 .gija-item-card { position: relative; display: flex; flex-direction: column; gap: var(--gija-space-2); font-family: var(--gija-font-family-base); }
@@ -109,6 +120,8 @@
 .gija-item-card__link:focus-visible { outline: none; }
 .gija-item-card:has(.gija-item-card__link:focus-visible) .gija-item-card__media { outline: 2px solid var(--gija-color-border-focus); outline-offset: 2px; }
 .gija-item-card__favourite { z-index: 1; }
+.gija-item-card--sold .gija-item-card__image { opacity: 0.55; filter: grayscale(0.6); }
+.gija-item-card--sold .gija-item-card__price { color: var(--gija-color-text-secondary); }
 .gija-item-card__meta { margin: 0; font-size: var(--gija-font-size-caption); color: var(--gija-color-text-secondary); }
 
 /* Modal */
@@ -125,7 +138,7 @@
 .gija-modal__title { margin: 0; font-size: var(--gija-font-size-title); font-weight: var(--gija-font-weight-bold); color: var(--gija-color-text-primary); }
 .gija-modal__close {
   width: 32px; height: 32px; border: 0; border-radius: var(--gija-radius-full); background: transparent; cursor: pointer;
-  font-size: var(--gija-font-size-title); color: var(--gija-color-text-secondary);
+  font-size: var(--gija-font-size-title); color: var(--gija-color-text-primary);
 }
 .gija-modal__close:hover { background: var(--gija-color-bg-muted); }
 .gija-modal__close:focus-visible { outline: 2px solid var(--gija-color-border-focus); outline-offset: 2px; }

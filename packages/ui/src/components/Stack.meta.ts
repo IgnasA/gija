@@ -10,12 +10,13 @@ export const meta: ComponentMeta = {
   ],
   whenNotToUse: [
     { rule: "Do not add margins or padding with inline styles or custom CSS.", instead: "Wrap elements in a Stack and use `gap` / `padding`." },
-    { rule: "Do not use for a 2D grid of item cards.", instead: "Use Stack direction=\"row\" with wrap, giving each ItemCard a fixed width wrapper, until a Grid component exists." },
+    { rule: "Do not use for a 2D grid of item cards.", instead: "Use Grid." },
   ],
   composition: [
     "Nest Stacks: a column Stack of sections, each a row Stack of controls.",
     "Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.",
     "Use justify=\"between\" for a title on the left and an action on the right.",
+    "`as` changes the element and its typed attributes: as=\"form\" gives a typed onSubmit, as=\"section\" takes aria-labelledby.",
   ],
   a11y: ["Use `as=\"ul\"` (with children rendered as `li`) when the content is semantically a list."],
   examples: [

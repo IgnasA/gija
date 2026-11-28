@@ -41,7 +41,7 @@ export default () => <Stack gap={4}><Text as="h1" variant="heading">Hi</Text><Bu
     expect(rules(`export default () => <div className="gija-card" />;`)).toEqual(["no-internal-classes"]);
   });
   it("flags imports that @gija/ui doesn't export", () => {
-    expect(rules(`import { Grid } from "@gija/ui";`)).toEqual(["unknown-component"]);
+    expect(rules(`import { DataTable } from "@gija/ui";`)).toEqual(["unknown-component"]);
   });
 });
 
@@ -61,5 +61,22 @@ describe("typecheck", () => {
     expect(r.ok).toBe(false);
     expect(r.typeErrors.length).toBe(1);
     expect(r.errors).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe("v2 component APIs", () => {
+  it("types Stack's attributes from `as` (form gets a typed onSubmit)", () => {
+    const code = `import type { FormEvent } from "react";
+import { Stack } from "@gija/ui";
+export default () => <Stack as="form" gap={4} onSubmit={(e: FormEvent<HTMLFormElement>) => e.preventDefault()} />;`;
+    expect(typecheck(code)).toEqual([]);
+  });
+  it("still rejects attributes the element doesn't have", () => {
+    expect(typecheck(`import { Stack } from "@gija/ui";\nexport default () => <Stack as="section" href="/x" />;`).length).toBeGreaterThan(0);
+  });
+  it("accepts ItemCard status and headingLevel, and Grid", () => {
+    const code = `import { Grid, ItemCard } from "@gija/ui";
+export default () => <Grid columns={3}><ItemCard title="Shirt" price={10} imageSrc="/a.jpg" imageAlt="Shirt" status="sold" headingLevel={2} /></Grid>;`;
+    expect(typecheck(code)).toEqual([]);
   });
 });

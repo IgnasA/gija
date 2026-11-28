@@ -14,12 +14,14 @@ import { Badge } from "@gija/ui";
 - Do not use a badge for long text. **Instead:** Use Text variant="caption".
 
 ## Composition
-- On an ItemCard pass the badge through the `badge` prop rather than placing it yourself.
+- Sold/Reserved on listings: use ItemCard `status`, not a Badge.
+- Use emphasis="strong" only for states that must be seen at a glance; one strong badge per item at most.
 
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `tone` | `"neutral" \| "success" \| "warning" \| "critical" \| "brand"` | no | `"neutral"` | Semantic meaning, which drives colour. |
+| `emphasis` | `"subtle" \| "strong"` | no | `"subtle"` | `strong` is a solid fill for statuses that must be noticed at a glance (e.g. over photos). |
 | `children` | `ReactNode` | yes |  | Short label, 1–3 words. |
 | `className` | `string` | no |  |  |
 

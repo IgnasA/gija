@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash b0ad5f6f7d04.
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 2a6807ff23b8.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
@@ -19,8 +19,9 @@
 - [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
 - [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
 - [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
 - [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
-- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, status badge and favourite toggle.
+- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
 - [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
 - [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
 - [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
