@@ -25,6 +25,10 @@ describe("tokens", () => {
   it("keeps small secondary text at AAA contrast on canvas", () => {
     expect(contrast(v("color.text.secondary"), v("color.bg.canvas"))).toBeGreaterThanOrEqual(7);
   });
+  it("keeps muted (sold) text readable at AA but lighter than secondary", () => {
+    expect(contrast(v("color.text.muted"), v("color.bg.canvas"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(v("color.text.muted"), v("color.bg.canvas"))).toBeLessThan(contrast(v("color.text.secondary"), v("color.bg.canvas")));
+  });
   it("keeps captions at 13px or larger", () => {
     expect(parseInt(v("font.size.caption"))).toBeGreaterThanOrEqual(13);
   });

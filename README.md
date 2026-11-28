@@ -152,11 +152,14 @@ Text that now passes AAA is called "small and low-contrast" exactly as often as 
 
 | | Absolute 1–5 judge | Pairwise A/B judge |
 | --- | --- | --- |
-| v3 vs before | no change (76→76; complaint rate 21/42 → 21/42) | **v3 wins 36–0, 0 ties** (sign test p ≈ 3×10⁻¹¹) |
+| v3 vs before: "readability of small secondary text" | no change (76→76; complaint rate 21/42 → 21/42) | **v3 wins 36–0, 0 ties** (sign test p ≈ 3×10⁻¹¹) |
+| v3 vs before: "which would a strict senior designer rather ship?" | – | **v3 wins 31–0, 3 ties** (p ≈ 1×10⁻⁹) |
 | Position bias | – | Image A picked 36/72 (exactly 50%) |
 | Pairs skipped as pixel-identical | – | 6 (screens without secondary text) |
 
-Every judged pair was won by v3 in *both* orders. The judge's reasons cite real measurements: one hint is 179px wide before and 194px after, a 0.92 ratio that matches 12→13px exactly. **Lesson: use absolute scores for gates and regressions, and pairwise comparisons of the same agent code for design decisions.** Caveat: the question named the changed property, so this shows the change is visible and in the right direction; an overall-quality A/B is the follow-up.
+Every judged pair was won by v3 in *both* orders. The judge's reasons cite real measurements: one hint is 179px wide before and 194px after, a 0.92 ratio that matches 12→13px exactly. **Lesson: use absolute scores for gates and regressions, and pairwise comparisons of the same agent code for design decisions.** The overall-quality A/B rules out a leading question: the judge never preferred the old design. All 3 ties were on the empty state, where only the subtitle colour changes (not size); colour plus size was a clear win.
+
+**The reasons caught a side effect the verdict didn't:** sold prices borrowed `text.secondary`, which v3 darkened, so one note said the old "muted sold price is a slightly clearer sold state". Fixed with a dedicated `color.text.muted` token for sold items (price, title and metadata), to be checked with a targeted A/B on the wardrobe task.
 
 Measured cost at full scale: cache hits 94% (llms-full) and 87% (mcp), generation $0.013 and $0.024 per sample, judge $0.20 per run, **$0.98 total** (was $2.30).
 
