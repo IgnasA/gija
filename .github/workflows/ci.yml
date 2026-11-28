@@ -1,7 +1,25 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+    inputs:
+      trials:
+        description: Samples per task × condition
+        default: "3"
+      judge:
+        description: Add the screenshot + LLM visual judge
+        type: boolean
+        default: true
+      label:
+        description: Label for this run (e.g. "v1 baseline")
+        default: manual run
+
 jobs:
   check:
+    if: github.event.action != 'labeled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,16 +31,29 @@ jobs:
       - run: npm test             # includes the grader meta-eval
       - run: npm run eval -- --fixtures evals/fixtures
 
-  # Real model evals cost money: run them on demand or when docs/tools change.
+  # Real model evals cost money: run them by hand, or on PRs labelled `run-evals`.
   evals:
-    if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-evals')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'run-evals'))
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci && npx playwright install --with-deps chromium
-      - run: npm run eval -- --trials 3 --judge --label "PR ${{ github.event.pull_request.number }}"
+      - name: Run evals
+        run: |
+          JUDGE=""
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ inputs.judge }}" = "true" ]; then JUDGE="--judge"; fi
+          LABEL="${{ inputs.label || format('PR {0}', github.event.pull_request.number) }}"
+          npm run eval -- --trials "${{ inputs.trials || '3' }}" $JUDGE --label "$LABEL"
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}" }
+      - name: Report
+        if: always()
+        run: |
+          RUN=$(cat evals/results/latest.txt 2>/dev/null) && cat "evals/results/$RUN/report.md" >> "$GITHUB_STEP_SUMMARY" || echo "No report produced" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: eval-results, path: evals/results }
