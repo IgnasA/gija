@@ -7,6 +7,7 @@
 | `var(--gija-color-bg-muted)` | `#ECEAE6` | Hover state on neutral surfaces. |
 | `var(--gija-color-text-primary)` | `#1C1A17` | Default body and heading text. |
 | `var(--gija-color-text-secondary)` | `#5A564F` | Supporting metadata: brand, size, timestamps, hints. ≥7:1 on canvas so small text stays readable. |
+| `var(--gija-color-text-muted)` | `#6E6A63` | De-emphasised content that is no longer actionable (sold items). Lighter than secondary on purpose; not for metadata. |
 | `var(--gija-color-text-inverse)` | `#FFFFFF` | Text on brand or dark backgrounds. |
 | `var(--gija-color-text-brand)` | `#A8431F` | Links and brand-emphasised text. |
 | `var(--gija-color-text-critical)` | `#A3243A` | Error messages. |

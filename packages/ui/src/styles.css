@@ -124,7 +124,11 @@
 .gija-item-card:has(.gija-item-card__link:focus-visible) .gija-item-card__media { outline: 2px solid var(--gija-color-border-focus); outline-offset: 2px; }
 .gija-item-card__favourite { z-index: 1; }
 .gija-item-card--sold .gija-item-card__image { opacity: 0.55; filter: grayscale(0.6); }
-.gija-item-card--sold .gija-item-card__price { color: var(--gija-color-text-secondary); }
+/* Sold: the whole text block recedes, below the secondary tone used for metadata on available items.
+   (v3 darkened text.secondary, which this used to borrow, making sold items less distinct.) */
+.gija-item-card--sold .gija-item-card__price,
+.gija-item-card--sold .gija-item-card__title,
+.gija-item-card--sold .gija-item-card__meta { color: var(--gija-color-text-muted); }
 .gija-item-card__meta { margin: 0; font-size: var(--gija-font-size-caption); color: var(--gija-color-text-secondary); }
 
 /* Modal */

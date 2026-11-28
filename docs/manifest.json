@@ -1,7 +1,7 @@
 {
   "system": "Gija",
   "version": "0.1.0",
-  "sourceHash": "f6f5dc9b708c",
+  "sourceHash": "3d8679c92c01",
   "setup": [
     "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
     "import { Button, Stack, Text } from \"@gija/ui\";"
@@ -854,6 +854,13 @@
       "type": "color",
       "value": "#5A564F",
       "description": "Supporting metadata: brand, size, timestamps, hints. ≥7:1 on canvas so small text stays readable."
+    },
+    {
+      "path": "color.text.muted",
+      "cssVar": "--gija-color-text-muted",
+      "type": "color",
+      "value": "#6E6A63",
+      "description": "De-emphasised content that is no longer actionable (sold items). Lighter than secondary on purpose; not for metadata."
     },
     {
       "path": "color.text.inverse",
