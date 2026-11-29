@@ -1,0 +1,33 @@
+# Regenerate the Linux visual-regression baselines and commit them to the branch this is run on.
+# Use it after an intended visual change (or to create the first Linux baselines):
+#   gh workflow run visual-baselines.yml --ref <your-branch>
+name: Update visual baselines
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run test:visual:update
+      - uses: actions/upload-artifact@v4
+        with: { name: linux-visual-baselines, path: packages/ui/visual/__screenshots__/linux }
+      - name: Commit baselines
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/ui/visual/__screenshots__/linux
+          if git diff --cached --quiet; then echo "Baselines unchanged"; exit 0; fi
+          git commit -m "Update Linux visual baselines"
+          git push

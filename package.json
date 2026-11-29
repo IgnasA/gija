@@ -18,9 +18,13 @@
     "eval:compare": "tsx evals/src/compare.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "eval:ab": "tsx evals/src/ab.ts"
+    "eval:ab": "tsx evals/src/ab.ts",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "test:visual:update:linux": "docker run --rm --ipc=host -v \"$PWD\":/work -v /work/node_modules -w /work mcr.microsoft.com/playwright:v1.65.1-noble /bin/bash -c \"npm ci && npx playwright test --update-snapshots\""
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
