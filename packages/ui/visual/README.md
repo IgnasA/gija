@@ -25,7 +25,9 @@ Font rasterisation differs between macOS and Linux, so baselines are stored per 
 same image. Two ways to (re)generate them:
 
 - **GitHub Actions:** `gh workflow run visual-baselines.yml --ref <branch>` runs the update in the
-  container and commits `__screenshots__/linux` back to the branch.
+  container and commits `__screenshots__/linux` back to the branch. Until the workflow is on `main`,
+  dispatch isn't available: push a commit whose message contains `[update-visual-baselines]`
+  (e.g. `git commit --allow-empty -m "Regenerate baselines [update-visual-baselines]"`).
 - **Locally with Docker:** `npm run test:visual:update:linux` (node_modules stays in a container volume
   so your macOS install is untouched).
 

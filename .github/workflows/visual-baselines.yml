@@ -1,15 +1,20 @@
 # Regenerate the Linux visual-regression baselines and commit them to the branch this is run on.
 # Use it after an intended visual change (or to create the first Linux baselines):
 #   gh workflow run visual-baselines.yml --ref <your-branch>
+# workflow_dispatch only works once this file is on the default branch; on any other branch,
+# push a commit whose message contains [update-visual-baselines] instead.
 name: Update visual baselines
 on:
   workflow_dispatch:
+  push:
+    branches-ignore: [main]
 
 permissions:
   contents: write
 
 jobs:
   update:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[update-visual-baselines]')
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
