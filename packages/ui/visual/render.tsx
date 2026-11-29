@@ -9,7 +9,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 const root = fileURLToPath(new URL("../../../", import.meta.url));
 const css = readFileSync(`${root}packages/tokens/dist/tokens.css`, "utf8") + readFileSync(`${root}packages/ui/src/styles.css`, "utf8");
 
+// Bundle Inter (the first family in --gija-font-family-base) so text renders with real weights
+// everywhere; without it Linux CI falls back to a single-weight system font and hides weight regressions.
+// An @font-face named "Inter" also wins over a locally installed Inter, so every machine uses this file.
+const interWoff2 = readFileSync(`${root}node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2`).toString("base64");
+const fontCss = `@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: block; src: url(data:font/woff2;base64,${interWoff2}) format("woff2"); }`;
+
 const harnessCss = `
+  ${fontCss}
   html, body { margin: 0; background: var(--gija-color-bg-canvas); }
   #root { display: inline-block; padding: 16px; box-sizing: border-box; min-width: 1px; }
   #root.fill { display: block; }

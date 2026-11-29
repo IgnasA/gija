@@ -14,6 +14,7 @@ npm run test:visual:update   # rewrite baselines for your OS after an intended c
 
 - Fixed 800×600 viewport, device scale factor 1, light scheme, `en-IE` locale, UTC.
 - Animations and transitions disabled; caret hidden.
+- Inter (`@fontsource-variable/inter`, OFL) is embedded via `@font-face`, so every machine renders the same font with real weights. Glyphs Inter lacks (e.g. ♥) still fall back to a system font.
 - Images are inline SVG data URIs (`placeholder()` in `render.tsx`); every network request is aborted.
 - Zero pixel tolerance. If a test flakes, fix the fixture rather than loosening the threshold.
 
