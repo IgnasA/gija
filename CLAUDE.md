@@ -6,3 +6,4 @@
 - Changed only graders or rubrics? Use `npm run eval -- --regrade <runId>` instead of a new run (no generation cost).
 - Changed only the design (tokens/CSS)? A/B it on saved outputs: `npm run eval:ab -- --run <runId> --base <ref> --both-orders`.
 - Tests: `npm test`. Types: `npm run typecheck`.
+- Changed a component, `styles.css` or tokens? Run `npm run test:visual`; if the change is intended, update baselines (`packages/ui/visual/README.md`).

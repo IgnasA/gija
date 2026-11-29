@@ -37,6 +37,30 @@ jobs:
       - run: npm test             # includes the grader meta-eval
       - run: npm run eval -- --fixtures evals/fixtures
 
+  # Visual regression for @gija/ui. Runs in the official Playwright image so fonts and rendering
+  # match the committed Linux baselines (packages/ui/visual/__screenshots__/linux). Keep the image
+  # tag in sync with the @playwright/test version in package.json.
+  visual:
+    if: github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run test:visual
+        env: { CI: "1" }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diff-report
+          path: |
+            playwright-report
+            test-results/visual
+
   # Real model evals cost money: run them by hand, or on PRs labelled `run-evals`.
   evals:
     if: >-

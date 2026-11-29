@@ -5,3 +5,5 @@ packages/tokens/dist
 *.log
 evals/.virtual
 evals/.ab
+test-results
+playwright-report
