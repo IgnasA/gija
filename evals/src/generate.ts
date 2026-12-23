@@ -62,7 +62,7 @@ export async function generate(anthropic: Anthropic, model: string, condition: C
       const res = await anthropic.messages.create({
         model,
         max_tokens: 8000,
-        ...cachedRequest(condition.system(), messages, Boolean(mcp)),
+        ...cachedRequest(condition.system(task.brief), messages, Boolean(mcp)),
         ...(tools.length ? { tools } : {}),
       });
       const u = res.usage;

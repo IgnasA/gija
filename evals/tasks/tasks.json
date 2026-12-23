@@ -154,5 +154,138 @@
       "Safe option available and not hidden",
       "Copy explains consequences"
     ]
+  },
+  {
+    "id": "workspace-settings",
+    "title": "Workspace settings page",
+    "prompt": "Build the settings page for a workspace called 'Northwind'. Show where it sits: Workspaces, then Northwind, then Settings. The page has three sections people switch between without leaving it: General (open), Members and Billing. General has two settings that apply the moment they are changed, 'Email notifications' (on) and 'Weekly summary' (off), and a time zone to pick from a list of eight. Give Members and Billing one line of content each.",
+    "brief": "general",
+    "expect": {
+      "components": [
+        "Breadcrumbs",
+        "Tabs",
+        "Switch",
+        "Select",
+        "Text"
+      ],
+      "text": [
+        "Northwind",
+        "Settings",
+        "General",
+        "Members",
+        "Billing",
+        "Email notifications",
+        "Weekly summary",
+        "Time zone"
+      ]
+    },
+    "rubric": [
+      "Current section is obvious",
+      "Each setting reads as one row: name, then control",
+      "Location in the hierarchy is clear but quiet"
+    ]
+  },
+  {
+    "id": "invoice-list",
+    "title": "Invoice list",
+    "prompt": "Build an 'Invoices' page for an account. List five invoices so people can compare them: number, issue date, status (Paid, Due or Overdue) and amount in EUR. One of them is overdue: warn about it above the list, say that access will be paused in 7 days, and offer a 'Pay now' action there.",
+    "brief": "general",
+    "expect": {
+      "components": [
+        "Table",
+        "Badge",
+        "Alert",
+        "Button",
+        "Text"
+      ],
+      "text": [
+        "Invoices",
+        "Overdue",
+        "Paid",
+        "Pay now",
+        "7 days"
+      ]
+    },
+    "rubric": [
+      "Amounts line up for comparison",
+      "The overdue warning is noticed first",
+      "Status is readable without relying on colour"
+    ]
+  },
+  {
+    "id": "sign-up-form",
+    "title": "Sign-up form",
+    "prompt": "Build a 'Create your account' form with: full name; work email, which currently holds 'sam@' and shows the error 'Enter a full email address'; a plan, one of Free, Team or Business, all visible with a short description each and Team chosen; an optional few sentences about what they want to build; and agreement to the terms, which is required. The submit button says 'Create account'.",
+    "brief": "general",
+    "expect": {
+      "components": [
+        "Input",
+        "RadioGroup",
+        "Textarea",
+        "Checkbox",
+        "Button",
+        "Text"
+      ],
+      "text": [
+        "Create your account",
+        "Enter a full email address",
+        "Free",
+        "Team",
+        "Business",
+        "terms",
+        "Create account"
+      ]
+    },
+    "rubric": [
+      "One column with even spacing",
+      "Plans are easy to compare",
+      "The error is attached to the email field"
+    ]
+  },
+  {
+    "id": "help-page",
+    "title": "Help page",
+    "prompt": "Build a 'Help' page with four common questions about billing for a software product. Only the questions show at first; opening one reveals its answer. End with one sentence that sends people who are still stuck to the contact page at /contact.",
+    "brief": "general",
+    "expect": {
+      "components": [
+        "Disclosure",
+        "Link",
+        "Text"
+      ],
+      "text": [
+        "Help",
+        "contact"
+      ]
+    },
+    "rubric": [
+      "Questions scan as one consistent list",
+      "It is clear that questions open",
+      "Contact route is easy to find but secondary"
+    ]
+  },
+  {
+    "id": "import-status",
+    "title": "Import status page",
+    "prompt": "Build a page showing an import that is still running: 18 of 24 projects are done. Show who started it, 'Mia Lund', next to their picture (there is no photo of them yet). Two files were skipped because they are over the 50 MB limit: tell people so, without making it look like the whole import failed.",
+    "brief": "general",
+    "expect": {
+      "components": [
+        "Progress",
+        "Avatar",
+        "Alert",
+        "Text"
+      ],
+      "text": [
+        "18 of 24",
+        "Mia Lund",
+        "50 MB"
+      ]
+    },
+    "rubric": [
+      "Progress is the focal point",
+      "The skipped files read as a warning, not a failure",
+      "Who started it is secondary"
+    ]
   }
 ]

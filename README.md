@@ -66,9 +66,9 @@ They're themeable through CSS variables: [ausiejus.lt](https://ausiejus.lt) runs
 
 ## The evals
 
-Gija isn't tied to one kind of product, but a fair test needs a concrete brief. The evals use one: screens for a second-hand marketplace. The results below were measured with the 8 or 9 components that existed at the time, not with today's 23.
+The evals cover twelve screens in two briefs: seven for a second-hand marketplace, and five general ones for a software company, added with v0.3. **Latest result, 23 components: all 72 samples pass, with pasted docs and with MCP** ([details](#v03-23-components-and-general-screens)). The v1 to v3 results used only the marketplace screens and the 8 or 9 components that existed then.
 
-**Tasks** (`evals/tasks/tasks.json`): seven realistic marketplace screens (seller wardrobe, make-an-offer dialog, checkout summary, upload form, empty state, seller header, delete confirmation). Each one lists the components and text it must contain, plus a visual rubric.
+**Tasks** (`evals/tasks/tasks.json`): seven marketplace screens (seller wardrobe, make-an-offer dialog, checkout summary, upload form, empty state, seller header, delete confirmation) and five general ones (workspace settings, invoice list, sign-up form, help page, import status). General tasks set `"brief": "general"`, which gives the agent a neutral persona, and their prompts describe the need without naming components. Each task lists the components and text it must contain, plus a visual rubric.
 
 **Conditions**: what the agent gets.
 
@@ -175,6 +175,25 @@ Text that now passes AAA is called "small and low-contrast" exactly as often as 
 Every judged pair was won by v3 in *both* orders. The judge's reasons cite real measurements: one hint is 179px wide before and 194px after, a 0.92 ratio that matches 12→13px exactly. **Lesson: use absolute scores for gates and regressions, and pairwise comparisons of the same agent code for design decisions.** Caveat: the question named the changed property, so this shows the change is visible and in the right direction; an overall-quality A/B is the follow-up.
 
 Measured cost at full scale: cache hits 94% (llms-full) and 87% (mcp), generation $0.013 and $0.024 per sample, judge $0.20 per run, **$0.98 total** (was $2.30).
+
+### v0.3: 23 components and general screens
+
+Two runs with Sonnet 5.5, 3 trials per screen, no visual judge ($0.86 + $0.79):
+
+| Screens | Condition | Samples | Pass rate | Input tokens / sample | $ / sample | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| 7 marketplace | llms-full | 21 | **100%** | ~18.2k | $0.015 | 6.1 |
+| 7 marketplace | mcp | 21 | **100%** | ~21.2k | $0.026 | 11.0 |
+| 5 general | llms-full | 15 | **100%** | ~18.3k | $0.019 | 8.9 |
+| 5 general | mcp | 15 | **100%** | ~21.2k | $0.033 | 13.3 |
+
+What it showed:
+
+- **Twelve more components didn't confuse agents.** The marketplace screens held at 100% although the docs roughly doubled in length.
+- **Agents pick the right new component from a description.** Together the general screens needed all 12, and every sample used the ones its task expects.
+- **The suite is saturated.** At 100% it catches regressions but can't show improvement. The next tasks need to be harder: editing an existing screen, longer flows, or needs Gija doesn't cover.
+
+Not measured: how the screens look (no visual judge), and the general screens without docs (`exports-only`).
 
 ### Offline fixtures
 
