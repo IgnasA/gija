@@ -19,7 +19,7 @@ async function grade(task: Task, code: string) {
 }
 
 // Meta-eval: if the graders can't tell known-good from known-bad, no eval number means anything.
-describe.each(["seller-wardrobe", "make-offer", "order-summary"])("graders on %s", (id) => {
+describe.each(["seller-wardrobe", "make-offer", "order-summary", "workspace-settings", "invoice-list", "sign-up-form", "help-page", "import-status"])("graders on %s", (id) => {
   it("score the good fixture well above the naive one", async () => {
     const task = tasks.find((t) => t.id === id)!;
     const good = await grade(task, fixture("good", id));
@@ -42,4 +42,11 @@ it("treats billing and auth errors as fatal, other API errors as per-sample", ()
   expect(isFatalApiError(new Error('400 {"message":"Your credit balance is too low to access the Anthropic API."}'))).toBe(true);
   expect(isFatalApiError("401 authentication_error: invalid x-api-key")).toBe(true);
   expect(isFatalApiError(new Error("529 overloaded_error"))).toBe(false);
+});
+
+import { conditions } from "../src/conditions.ts";
+it("only general tasks drop the marketplace persona", () => {
+  for (const t of tasks) for (const c of Object.values(conditions)) {
+    expect(c.system(t.brief).includes("second-hand fashion marketplace")).toBe(t.brief !== "general");
+  }
 });

@@ -155,16 +155,20 @@ async function sample(task: Task, condition: string, trial: number): Promise<Sam
   return result;
 }
 
-// One job group per condition (they share a cacheable system prompt); see runWarmPool.
+// One job group per condition and brief (they share a cacheable system prompt); see runWarmPool.
 // In fixture mode only grade the files that exist.
 const hasFixture = (c: string, t: Task) => !fixturesDir || existsSync(join(fixturesDir, c, `${t.id}.tsx`));
-const groups: (() => Promise<SampleResult>)[][] = conditionNames.map((c) =>
+const groups: (() => Promise<SampleResult>)[][] = conditionNames.flatMap((c) =>
   regradeRun
-    ? regradeRun.samples
-        .filter((s) => s.condition === c && tasks.some((t) => t.id === s.task))
-        .map((s) => () => sample(tasks.find((t) => t.id === s.task)!, s.condition, s.trial))
-    : tasks.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
-);
+    ? [
+        regradeRun.samples
+          .filter((s) => s.condition === c && tasks.some((t) => t.id === s.task))
+          .map((s) => () => sample(tasks.find((t) => t.id === s.task)!, s.condition, s.trial)),
+      ]
+    : [tasks.filter((t) => t.brief !== "general"), tasks.filter((t) => t.brief === "general")].map((group) =>
+        group.filter((t) => hasFixture(c, t)).flatMap((t) => Array.from({ length: fixturesDir ? 1 : trials }, (_, i) => () => sample(t, c, i + 1))),
+      ),
+).filter((g) => g.length > 0);
 const totalJobs = groups.reduce((n, g) => n + g.length, 0);
 const limit = savedDir ? 1 : Number(args.concurrency);
 console.log(`${regradeRun ? `Re-grading ${regradeRun.runId}:` : "Running"} ${totalJobs} samples (${conditionNames.join(", ")}) → ${outDir}`);

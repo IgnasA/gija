@@ -2,6 +2,8 @@ export interface Task {
   id: string;
   title: string;
   prompt: string;
+  /** Who the agent works for. Marketplace is the default, and what every run before v0.3 used. */
+  brief?: "marketplace" | "general";
   expect: {
     /** Components that should appear in the JSX. */
     components: string[];
