@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash f6f5dc9b708c.
+> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 5061f9f1b545.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
@@ -8,7 +8,7 @@
 
 ## Rules
 - Import every component from "@gija/ui". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.
-- Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
+- For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
 - Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).
 - If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.
 - Do not use internal `gija-*` class names; they are private to the component library.
@@ -17,11 +17,13 @@
 
 ## Components
 - [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
-- [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+- [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical, inline.
 - [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Figure](components/Figure.md): A framed, full-width image such as a screenshot or size chart, with an optional caption.
 - [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
 - [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
 - [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
+- [Link](components/Link.md): Navigates to another page or site, inline in text or on its own.
 - [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
 - [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
 - [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
@@ -76,7 +78,7 @@ Related: ItemCard
 
 # Button
 
-Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.
+Triggers an action. Variants express emphasis: primary, secondary, ghost, critical, inline.
 
 ```tsx
 import { Button } from "@gija/ui";
@@ -87,17 +89,18 @@ import { Button } from "@gija/ui";
 
 ## When not to use
 - Do not use raw <button> elements. **Instead:** Use Button; it handles focus rings, loading and disabled states.
-- Do not use Button for navigation to another page. **Instead:** Use an <a> link styled with Text tone="brand" until a Link component exists.
+- Do not use Button for navigation to another page. **Instead:** Use Link.
 - Do not place two primary buttons side by side. **Instead:** Pair one primary with one secondary or ghost.
 
 ## Composition
 - Group buttons in a Stack direction="row" gap={2}; the primary action goes last (rightmost).
+- variant="inline" is for a small action inside running text; put it inside Text.
 - In modal footers and mobile CTAs use fullWidth.
 
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "ghost" \| "critical"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. |
+| `variant` | `"primary" \| "secondary" \| "ghost" \| "critical" \| "inline"` | no | `"primary"` | Visual emphasis. Use one `primary` per view. `inline` sits inside a sentence, takes its font from it and ignores `size`. |
 | `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
 | `fullWidth` | `boolean` | no | `false` | Stretch to the container width (mobile CTAs, modal footers). |
 | `loading` | `boolean` | no | `false` | Shows a spinner, sets aria-busy and blocks clicks. Keeps the variant colours; pair with `loadingLabel`. |
@@ -127,7 +130,7 @@ Also accepts: `Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style">`.
 <Button type="submit" loading={isSaving} loadingLabel="Uploading…" fullWidth>Upload item</Button>
 ```
 
-Related: Modal, Stack
+Related: Link, Modal, Stack
 
 
 # Card
@@ -177,6 +180,46 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 ```
 
 Related: Stack, ItemCard
+
+
+# Figure
+
+A framed, full-width image such as a screenshot or size chart, with an optional caption.
+
+```tsx
+import { Figure } from "@gija/ui";
+```
+
+## When to use
+- Images that belong to the content: screenshots, size charts, measurement guides.
+
+## When not to use
+- Do not use Figure for listing photos in a grid. **Instead:** Use ItemCard; it crops, labels and links the photo.
+
+## Composition
+- Place it in a column Stack with the text it illustrates; it fills the width it is given.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `src` | `string` | yes |  |  |
+| `alt` | `string` | yes |  | Describe what the image shows. |
+| `width` | `number` | yes |  | Intrinsic width in px. With `height`, reserves the space so the page does not jump. |
+| `height` | `number` | yes |  | Intrinsic height in px. |
+| `caption` | `ReactNode` | no |  | Visible caption under the image. |
+| `eager` | `boolean` | no | `false` | Load straight away instead of when scrolled near. Only for images visible on arrival. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- `alt` describes the image; `caption` adds context and must not repeat it.
+
+## Examples
+### Size chart
+```tsx
+<Figure src="/size-chart.png" alt="Chest and length measurements for sizes S to XL" width={1200} height={600} caption="Measured flat, in centimetres." />
+```
+
+Related: ItemCard, Stack
 
 
 # Grid
@@ -345,6 +388,55 @@ import { ItemCard } from "@gija/ui";
 Related: Grid, Badge
 
 
+# Link
+
+Navigates to another page or site, inline in text or on its own.
+
+```tsx
+import { Link } from "@gija/ui";
+```
+
+## When to use
+- Any navigation: another page, a section of this page, an external site, a mailto address.
+
+## When not to use
+- Do not use Link for actions that change something on the page. **Instead:** Use Button, with variant="inline" inside a sentence.
+- Do not wrap an ItemCard in a Link. **Instead:** Use ItemCard `href`; the whole card becomes clickable.
+
+## Composition
+- Link inherits its font and size, so put it inside Text to set the type.
+- With a client-side router pass the router's link as `as`, e.g. as={NextLink}.
+- Use underline="hover" only where position already says it is a link (navigation, breadcrumbs).
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `tone` | `"brand" \| "primary" \| "secondary" \| "inherit"` | no | `"brand"` | Colour role. `inherit` takes the colour of the surrounding text. |
+| `underline` | `"always" \| "hover"` | no | `"always"` | When the underline shows. Keep `always` inside running text. |
+| `external` | `boolean` | no | `false` | Adds a decorative ↗ for links that leave the site. |
+| `as` | `ElementType` | no |  | Render as a router link, e.g. Next.js `Link`. Other props are typed for that element. |
+| `className` | `string` | no |  |  |
+| `children` | `ReactNode` | no |  |  |
+
+## Accessibility
+- The label must make sense out of context ("Shipping policy", not "Click here").
+- Repeated labels (several "Source" links) need an aria-label that starts with the visible label.
+- The ↗ from `external` is hidden from screen readers.
+
+## Examples
+### In running text
+```tsx
+<Text>Read the <Link href="/help/shipping">shipping policy</Link> before you send the parcel.</Text>
+```
+
+### Leaving the site
+```tsx
+<Text><Link href="https://example.com/tracking" external>Track the parcel</Link></Text>
+```
+
+Related: Button, Text
+
+
 # Modal
 
 Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
@@ -418,6 +510,7 @@ import { Stack } from "@gija/ui";
 - Nest Stacks: a column Stack of sections, each a row Stack of controls.
 - Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.
 - Use justify="between" for a title on the left and an action on the right.
+- `divided` separates the entries of a list with lines; use it instead of a Card around each entry.
 - `as` changes the element and its typed attributes: as="form" gives a typed onSubmit, as="section" takes aria-labelledby.
 
 ## Props
@@ -428,6 +521,7 @@ import { Stack } from "@gija/ui";
 | `padding` | `Space` | no |  | Inner padding, as a space token step. |
 | `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline"` | no | `"stretch"` | Cross-axis alignment. |
 | `justify` | `"start" \| "center" \| "end" \| "between"` | no | `"start"` | Main-axis distribution. |
+| `divided` | `boolean` | no | `false` | Draw a line between children (column only). `gap` becomes the space on each side of the line. |
 | `wrap` | `boolean` | no | `false` | Allow children to wrap onto multiple lines. |
 | `as` | `ElementType` | no |  | Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. |
 | `className` | `string` | no |  |  |
@@ -465,12 +559,14 @@ import { Text } from "@gija/ui";
 
 ## Composition
 - One `heading` per page. Section titles use `title` as h2/h3.
+- On a landing page `display` replaces `heading` as the h1; never use both.
+- variant="code" is for technical strings: IDs, versions, token names.
 - Metadata under a title (brand, size, timestamps) uses variant="caption" tone="secondary".
 
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `"heading" \| "title" \| "body-lg" \| "body" \| "caption"` | no | `"body"` | Typographic scale step. |
+| `variant` | `"display" \| "heading" \| "title" \| "body-lg" \| "body" \| "caption" \| "code"` | no | `"body"` | Typographic scale step. `display` is for a landing page's single largest line; `code` is small monospace. |
 | `tone` | `"primary" \| "secondary" \| "brand" \| "critical" \| "inverse"` | no | `"primary"` | Colour role. |
 | `weight` | `"regular" \| "medium" \| "bold"` | no |  |  |
 | `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span" \| "label" \| "strong"` | no | `"p"` | Semantic element. Headings must use h1–h6 so the page outline is correct. |
@@ -495,7 +591,7 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 <Text variant="caption" tone="secondary">Levi's · M · Very good</Text>
 ```
 
-Related: Stack
+Related: Link, Stack
 
 
 # Tokens
@@ -541,17 +637,23 @@ Related: Stack
 | `var(--gija-radius-md)` | `8px` | Buttons, inputs, cards. |
 | `var(--gija-radius-lg)` | `16px` | Modals, sheets. |
 | `var(--gija-radius-full)` | `9999px` | Pills, avatars, icon buttons. |
-| `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` |  |
+| `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` | Body text and controls. |
+| `var(--gija-font-family-display)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` | Display, heading and title text. Override to give a brand its own headline face. |
+| `var(--gija-font-family-code)` | `ui-monospace, Menlo, Consolas, monospace` | Technical strings: IDs, versions, token names. |
 | `var(--gija-font-size-caption)` | `13px` |  |
 | `var(--gija-font-size-body)` | `14px` |  |
 | `var(--gija-font-size-body-lg)` | `16px` |  |
 | `var(--gija-font-size-title)` | `20px` |  |
 | `var(--gija-font-size-heading)` | `28px` |  |
+| `var(--gija-font-size-display)` | `48px` | The single largest line on a landing page. |
+| `var(--gija-font-size-code)` | `13px` |  |
 | `var(--gija-font-weight-regular)` | `400` |  |
 | `var(--gija-font-weight-medium)` | `500` |  |
 | `var(--gija-font-weight-bold)` | `700` |  |
+| `var(--gija-font-line-height-display)` | `1.1` |  |
 | `var(--gija-font-line-height-tight)` | `1.25` |  |
 | `var(--gija-font-line-height-base)` | `1.5` |  |
+| `var(--gija-font-letter-spacing-display)` | `-0.02em` |  |
 | `var(--gija-shadow-raised)` | `0 1px 2px rgba(28, 26, 23, 0.08), 0 2px 8px rgba(28, 26, 23, 0.06)` | Hovered cards. |
 | `var(--gija-shadow-overlay)` | `0 8px 32px rgba(28, 26, 23, 0.24)` | Modals and popovers. |
 

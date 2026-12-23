@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { cx, formatPrice } from "../internal.ts";
 import { Badge } from "./Badge.tsx";

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { Badge, Button, Card, Grid, Input, ItemCard, Modal, Stack, Text } from "@gija/ui";
+import { Badge, Button, Card, Figure, Grid, Input, ItemCard, Link, Modal, Stack, Text } from "@gija/ui";
 import { mount, placeholder } from "./render.tsx";
 
 const noop = () => {};
@@ -215,4 +215,76 @@ test("Modal open", async ({ page }) => {
     </Modal>,
   );
   await expect(page).toHaveScreenshot("modal-open.png");
+});
+
+test("Link tones", async ({ page }) => {
+  const el = await mount(
+    page,
+    <Stack gap={2}>
+      <Text>Read the <Link href="#a">shipping policy</Link> before you send.</Text>
+      <Text><Link href="#b" tone="primary" external>Track the parcel</Link></Text>
+      <Text><Link href="#c" tone="secondary" underline="hover">Back to wardrobe</Link></Text>
+      <Text tone="critical">Upload failed. <Link href="#d" tone="inherit">See why</Link></Text>
+    </Stack>,
+    { width: 360 },
+  );
+  await expect(el).toHaveScreenshot("link.png");
+});
+
+test("Text display and code", async ({ page }) => {
+  const el = await mount(
+    page,
+    <Stack gap={2}>
+      <Text as="h1" variant="display">Second-hand, first choice</Text>
+      <Text variant="code" tone="secondary">order 8F2-119</Text>
+      <Text tone="secondary">Shipped today, <Button variant="inline">change address</Button></Text>
+    </Stack>,
+    { width: 420 },
+  );
+  await expect(el).toHaveScreenshot("text-display-code.png");
+});
+
+test("Stack divided", async ({ page }) => {
+  const el = await mount(
+    page,
+    <Stack as="ol" divided gap={3}>
+      <li><Text>First</Text></li>
+      <li><Text>Second</Text></li>
+      <li><Text>Third</Text></li>
+    </Stack>,
+    { width: 300 },
+  );
+  await expect(el).toHaveScreenshot("stack-divided.png");
+});
+
+test("Figure with caption", async ({ page }) => {
+  const el = await mount(
+    page,
+    <Figure src={placeholder("figure", "#B9C4B0")} alt="Placeholder" width={300} height={400} caption="Measured flat, in centimetres." />,
+    { width: 240 },
+  );
+  await expect(el).toHaveScreenshot("figure.png");
+});
+
+test("Theme overrides on a nested element", async ({ page }) => {
+  const theme = {
+    "--gija-color-bg-canvas": "#14110c",
+    "--gija-color-text-primary": "#ece7dd",
+    "--gija-color-text-secondary": "#93897a",
+    "--gija-color-text-brand": "#d8b48a",
+    "--gija-color-border-default": "#3a352d",
+    background: "var(--gija-color-bg-canvas)",
+    padding: 16,
+  } as React.CSSProperties;
+  const el = await mount(
+    page,
+    <div style={theme}>
+      <Stack divided gap={3}>
+        <Text variant="title">Themed</Text>
+        <Text tone="secondary">Secondary text and <Link href="#t">a link</Link></Text>
+      </Stack>
+    </div>,
+    { width: 320 },
+  );
+  await expect(el).toHaveScreenshot("theme-override.png");
 });

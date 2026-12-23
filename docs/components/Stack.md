@@ -18,6 +18,7 @@ import { Stack } from "@gija/ui";
 - Nest Stacks: a column Stack of sections, each a row Stack of controls.
 - Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.
 - Use justify="between" for a title on the left and an action on the right.
+- `divided` separates the entries of a list with lines; use it instead of a Card around each entry.
 - `as` changes the element and its typed attributes: as="form" gives a typed onSubmit, as="section" takes aria-labelledby.
 
 ## Props
@@ -28,6 +29,7 @@ import { Stack } from "@gija/ui";
 | `padding` | `Space` | no |  | Inner padding, as a space token step. |
 | `align` | `"start" \| "center" \| "end" \| "stretch" \| "baseline"` | no | `"stretch"` | Cross-axis alignment. |
 | `justify` | `"start" \| "center" \| "end" \| "between"` | no | `"start"` | Main-axis distribution. |
+| `divided` | `boolean` | no | `false` | Draw a line between children (column only). `gap` becomes the space on each side of the line. |
 | `wrap` | `boolean` | no | `false` | Allow children to wrap onto multiple lines. |
 | `as` | `ElementType` | no |  | Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. |
 | `className` | `string` | no |  |  |

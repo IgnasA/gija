@@ -1,9 +1,11 @@
 export { Badge, type BadgeProps } from "./components/Badge.tsx";
 export { Button, type ButtonProps } from "./components/Button.tsx";
 export { Card, type CardProps } from "./components/Card.tsx";
+export { Figure, type FigureProps } from "./components/Figure.tsx";
 export { Grid, type GridProps } from "./components/Grid.tsx";
 export { Input, type InputProps } from "./components/Input.tsx";
 export { ItemCard, type ItemCardProps } from "./components/ItemCard.tsx";
+export { Link, type LinkProps, type PolymorphicLinkProps } from "./components/Link.tsx";
 export { Modal, type ModalProps } from "./components/Modal.tsx";
 export { Stack, type StackProps, type PolymorphicStackProps } from "./components/Stack.tsx";
 export { Text, type TextProps } from "./components/Text.tsx";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useId, type ReactNode } from "react";
 
 export interface ModalProps {

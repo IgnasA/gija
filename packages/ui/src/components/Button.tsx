@@ -2,8 +2,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal.ts";
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "style"> {
-  /** Visual emphasis. Use one `primary` per view. */
-  variant?: "primary" | "secondary" | "ghost" | "critical";
+  /** Visual emphasis. Use one `primary` per view. `inline` sits inside a sentence, takes its font from it and ignores `size`. */
+  variant?: "primary" | "secondary" | "ghost" | "critical" | "inline";
   size?: "sm" | "md" | "lg";
   /** Stretch to the container width (mobile CTAs, modal footers). */
   fullWidth?: boolean;

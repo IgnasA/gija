@@ -15,12 +15,14 @@ import { Text } from "@gija/ui";
 
 ## Composition
 - One `heading` per page. Section titles use `title` as h2/h3.
+- On a landing page `display` replaces `heading` as the h1; never use both.
+- variant="code" is for technical strings: IDs, versions, token names.
 - Metadata under a title (brand, size, timestamps) uses variant="caption" tone="secondary".
 
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `variant` | `"heading" \| "title" \| "body-lg" \| "body" \| "caption"` | no | `"body"` | Typographic scale step. |
+| `variant` | `"display" \| "heading" \| "title" \| "body-lg" \| "body" \| "caption" \| "code"` | no | `"body"` | Typographic scale step. `display` is for a landing page's single largest line; `code` is small monospace. |
 | `tone` | `"primary" \| "secondary" \| "brand" \| "critical" \| "inverse"` | no | `"primary"` | Colour role. |
 | `weight` | `"regular" \| "medium" \| "bold"` | no |  |  |
 | `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span" \| "label" \| "strong"` | no | `"p"` | Semantic element. Headings must use h1–h6 so the page outline is correct. |
@@ -45,4 +47,4 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 <Text variant="caption" tone="secondary">Levi's · M · Very good</Text>
 ```
 
-Related: Stack
+Related: Link, Stack

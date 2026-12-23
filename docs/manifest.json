@@ -1,14 +1,14 @@
 {
   "system": "Gija",
-  "version": "0.1.0",
-  "sourceHash": "f6f5dc9b708c",
+  "version": "0.2.0",
+  "sourceHash": "5061f9f1b545",
   "setup": [
     "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
     "import { Button, Stack, Text } from \"@gija/ui\";"
   ],
   "rules": [
     "Import every component from \"@gija/ui\". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.",
-    "Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.",
+    "For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.",
     "Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).",
     "If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.",
     "Do not use internal `gija-*` class names; they are private to the component library.",
@@ -86,7 +86,7 @@
     },
     {
       "name": "Button",
-      "summary": "Triggers an action. Variants express emphasis: primary, secondary, ghost, critical.",
+      "summary": "Triggers an action. Variants express emphasis: primary, secondary, ghost, critical, inline.",
       "category": "action",
       "whenToUse": [
         "Submitting forms, confirming dialogs, starting a flow (Buy now, Make an offer, Upload)."
@@ -98,7 +98,7 @@
         },
         {
           "rule": "Do not use Button for navigation to another page.",
-          "instead": "Use an <a> link styled with Text tone=\"brand\" until a Link component exists."
+          "instead": "Use Link."
         },
         {
           "rule": "Do not place two primary buttons side by side.",
@@ -107,6 +107,7 @@
       ],
       "composition": [
         "Group buttons in a Stack direction=\"row\" gap={2}; the primary action goes last (rightmost).",
+        "variant=\"inline\" is for a small action inside running text; put it inside Text.",
         "In modal footers and mobile CTAs use fullWidth."
       ],
       "a11y": [
@@ -129,6 +130,7 @@
         "button"
       ],
       "related": [
+        "Link",
         "Modal",
         "Stack"
       ],
@@ -136,10 +138,10 @@
       "props": [
         {
           "name": "variant",
-          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"critical\"",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"critical\" | \"inline\"",
           "required": false,
           "default": "\"primary\"",
-          "description": "Visual emphasis. Use one `primary` per view."
+          "description": "Visual emphasis. Use one `primary` per view. `inline` sits inside a sentence, takes its font from it and ignores `size`."
         },
         {
           "name": "size",
@@ -256,6 +258,82 @@
         "Omit<HTMLAttributes<HTMLElement>, \"style\">"
       ],
       "source": "packages/ui/src/components/Card.tsx"
+    },
+    {
+      "name": "Figure",
+      "summary": "A framed, full-width image such as a screenshot or size chart, with an optional caption.",
+      "category": "display",
+      "whenToUse": [
+        "Images that belong to the content: screenshots, size charts, measurement guides."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use Figure for listing photos in a grid.",
+          "instead": "Use ItemCard; it crops, labels and links the photo."
+        }
+      ],
+      "composition": [
+        "Place it in a column Stack with the text it illustrates; it fills the width it is given."
+      ],
+      "a11y": [
+        "`alt` describes the image; `caption` adds context and must not repeat it."
+      ],
+      "examples": [
+        {
+          "title": "Size chart",
+          "code": "<Figure src=\"/size-chart.png\" alt=\"Chest and length measurements for sizes S to XL\" width={1200} height={600} caption=\"Measured flat, in centimetres.\" />"
+        }
+      ],
+      "related": [
+        "ItemCard",
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": true,
+          "description": "Describe what the image shows."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": true,
+          "description": "Intrinsic width in px. With `height`, reserves the space so the page does not jump."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": true,
+          "description": "Intrinsic height in px."
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Visible caption under the image."
+        },
+        {
+          "name": "eager",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Load straight away instead of when scrolled near. Only for images visible on arrival."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Figure.tsx"
     },
     {
       "name": "Grid",
@@ -549,6 +627,90 @@
       "source": "packages/ui/src/components/ItemCard.tsx"
     },
     {
+      "name": "Link",
+      "summary": "Navigates to another page or site, inline in text or on its own.",
+      "category": "action",
+      "whenToUse": [
+        "Any navigation: another page, a section of this page, an external site, a mailto address."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use Link for actions that change something on the page.",
+          "instead": "Use Button, with variant=\"inline\" inside a sentence."
+        },
+        {
+          "rule": "Do not wrap an ItemCard in a Link.",
+          "instead": "Use ItemCard `href`; the whole card becomes clickable."
+        }
+      ],
+      "composition": [
+        "Link inherits its font and size, so put it inside Text to set the type.",
+        "With a client-side router pass the router's link as `as`, e.g. as={NextLink}.",
+        "Use underline=\"hover\" only where position already says it is a link (navigation, breadcrumbs)."
+      ],
+      "a11y": [
+        "The label must make sense out of context (\"Shipping policy\", not \"Click here\").",
+        "Repeated labels (several \"Source\" links) need an aria-label that starts with the visible label.",
+        "The ↗ from `external` is hidden from screen readers."
+      ],
+      "examples": [
+        {
+          "title": "In running text",
+          "code": "<Text>Read the <Link href=\"/help/shipping\">shipping policy</Link> before you send the parcel.</Text>"
+        },
+        {
+          "title": "Leaving the site",
+          "code": "<Text><Link href=\"https://example.com/tracking\" external>Track the parcel</Link></Text>"
+        }
+      ],
+      "related": [
+        "Button",
+        "Text"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"brand\" | \"primary\" | \"secondary\" | \"inherit\"",
+          "required": false,
+          "default": "\"brand\"",
+          "description": "Colour role. `inherit` takes the colour of the surrounding text."
+        },
+        {
+          "name": "underline",
+          "type": "\"always\" | \"hover\"",
+          "required": false,
+          "default": "\"always\"",
+          "description": "When the underline shows. Keep `always` inside running text."
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Adds a decorative ↗ for links that leave the site."
+        },
+        {
+          "name": "as",
+          "type": "ElementType",
+          "required": false,
+          "description": "Render as a router link, e.g. Next.js `Link`. Other props are typed for that element."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Link.tsx"
+    },
+    {
       "name": "Modal",
       "summary": "Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).",
       "category": "overlay",
@@ -642,6 +804,7 @@
         "Nest Stacks: a column Stack of sections, each a row Stack of controls.",
         "Typical gaps: 1–2 inside a component, 3–4 between related elements, 6–8 between sections.",
         "Use justify=\"between\" for a title on the left and an action on the right.",
+        "`divided` separates the entries of a list with lines; use it instead of a Card around each entry.",
         "`as` changes the element and its typed attributes: as=\"form\" gives a typed onSubmit, as=\"section\" takes aria-labelledby."
       ],
       "a11y": [
@@ -694,6 +857,13 @@
           "description": "Main-axis distribution."
         },
         {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Draw a line between children (column only). `gap` becomes the space on each side of the line."
+        },
+        {
           "name": "wrap",
           "type": "boolean",
           "required": false,
@@ -739,6 +909,8 @@
       ],
       "composition": [
         "One `heading` per page. Section titles use `title` as h2/h3.",
+        "On a landing page `display` replaces `heading` as the h1; never use both.",
+        "variant=\"code\" is for technical strings: IDs, versions, token names.",
         "Metadata under a title (brand, size, timestamps) uses variant=\"caption\" tone=\"secondary\"."
       ],
       "a11y": [
@@ -765,16 +937,17 @@
         "p"
       ],
       "related": [
+        "Link",
         "Stack"
       ],
       "importFrom": "@gija/ui",
       "props": [
         {
           "name": "variant",
-          "type": "\"heading\" | \"title\" | \"body-lg\" | \"body\" | \"caption\"",
+          "type": "\"display\" | \"heading\" | \"title\" | \"body-lg\" | \"body\" | \"caption\" | \"code\"",
           "required": false,
           "default": "\"body\"",
-          "description": "Typographic scale step."
+          "description": "Typographic scale step. `display` is for a landing page's single largest line; `code` is small monospace."
         },
         {
           "name": "tone",
@@ -1065,7 +1238,22 @@
       "path": "font.family.base",
       "cssVar": "--gija-font-family-base",
       "type": "fontFamily",
-      "value": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"
+      "value": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "description": "Body text and controls."
+    },
+    {
+      "path": "font.family.display",
+      "cssVar": "--gija-font-family-display",
+      "type": "fontFamily",
+      "value": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "description": "Display, heading and title text. Override to give a brand its own headline face."
+    },
+    {
+      "path": "font.family.code",
+      "cssVar": "--gija-font-family-code",
+      "type": "fontFamily",
+      "value": "ui-monospace, Menlo, Consolas, monospace",
+      "description": "Technical strings: IDs, versions, token names."
     },
     {
       "path": "font.size.caption",
@@ -1098,6 +1286,19 @@
       "value": "28px"
     },
     {
+      "path": "font.size.display",
+      "cssVar": "--gija-font-size-display",
+      "type": "dimension",
+      "value": "48px",
+      "description": "The single largest line on a landing page."
+    },
+    {
+      "path": "font.size.code",
+      "cssVar": "--gija-font-size-code",
+      "type": "dimension",
+      "value": "13px"
+    },
+    {
       "path": "font.weight.regular",
       "cssVar": "--gija-font-weight-regular",
       "type": "fontWeight",
@@ -1116,6 +1317,12 @@
       "value": 700
     },
     {
+      "path": "font.line-height.display",
+      "cssVar": "--gija-font-line-height-display",
+      "type": "number",
+      "value": 1.1
+    },
+    {
       "path": "font.line-height.tight",
       "cssVar": "--gija-font-line-height-tight",
       "type": "number",
@@ -1126,6 +1333,12 @@
       "cssVar": "--gija-font-line-height-base",
       "type": "number",
       "value": 1.5
+    },
+    {
+      "path": "font.letter-spacing.display",
+      "cssVar": "--gija-font-letter-spacing-display",
+      "type": "dimension",
+      "value": "-0.02em"
     },
     {
       "path": "shadow.raised",

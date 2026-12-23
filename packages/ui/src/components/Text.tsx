@@ -2,8 +2,8 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "../internal.ts";
 
 export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
-  /** Typographic scale step. */
-  variant?: "heading" | "title" | "body-lg" | "body" | "caption";
+  /** Typographic scale step. `display` is for a landing page's single largest line; `code` is small monospace. */
+  variant?: "display" | "heading" | "title" | "body-lg" | "body" | "caption" | "code";
   /** Colour role. */
   tone?: "primary" | "secondary" | "brand" | "critical" | "inverse";
   weight?: "regular" | "medium" | "bold";
@@ -16,7 +16,7 @@ export interface TextProps extends Omit<HTMLAttributes<HTMLElement>, "style"> {
   children?: ReactNode;
 }
 
-const defaultWeight = { heading: "bold", title: "bold", "body-lg": "regular", body: "regular", caption: "regular" } as const;
+const defaultWeight = { display: "bold", heading: "bold", title: "bold", "body-lg": "regular", body: "regular", caption: "regular", code: "regular" } as const;
 
 export function Text({ variant = "body", tone = "primary", weight, as: Tag = "p", maxLines, className, children, ...rest }: TextProps) {
   return (

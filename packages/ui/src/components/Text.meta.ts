@@ -11,6 +11,8 @@ export const meta: ComponentMeta = {
   ],
   composition: [
     "One `heading` per page. Section titles use `title` as h2/h3.",
+    "On a landing page `display` replaces `heading` as the h1; never use both.",
+    "variant=\"code\" is for technical strings: IDs, versions, token names.",
     "Metadata under a title (brand, size, timestamps) uses variant=\"caption\" tone=\"secondary\".",
   ],
   a11y: [
@@ -22,5 +24,5 @@ export const meta: ComponentMeta = {
     { title: "Metadata line", code: `<Text variant="caption" tone="secondary">Levi's · M · Very good</Text>` },
   ],
   replacesElements: ["h1", "h2", "h3", "h4", "h5", "h6", "p"],
-  related: ["Stack"],
+  related: ["Link", "Stack"],
 };

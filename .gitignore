@@ -1,6 +1,8 @@
 node_modules
 evals/results
 packages/tokens/dist
+packages/ui/dist
+/dist
 .env
 *.log
 evals/.virtual
