@@ -39,16 +39,22 @@
 | `var(--gija-radius-md)` | `8px` | Buttons, inputs, cards. |
 | `var(--gija-radius-lg)` | `16px` | Modals, sheets. |
 | `var(--gija-radius-full)` | `9999px` | Pills, avatars, icon buttons. |
-| `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` |  |
+| `var(--gija-font-family-base)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` | Body text and controls. |
+| `var(--gija-font-family-display)` | `Inter, system-ui, -apple-system, 'Segoe UI', sans-serif` | Display, heading and title text. Override to give a brand its own headline face. |
+| `var(--gija-font-family-code)` | `ui-monospace, Menlo, Consolas, monospace` | Technical strings: IDs, versions, token names. |
 | `var(--gija-font-size-caption)` | `13px` |  |
 | `var(--gija-font-size-body)` | `14px` |  |
 | `var(--gija-font-size-body-lg)` | `16px` |  |
 | `var(--gija-font-size-title)` | `20px` |  |
 | `var(--gija-font-size-heading)` | `28px` |  |
+| `var(--gija-font-size-display)` | `48px` | The single largest line on a landing page. |
+| `var(--gija-font-size-code)` | `13px` |  |
 | `var(--gija-font-weight-regular)` | `400` |  |
 | `var(--gija-font-weight-medium)` | `500` |  |
 | `var(--gija-font-weight-bold)` | `700` |  |
+| `var(--gija-font-line-height-display)` | `1.1` |  |
 | `var(--gija-font-line-height-tight)` | `1.25` |  |
 | `var(--gija-font-line-height-base)` | `1.5` |  |
+| `var(--gija-font-letter-spacing-display)` | `-0.02em` |  |
 | `var(--gija-shadow-raised)` | `0 1px 2px rgba(28, 26, 23, 0.08), 0 2px 8px rgba(28, 26, 23, 0.06)` | Hovered cards. |
 | `var(--gija-shadow-overlay)` | `0 8px 32px rgba(28, 26, 23, 0.24)` | Modals and popovers. |

@@ -1,15 +1,37 @@
 /* Gija component styles. Every value comes from a token (see @gija/tokens). */
 
 .gija-stack { display: flex; box-sizing: border-box; min-width: 0; }
+.gija-stack:is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.gija-stack--divided-0 > :not(:first-child) { padding-top: var(--gija-space-0); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-0 > :not(:last-child) { padding-bottom: var(--gija-space-0); }
+.gija-stack--divided-1 > :not(:first-child) { padding-top: var(--gija-space-1); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-1 > :not(:last-child) { padding-bottom: var(--gija-space-1); }
+.gija-stack--divided-2 > :not(:first-child) { padding-top: var(--gija-space-2); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-2 > :not(:last-child) { padding-bottom: var(--gija-space-2); }
+.gija-stack--divided-3 > :not(:first-child) { padding-top: var(--gija-space-3); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-3 > :not(:last-child) { padding-bottom: var(--gija-space-3); }
+.gija-stack--divided-4 > :not(:first-child) { padding-top: var(--gija-space-4); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-4 > :not(:last-child) { padding-bottom: var(--gija-space-4); }
+.gija-stack--divided-6 > :not(:first-child) { padding-top: var(--gija-space-6); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-6 > :not(:last-child) { padding-bottom: var(--gija-space-6); }
+.gija-stack--divided-8 > :not(:first-child) { padding-top: var(--gija-space-8); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-8 > :not(:last-child) { padding-bottom: var(--gija-space-8); }
+.gija-stack--divided-12 > :not(:first-child) { padding-top: var(--gija-space-12); border-top: 1px solid var(--gija-color-border-default); }
+.gija-stack--divided-12 > :not(:last-child) { padding-bottom: var(--gija-space-12); }
 .gija-grid { display: grid; box-sizing: border-box; margin: 0; padding: 0; list-style: none; }
 
 /* Text */
 .gija-text { margin: 0; font-family: var(--gija-font-family-base); line-height: var(--gija-font-line-height-base); }
-.gija-text--heading { font-size: var(--gija-font-size-heading); line-height: var(--gija-font-line-height-tight); }
-.gija-text--title { font-size: var(--gija-font-size-title); line-height: var(--gija-font-line-height-tight); }
+.gija-text--display {
+  font-family: var(--gija-font-family-display); font-size: var(--gija-font-size-display);
+  line-height: var(--gija-font-line-height-display); letter-spacing: var(--gija-font-letter-spacing-display);
+}
+.gija-text--heading { font-family: var(--gija-font-family-display); font-size: var(--gija-font-size-heading); line-height: var(--gija-font-line-height-tight); }
+.gija-text--title { font-family: var(--gija-font-family-display); font-size: var(--gija-font-size-title); line-height: var(--gija-font-line-height-tight); }
 .gija-text--body-lg { font-size: var(--gija-font-size-body-lg); }
 .gija-text--body { font-size: var(--gija-font-size-body); }
 .gija-text--caption { font-size: var(--gija-font-size-caption); }
+.gija-text--code { font-family: var(--gija-font-family-code); font-size: var(--gija-font-size-code); }
 .gija-text--tone-primary { color: var(--gija-color-text-primary); }
 .gija-text--tone-secondary { color: var(--gija-color-text-secondary); }
 .gija-text--tone-brand { color: var(--gija-color-text-brand); }
@@ -22,6 +44,19 @@
 .gija-text--clamp-1 { -webkit-line-clamp: 1; }
 .gija-text--clamp-2 { -webkit-line-clamp: 2; }
 .gija-text--clamp-3 { -webkit-line-clamp: 3; }
+
+/* Link: inherits its type from the surrounding Text. */
+.gija-link { font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.gija-link--brand { color: var(--gija-color-text-brand); }
+.gija-link--primary { color: var(--gija-color-text-primary); }
+.gija-link--secondary { color: var(--gija-color-text-secondary); }
+.gija-link--inherit { color: inherit; }
+.gija-link--secondary:hover { color: var(--gija-color-text-primary); }
+.gija-link:hover { text-decoration-thickness: 2px; }
+.gija-link--quiet { text-decoration-line: none; }
+.gija-link--quiet:hover, .gija-link--quiet:focus-visible { text-decoration-line: underline; }
+.gija-link:focus-visible { outline: 2px solid var(--gija-color-border-focus); outline-offset: 2px; border-radius: 2px; }
+.gija-link__arrow { display: inline-block; font-size: 0.8em; }
 
 /* Button */
 .gija-button {
@@ -50,6 +85,13 @@
 .gija-button--ghost { background: transparent; color: var(--gija-color-text-primary); }
 .gija-button--ghost:hover:not(:disabled) { background: var(--gija-color-bg-muted); }
 .gija-button--critical { background: var(--gija-color-status-critical-fg); color: var(--gija-color-text-inverse); }
+/* Inline: after the size rules on purpose, so it wins over them. */
+.gija-button--inline {
+  display: inline; height: auto; padding: 0; border-radius: 2px; background: transparent; color: inherit;
+  font: inherit; text-decoration: underline dotted; text-underline-offset: 0.18em;
+}
+.gija-button--inline:hover:not(:disabled) { color: var(--gija-color-text-primary); text-decoration-style: solid; }
+.gija-button--inline:disabled:not([aria-busy="true"]) { background: transparent; }
 .gija-button__spinner {
   width: 1em; height: 1em; border-radius: var(--gija-radius-full);
   border: 2px solid currentColor; border-right-color: transparent; animation: gija-spin 700ms linear infinite;
@@ -80,6 +122,17 @@
 .gija-card--subtle { background: var(--gija-color-bg-subtle); border-color: transparent; }
 .gija-card--interactive { cursor: pointer; transition: box-shadow 120ms ease; }
 .gija-card--interactive:hover { box-shadow: var(--gija-shadow-raised); }
+
+/* Figure */
+.gija-figure { margin: 0; }
+.gija-figure__image {
+  display: block; box-sizing: border-box; width: 100%; height: auto;
+  border: 1px solid var(--gija-color-border-default); border-radius: var(--gija-radius-md); background: var(--gija-color-bg-subtle);
+}
+.gija-figure__caption {
+  margin-top: var(--gija-space-2); font-family: var(--gija-font-family-base); font-size: var(--gija-font-size-caption);
+  line-height: var(--gija-font-line-height-base); color: var(--gija-color-text-secondary);
+}
 
 /* Input */
 .gija-input { display: flex; flex-direction: column; gap: var(--gija-space-1); font-family: var(--gija-font-family-base); }

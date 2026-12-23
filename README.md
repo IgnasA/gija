@@ -44,7 +44,7 @@ Using it from Claude Code: the repo ships `.mcp.json` (registers the `gija` serv
 | Package | What it does |
 | --- | --- |
 | `packages/tokens` | W3C DTCG tokens → resolved token list + CSS variables. Primitives (`palette.*`) are for theming only; product code uses semantic tokens. |
-| `packages/ui` | 8 React components: Stack, Text, Button, Badge, Card, Input, ItemCard, Modal. Each has a `.meta.ts`: when to use, when *not* to use (always with an alternative), composition, a11y, examples. |
+| `packages/ui` | 11 React components: Stack, Grid, Text, Link, Button, Badge, Card, Figure, Input, ItemCard, Modal. Each has a `.meta.ts`: when to use, when *not* to use (always with an alternative), composition, a11y, examples. `npm run package` builds an installable tarball; see [its README](packages/ui/README.md) for installing and theming. |
 | `packages/docs` | Extracts props, types, defaults and JSDoc with the TypeScript compiler; renders `llms.txt`, `llms-full.txt`, markdown and `manifest.json`. `--check` mode for CI. |
 | `packages/lint` | Design rules written as fix-it messages for agents (raw elements, hard-coded colour/spacing, hallucinated tokens with "did you mean", foreign UI libs, Tailwind, private classes) + an in-memory type-check against the real component types. |
 | `packages/mcp-server` | `list_components`, `get_component`, `get_tokens`, `search_docs`, `validate_code`, plus an `llms.txt` resource. Docs are built from source at startup, so the server can't serve stale docs. |
@@ -209,6 +209,6 @@ npm run eval:ab -- --run <runId> --base main~1 --focus "Readability of small sec
 - [ ] Batch API for single-turn conditions and the judge (another ~50% on those)
 - [ ] Hybrid condition: `llms.txt` index in the prompt + `get_component` / `validate_code` tools, to get MCP's reliability at closer to pasted-docs cost
 - [ ] Figma variables ↔ `tokens.json` sync; Style Dictionary outputs for iOS/Android
-- [ ] Visual regression on components (Playwright snapshots)
+- [x] Visual regression on components (Playwright snapshots)
 - [ ] Mine `GIJA-GAP` comments from real usage into a dashboard
 - [ ] Multi-file tasks (agent edits an existing screen), not just greenfield screens

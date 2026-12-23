@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rewriteRelativeImportExtensions": true,
+    "declaration": true,
+    "types": [],
+    "paths": {},
+    "rootDir": "src",
+    "outDir": "dist/package/dist"
+  },
+  "files": ["src/index.ts"]
+}

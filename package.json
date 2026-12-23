@@ -11,6 +11,7 @@
     "tokens:build": "tsx packages/tokens/src/build.ts",
     "docs:build": "tsx packages/docs/src/build.ts",
     "docs:check": "tsx packages/docs/src/build.ts --check",
+    "package": "tsx packages/ui/build.ts",
     "mcp": "tsx packages/mcp-server/src/index.ts",
     "mcp:smoke": "tsx packages/mcp-server/src/smoke.ts",
     "lint:code": "tsx packages/lint/src/cli.ts",

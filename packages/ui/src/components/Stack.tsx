@@ -12,6 +12,8 @@ export interface StackProps {
   align?: "start" | "center" | "end" | "stretch" | "baseline";
   /** Main-axis distribution. */
   justify?: "start" | "center" | "end" | "between";
+  /** Draw a line between children (column only). `gap` becomes the space on each side of the line. */
+  divided?: boolean;
   /** Allow children to wrap onto multiple lines. */
   wrap?: boolean;
   /** Render as a different element, e.g. "ul", "section", "form". Other props and event handlers are typed for that element. */
@@ -35,6 +37,7 @@ export function Stack<T extends ElementType = "div">({
   padding,
   align = "stretch",
   justify = "start",
+  divided = false,
   wrap = false,
   as,
   className,
@@ -42,16 +45,17 @@ export function Stack<T extends ElementType = "div">({
   ...rest
 }: PolymorphicStackProps<T>) {
   const Tag: ElementType = as ?? "div";
+  const lines = divided && direction === "column";
   const style: CSSProperties = {
     flexDirection: direction,
-    gap: space(gap),
+    gap: space(lines ? 0 : gap),
     padding: padding === undefined ? undefined : space(padding),
     alignItems: alignMap[align],
     justifyContent: justifyMap[justify],
     flexWrap: wrap ? "wrap" : "nowrap",
   };
   return (
-    <Tag className={cx("gija-stack", className)} style={style} {...rest}>
+    <Tag className={cx("gija-stack", lines && `gija-stack--divided-${gap}`, className)} style={style} {...rest}>
       {children}
     </Tag>
   );
