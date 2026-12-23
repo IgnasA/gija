@@ -8,7 +8,7 @@ It isn't on npm. Build the package here, copy it into your project and install t
 
 ```bash
 npm run package                      # in this repo: writes dist/gija-ui-<version>.tgz
-npm install ./vendor/gija-ui-0.2.0.tgz   # in yours, after copying the file to vendor/
+npm install ./vendor/gija-ui-0.3.0.tgz   # in yours, after copying the file to vendor/
 ```
 
 ```tsx
@@ -16,7 +16,7 @@ import "@gija/ui/styles.css"; // tokens and component styles, once at the app ro
 import { Link, Stack, Text } from "@gija/ui";
 ```
 
-Components work in React Server Components; only `Modal` and `ItemCard` are client components.
+Components work in React Server Components; only `Modal`, `Tabs` and `ItemCard` are client components.
 With a router, pass its link: `<Link as={NextLink} href="/projects">Projects</Link>`.
 
 ## Theming

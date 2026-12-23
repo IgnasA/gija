@@ -19,9 +19,9 @@ Gija (`@gija/ui`) is the only UI library in this codebase. The `gija` MCP server
 
 - Spacing only through `Stack` (`gap`, `padding`) and `Card` (`padding`). No margins, no inline style.
 - Colour only through component props (`tone`, `variant`). If you must use a raw value, use a semantic `var(--gija-color-…)` from `get_tokens`, never hex and never `--gija-palette-*`.
-- Listings are always `ItemCard`. Prices are numbers, never pre-formatted strings.
+- Product tiles are always `ItemCard`. Prices are numbers, never pre-formatted strings.
 - One primary `Button` per view; in a group the primary goes last.
-- Headings use `Text as="h1…h6"` without skipping levels. Every `Input` has a `label`, every image has descriptive alt text.
+- Headings use `Text as="h1…h6"` without skipping levels. Every form field has a `label`, every image has descriptive alt text.
 
 ## When the system is missing something
 

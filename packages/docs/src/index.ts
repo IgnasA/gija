@@ -30,7 +30,7 @@ export interface Manifest {
 /** System-wide rules. These are what agents most often get wrong, so they are stated up front. */
 export const globalRules = [
   "Import every component from \"@gija/ui\". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.",
-  "For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.",
+  "For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <textarea>, <select>, <table>, <details>, <dialog>, <h1>–<h6> or <p>: use Button, the form components (Input, Textarea, Select, Checkbox, RadioGroup, Switch), Table, Disclosure, Modal and Text.",
   "Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).",
   "If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.",
   "Do not use internal `gija-*` class names; they are private to the component library.",
@@ -69,7 +69,7 @@ export function buildManifest(): Manifest {
 
   return {
     system: "Gija",
-    version: "0.2.0",
+    version: "0.3.0",
     sourceHash: hash.digest("hex").slice(0, 12),
     setup,
     rules: globalRules,
@@ -134,7 +134,7 @@ export function llmsTxt(m: Manifest): string {
   return [
     `# ${m.system} design system`,
     "",
-    `> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash ${m.sourceHash}.`,
+    `> General-purpose React component library for product, content and commerce UI. Build UI only from these components and tokens. Source hash ${m.sourceHash}.`,
     "",
     "## Setup",
     ...m.setup.map((s) => `- ${s}`),

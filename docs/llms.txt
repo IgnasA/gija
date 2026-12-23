@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 5061f9f1b545.
+> General-purpose React component library for product, content and commerce UI. Build UI only from these components and tokens. Source hash 22b6445d0c2a.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
@@ -8,7 +8,7 @@
 
 ## Rules
 - Import every component from "@gija/ui". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.
-- For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
+- For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <textarea>, <select>, <table>, <details>, <dialog>, <h1>–<h6> or <p>: use Button, the form components (Input, Textarea, Select, Checkbox, RadioGroup, Switch), Table, Disclosure, Modal and Text.
 - Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).
 - If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.
 - Do not use internal `gija-*` class names; they are private to the component library.
@@ -16,17 +16,29 @@
 - Every image needs meaningful alt text; every form field needs a visible label.
 
 ## Components
-- [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+- [Alert](components/Alert.md): Inline message about the state of the page or the result of an action.
+- [Avatar](components/Avatar.md): Round photo or initials for a person or organisation.
+- [Badge](components/Badge.md): Small non-interactive status label (Active, Draft, Overdue, Verified).
+- [Breadcrumbs](components/Breadcrumbs.md): Shows where the page sits in the hierarchy, with links back up.
 - [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical, inline.
-- [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Card](components/Card.md): Bordered surface that groups related content (order summary, profile, settings section).
+- [Checkbox](components/Checkbox.md): A single yes/no choice, or one of several independent choices, in a form.
+- [Disclosure](components/Disclosure.md): One line that expands to show more.
 - [Figure](components/Figure.md): A framed, full-width image such as a screenshot or size chart, with an optional caption.
-- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
+- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: cards, galleries, search results.
 - [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
-- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
+- [ItemCard](components/ItemCard.md): Product tile for shops and marketplaces: photo, price, title, details, sold/reserved status and favourite toggle.
 - [Link](components/Link.md): Navigates to another page or site, inline in text or on its own.
 - [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
+- [Progress](components/Progress.md): Bar showing how far a task has got.
+- [RadioGroup](components/RadioGroup.md): Pick exactly one of a few visible options.
+- [Select](components/Select.md): Labelled native dropdown for choosing one option from a list.
 - [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
+- [Switch](components/Switch.md): Turns one setting on or off, effective immediately.
+- [Table](components/Table.md): Rows and columns of data that people compare or look up.
+- [Tabs](components/Tabs.md): Switches between views of the same subject without leaving the page.
 - [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
+- [Textarea](components/Textarea.md): Labelled multi-line text field with hint and error support.
 
 ## Tokens
 - [Semantic tokens](tokens.md): colour, space, radius, font and shadow CSS variables.

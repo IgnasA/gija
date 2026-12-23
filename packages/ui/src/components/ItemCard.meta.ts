@@ -2,11 +2,11 @@ import type { ComponentMeta } from "../meta-types.ts";
 
 export const meta: ComponentMeta = {
   name: "ItemCard",
-  summary: "Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.",
-  category: "marketplace",
-  whenToUse: ["Anywhere a listing is shown in a feed, search results, a seller's wardrobe or 'similar items'."],
+  summary: "Product tile for shops and marketplaces: photo, price, title, details, sold/reserved status and favourite toggle.",
+  category: "commerce",
+  whenToUse: ["Anywhere a product is shown in a feed, search results, a shop page or 'similar items'."],
   whenNotToUse: [
-    { rule: "Do not rebuild a listing tile from Card, img and Text.", instead: "Use ItemCard; price formatting, clamping and the favourite button's a11y are built in." },
+    { rule: "Do not rebuild a product tile from Card, img and Text.", instead: "Use ItemCard; price formatting, clamping and the favourite button's a11y are built in." },
     { rule: "Do not format prices yourself.", instead: "Pass `price` as a number and `currency`; ItemCard formats it." },
     { rule: "Do not pass Sold or Reserved through `badge`.", instead: "Use `status=\"sold\"` or `status=\"reserved\"`; it adds a strong label, dims sold items and removes their favourite button." },
     { rule: "Do not use for an order line in checkout.", instead: "Use Card + Stack + Text." },
@@ -17,15 +17,15 @@ export const meta: ComponentMeta = {
     "Provide `href` so the title becomes the link; don't wrap the card in another <a>.",
   ],
   a11y: [
-    "imageAlt is required; describe the garment.",
+    "imageAlt is required; describe the item.",
     "Heading levels must not skip: match `headingLevel` to the page outline.",
     "The favourite button gets an aria-label and aria-pressed automatically.",
   ],
   examples: [
     {
-      title: "Wardrobe grid under a page heading",
+      title: "Product grid under a page heading",
       code: `<Stack gap={6}>
-  <Text as="h1" variant="heading">Anna's wardrobe</Text>
+  <Text as="h1" variant="heading">New in</Text>
   <Grid columns={3}>
     <ItemCard
       title="Wool overshirt"

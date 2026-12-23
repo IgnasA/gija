@@ -5,7 +5,7 @@ export const meta: ComponentMeta = {
   summary: "A framed, full-width image such as a screenshot or size chart, with an optional caption.",
   category: "display",
   whenToUse: ["Images that belong to the content: screenshots, size charts, measurement guides."],
-  whenNotToUse: [{ rule: "Do not use Figure for listing photos in a grid.", instead: "Use ItemCard; it crops, labels and links the photo." }],
+  whenNotToUse: [{ rule: "Do not use Figure for product photos in a grid.", instead: "Use ItemCard; it crops, labels and links the photo." }],
   composition: ["Place it in a column Stack with the text it illustrates; it fills the width it is given."],
   a11y: ["`alt` describes the image; `caption` adds context and must not repeat it."],
   examples: [

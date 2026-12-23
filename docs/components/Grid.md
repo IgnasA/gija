@@ -1,6 +1,6 @@
 # Grid
 
-Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
+Two-dimensional grid of equal-width cells: cards, galleries, search results.
 
 ```tsx
 import { Grid } from "@gija/ui";
@@ -32,7 +32,7 @@ import { Grid } from "@gija/ui";
 - When the items are semantically a list, use as="ul" and wrap each child in <li>.
 
 ## Examples
-### Wardrobe of six listings
+### Six product tiles
 ```tsx
 <Grid columns={3} gap={4}>
   {items.map((item) => (
