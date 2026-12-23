@@ -1,2 +1,2 @@
-{ "name": "@gija/lint", "version": "0.2.0", "private": true, "type": "module", "main": "src/index.ts",
+{ "name": "@gija/lint", "version": "0.3.0", "private": true, "type": "module", "main": "src/index.ts",
   "dependencies": { "@gija/tokens": "*", "@gija/ui": "*", "typescript": "5.9.3" } }

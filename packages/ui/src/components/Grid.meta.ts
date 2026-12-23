@@ -2,7 +2,7 @@ import type { ComponentMeta } from "../meta-types.ts";
 
 export const meta: ComponentMeta = {
   name: "Grid",
-  summary: "Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.",
+  summary: "Two-dimensional grid of equal-width cells: cards, galleries, search results.",
   category: "layout",
   whenToUse: ["Laying out repeated items (ItemCards, Cards) in rows and columns."],
   whenNotToUse: [
@@ -17,7 +17,7 @@ export const meta: ComponentMeta = {
   a11y: ["When the items are semantically a list, use as=\"ul\" and wrap each child in <li>."],
   examples: [
     {
-      title: "Wardrobe of six listings",
+      title: "Six product tiles",
       code: `<Grid columns={3} gap={4}>
   {items.map((item) => (
     <ItemCard key={item.id} {...item} />

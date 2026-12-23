@@ -2,7 +2,7 @@ import type { ComponentMeta } from "../meta-types.ts";
 
 export const meta: ComponentMeta = {
   name: "Badge",
-  summary: "Small non-interactive status label (Sold, Reserved, New with tags, Verified).",
+  summary: "Small non-interactive status label (Active, Draft, Overdue, Verified).",
   category: "display",
   whenToUse: ["Showing a status or attribute that should stand out from metadata text."],
   whenNotToUse: [
@@ -10,7 +10,7 @@ export const meta: ComponentMeta = {
     { rule: "Do not use a badge for long text.", instead: "Use Text variant=\"caption\"." },
   ],
   composition: [
-    "Sold/Reserved on listings: use ItemCard `status`, not a Badge.",
+    "Sold/Reserved on products: use ItemCard `status`, not a Badge.",
     "Use emphasis=\"strong\" only for states that must be seen at a glance; one strong badge per item at most.",
   ],
   a11y: ["Colour is never the only signal; the label text must carry the meaning."],

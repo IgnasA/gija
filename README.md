@@ -1,6 +1,6 @@
 # Gija: an AI-ready design system
 
-A small design system for a marketplace, built so that **AI agents can build on-brand UI with it, and so we can measure whether they do**.
+A general-purpose React design system for product, content and commerce UI, built so that **AI agents can build on-brand UI with it, and so we can measure whether they do**.
 
 Most design systems are made for people reading Figma. Agents read code, types and docs. Gija treats agents as first-class consumers:
 
@@ -23,7 +23,7 @@ components/*.meta.ts ┘         │
 
 ```bash
 npm install                  # also builds tokens.css
-npm test                     # 33 tests: lint rules, tokens/contrast, docs, graders, agent loop
+npm test                     # unit tests: components, lint rules, tokens/contrast, docs, graders, agent loop
 npm run docs:build           # regenerate docs/ after changing a component or its meta
 npm run mcp:smoke            # spawn the MCP server and call every tool
 
@@ -44,13 +44,29 @@ Using it from Claude Code: the repo ships `.mcp.json` (registers the `gija` serv
 | Package | What it does |
 | --- | --- |
 | `packages/tokens` | W3C DTCG tokens → resolved token list + CSS variables. Primitives (`palette.*`) are for theming only; product code uses semantic tokens. |
-| `packages/ui` | 11 React components: Stack, Grid, Text, Link, Button, Badge, Card, Figure, Input, ItemCard, Modal. Each has a `.meta.ts`: when to use, when *not* to use (always with an alternative), composition, a11y, examples. `npm run package` builds an installable tarball; see [its README](packages/ui/README.md) for installing and theming. |
+| `packages/ui` | 23 React components (listed below). Each has a `.meta.ts`: when to use, when *not* to use (always with an alternative), composition, a11y, examples. `npm run package` builds an installable tarball; see [its README](packages/ui/README.md) for installing and theming. |
 | `packages/docs` | Extracts props, types, defaults and JSDoc with the TypeScript compiler; renders `llms.txt`, `llms-full.txt`, markdown and `manifest.json`. `--check` mode for CI. |
 | `packages/lint` | Design rules written as fix-it messages for agents (raw elements, hard-coded colour/spacing, hallucinated tokens with "did you mean", foreign UI libs, Tailwind, private classes) + an in-memory type-check against the real component types. |
 | `packages/mcp-server` | `list_components`, `get_component`, `get_tokens`, `search_docs`, `validate_code`, plus an `llms.txt` resource. Docs are built from source at startup, so the server can't serve stale docs. |
 | `evals` | Tasks, conditions, graders, runner, reports, comparisons. |
 
+## Components
+
+| | |
+| --- | --- |
+| Layout | Stack, Grid, Card |
+| Type | Text |
+| Actions and navigation | Button, Link, Tabs, Breadcrumbs |
+| Forms | Input, Textarea, Select, Checkbox, RadioGroup, Switch |
+| Feedback | Alert, Progress, Badge, Modal |
+| Content | Table, Disclosure, Avatar, Figure |
+| Commerce | ItemCard |
+
+They're themeable through CSS variables: [ausiejus.lt](https://ausiejus.lt) runs on Gija with its own colours and type.
+
 ## The evals
+
+Gija isn't tied to one kind of product, but a fair test needs a concrete brief. The evals use one: screens for a second-hand marketplace. The results below were measured with the 8 or 9 components that existed at the time, not with today's 23.
 
 **Tasks** (`evals/tasks/tasks.json`): seven realistic marketplace screens (seller wardrobe, make-an-offer dialog, checkout summary, upload form, empty state, seller header, delete confirmation). Each one lists the components and text it must contain, plus a visual rubric.
 

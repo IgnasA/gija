@@ -24,7 +24,7 @@ export const meta: ComponentMeta = {
     {
       title: "Header row with an action",
       code: `<Stack direction="row" justify="between" align="center">
-  <Text as="h2" variant="title">Your wardrobe</Text>
+  <Text as="h2" variant="title">Your projects</Text>
   <Button variant="secondary" size="sm">Edit</Button>
 </Stack>`,
     },

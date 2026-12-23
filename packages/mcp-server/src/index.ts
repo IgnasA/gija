@@ -22,7 +22,7 @@ export function createServer() {
     {
       title: "List components",
       description: "List every Gija UI component with a one-line summary, plus the global rules. Start here before writing any UI.",
-      inputSchema: { category: z.enum(["layout", "typography", "action", "form", "display", "overlay", "marketplace"]).optional() },
+      inputSchema: { category: z.enum(["layout", "typography", "action", "form", "navigation", "feedback", "display", "overlay", "commerce"]).optional() },
       annotations: readOnly,
     },
     async ({ category }) => text(listComponents(category)),
@@ -33,7 +33,7 @@ export function createServer() {
     {
       title: "Get component docs",
       description: "Full docs for one component: props (generated from its TypeScript types), when to use / not use, composition rules, accessibility and examples.",
-      inputSchema: { name: z.string().describe("Component name, e.g. ItemCard") },
+      inputSchema: { name: z.string().describe("Component name, e.g. Button") },
       annotations: readOnly,
     },
     async ({ name }) => text(getComponent(name)),
@@ -54,7 +54,7 @@ export function createServer() {
     "search_docs",
     {
       title: "Search docs",
-      description: "Find which component or pattern fits a need, e.g. 'confirm before deleting' or 'show a listing'.",
+      description: "Find which component or pattern fits a need, e.g. 'confirm before deleting' or 'show a table of invoices'.",
       inputSchema: { query: z.string() },
       annotations: readOnly,
     },

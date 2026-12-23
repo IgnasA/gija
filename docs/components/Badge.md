@@ -1,6 +1,6 @@
 # Badge
 
-Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+Small non-interactive status label (Active, Draft, Overdue, Verified).
 
 ```tsx
 import { Badge } from "@gija/ui";
@@ -14,7 +14,7 @@ import { Badge } from "@gija/ui";
 - Do not use a badge for long text. **Instead:** Use Text variant="caption".
 
 ## Composition
-- Sold/Reserved on listings: use ItemCard `status`, not a Badge.
+- Sold/Reserved on products: use ItemCard `status`, not a Badge.
 - Use emphasis="strong" only for states that must be seen at a glance; one strong badge per item at most.
 
 ## Props

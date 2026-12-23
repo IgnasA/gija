@@ -42,7 +42,7 @@ import { Stack } from "@gija/ui";
 ### Header row with an action
 ```tsx
 <Stack direction="row" justify="between" align="center">
-  <Text as="h2" variant="title">Your wardrobe</Text>
+  <Text as="h2" variant="title">Your projects</Text>
   <Button variant="secondary" size="sm">Edit</Button>
 </Stack>
 ```

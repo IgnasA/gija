@@ -1,14 +1,14 @@
 {
   "system": "Gija",
-  "version": "0.2.0",
-  "sourceHash": "5061f9f1b545",
+  "version": "0.3.0",
+  "sourceHash": "22b6445d0c2a",
   "setup": [
     "import \"@gija/tokens/tokens.css\"; import \"@gija/ui/styles.css\"; once at the app root.",
     "import { Button, Stack, Text } from \"@gija/ui\";"
   ],
   "rules": [
     "Import every component from \"@gija/ui\". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.",
-    "For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.",
+    "For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <textarea>, <select>, <table>, <details>, <dialog>, <h1>–<h6> or <p>: use Button, the form components (Input, Textarea, Select, Checkbox, RadioGroup, Switch), Table, Disclosure, Modal and Text.",
     "Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).",
     "If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.",
     "Do not use internal `gija-*` class names; they are private to the component library.",
@@ -17,8 +17,154 @@
   ],
   "components": [
     {
+      "name": "Alert",
+      "summary": "Inline message about the state of the page or the result of an action.",
+      "category": "feedback",
+      "whenToUse": [
+        "Confirming a result, warning about a consequence, or explaining a failure next to where it matters."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for one invalid field.",
+          "instead": "Use the field's `error`."
+        },
+        {
+          "rule": "Do not use to ask for a decision.",
+          "instead": "Use Modal."
+        },
+        {
+          "rule": "Do not use for a one-word status.",
+          "instead": "Use Badge."
+        }
+      ],
+      "composition": [
+        "Put it above the content it is about. At most one `action`."
+      ],
+      "a11y": [
+        "Set `live` when it appears after a user action so it is announced; critical alerts interrupt, others wait.",
+        "The title carries the meaning; colour only supports it."
+      ],
+      "examples": [
+        {
+          "title": "Payment failed",
+          "code": "<Alert tone=\"critical\" title=\"Payment failed\" live action={<Button size=\"sm\" variant=\"secondary\">Try again</Button>}>Your card was declined.</Alert>"
+        }
+      ],
+      "related": [
+        "Badge",
+        "Modal"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"warning\" | \"critical\"",
+          "required": false,
+          "default": "\"neutral\"",
+          "description": "Meaning, which drives colour."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Short statement of what happened."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "What it means or what to do next."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "One action, usually a small Button or a Link."
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Announce to screen readers. Set it when the alert appears after an action, not when it is there on load."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Alert.tsx"
+    },
+    {
+      "name": "Avatar",
+      "summary": "Round photo or initials for a person or organisation.",
+      "category": "display",
+      "whenToUse": [
+        "Next to a name, in comments and member lists."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for product photos.",
+          "instead": "Use ItemCard or Figure."
+        }
+      ],
+      "composition": [
+        "Put it in a row Stack with the name, align=\"center\", and set `decorative`."
+      ],
+      "a11y": [
+        "Uses `name` as its text alternative; set `decorative` when the name is visible beside it."
+      ],
+      "examples": [
+        {
+          "title": "With a name",
+          "code": "<Stack direction=\"row\" gap={2} align=\"center\"><Avatar name=\"Ona Petraitė\" decorative /><Text>Ona Petraitė</Text></Stack>"
+        }
+      ],
+      "related": [
+        "Stack",
+        "Text"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Person or organisation. Used for the initials and as the accessible name."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "Photo or logo. Initials are shown without one."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Hide from screen readers when the name is already written next to it."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Avatar.tsx"
+    },
+    {
       "name": "Badge",
-      "summary": "Small non-interactive status label (Sold, Reserved, New with tags, Verified).",
+      "summary": "Small non-interactive status label (Active, Draft, Overdue, Verified).",
       "category": "display",
       "whenToUse": [
         "Showing a status or attribute that should stand out from metadata text."
@@ -34,7 +180,7 @@
         }
       ],
       "composition": [
-        "Sold/Reserved on listings: use ItemCard `status`, not a Badge.",
+        "Sold/Reserved on products: use ItemCard `status`, not a Badge.",
         "Use emphasis=\"strong\" only for states that must be seen at a glance; one strong badge per item at most."
       ],
       "a11y": [
@@ -83,6 +229,64 @@
       ],
       "extends": [],
       "source": "packages/ui/src/components/Badge.tsx"
+    },
+    {
+      "name": "Breadcrumbs",
+      "summary": "Shows where the page sits in the hierarchy, with links back up.",
+      "category": "navigation",
+      "whenToUse": [
+        "Pages two or more levels deep."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use on top-level pages or for step-by-step flows.",
+          "instead": "Leave it out; use Progress for flows."
+        }
+      ],
+      "composition": [
+        "Place above the page heading. With a router pass `linkAs`."
+      ],
+      "a11y": [
+        "A labelled nav; the last item is marked as the current page."
+      ],
+      "examples": [
+        {
+          "title": "Settings page",
+          "code": "<Breadcrumbs items={[{ label: \"Home\", href: \"/\" }, { label: \"Settings\", href: \"/settings\" }, { label: \"Billing\" }]} />"
+        }
+      ],
+      "related": [
+        "Link"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ label: string; href?: string }[]",
+          "required": true,
+          "description": "Path from the top level to the current page. The last entry is the current page and is not a link."
+        },
+        {
+          "name": "linkAs",
+          "type": "ElementType",
+          "required": false,
+          "description": "Router link component, e.g. Next.js `Link`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Breadcrumb\"",
+          "description": "Accessible name of the navigation."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Breadcrumbs.tsx"
     },
     {
       "name": "Button",
@@ -188,15 +392,15 @@
     },
     {
       "name": "Card",
-      "summary": "Bordered surface that groups related content (order summary, seller info, settings section).",
+      "summary": "Bordered surface that groups related content (order summary, profile, settings section).",
       "category": "display",
       "whenToUse": [
         "Grouping a block of related content that should read as one unit."
       ],
       "whenNotToUse": [
         {
-          "rule": "Do not build item/listing tiles from Card.",
-          "instead": "Use ItemCard, which encodes the listing layout."
+          "rule": "Do not build product tiles from Card.",
+          "instead": "Use ItemCard, which encodes that layout."
         },
         {
           "rule": "Do not nest Cards inside Cards.",
@@ -260,6 +464,135 @@
       "source": "packages/ui/src/components/Card.tsx"
     },
     {
+      "name": "Checkbox",
+      "summary": "A single yes/no choice, or one of several independent choices, in a form.",
+      "category": "form",
+      "whenToUse": [
+        "Agreeing to something, or picking any number of options, saved when the form is submitted."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for a setting that applies at once.",
+          "instead": "Use Switch."
+        },
+        {
+          "rule": "Do not use when only one of several can be chosen.",
+          "instead": "Use RadioGroup."
+        }
+      ],
+      "composition": [
+        "Stack related checkboxes at gap={2} under a Text heading."
+      ],
+      "a11y": [
+        "The label states what is true when ticked."
+      ],
+      "examples": [
+        {
+          "title": "Consent",
+          "code": "<Checkbox label=\"Email me product updates\" hint=\"At most once a month.\" />"
+        }
+      ],
+      "related": [
+        "Switch",
+        "RadioGroup"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label, clickable."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Extra explanation under the label."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message. Sets aria-invalid and replaces the hint."
+        }
+      ],
+      "extends": [
+        "Omit<InputHTMLAttributes<HTMLInputElement>, \"style\" | \"type\" | \"size\">"
+      ],
+      "source": "packages/ui/src/components/Checkbox.tsx"
+    },
+    {
+      "name": "Disclosure",
+      "summary": "One line that expands to show more.",
+      "category": "display",
+      "whenToUse": [
+        "Secondary detail most people skip: FAQs, advanced options."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not hide anything needed to finish the task.",
+          "instead": "Show it."
+        },
+        {
+          "rule": "Do not use to switch between equal views.",
+          "instead": "Use Tabs."
+        }
+      ],
+      "composition": [
+        "Stack several for an FAQ; give them the same `name` to keep only one open."
+      ],
+      "a11y": [
+        "Built on details/summary, so keyboard use and find-in-page work."
+      ],
+      "examples": [
+        {
+          "title": "FAQ entry",
+          "code": "<Disclosure summary=\"Can I change plans later?\"><Text>Yes, at any time.</Text></Disclosure>"
+        }
+      ],
+      "replacesElements": [
+        "details"
+      ],
+      "related": [
+        "Tabs"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "summary",
+          "type": "string",
+          "required": true,
+          "description": "Always-visible line that opens and closes the content."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Start open."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Give several the same name to allow only one open at a time."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Disclosure.tsx"
+    },
+    {
       "name": "Figure",
       "summary": "A framed, full-width image such as a screenshot or size chart, with an optional caption.",
       "category": "display",
@@ -268,7 +601,7 @@
       ],
       "whenNotToUse": [
         {
-          "rule": "Do not use Figure for listing photos in a grid.",
+          "rule": "Do not use Figure for product photos in a grid.",
           "instead": "Use ItemCard; it crops, labels and links the photo."
         }
       ],
@@ -337,7 +670,7 @@
     },
     {
       "name": "Grid",
-      "summary": "Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.",
+      "summary": "Two-dimensional grid of equal-width cells: cards, galleries, search results.",
       "category": "layout",
       "whenToUse": [
         "Laying out repeated items (ItemCards, Cards) in rows and columns."
@@ -362,7 +695,7 @@
       ],
       "examples": [
         {
-          "title": "Wardrobe of six listings",
+          "title": "Six product tiles",
           "code": "<Grid columns={3} gap={4}>\n  {items.map((item) => (\n    <ItemCard key={item.id} {...item} />\n  ))}\n</Grid>"
         }
       ],
@@ -418,7 +751,7 @@
       "summary": "Labelled single-line text field with hint, error and prefix support.",
       "category": "form",
       "whenToUse": [
-        "Collecting short text, numbers, emails or prices from a member."
+        "Collecting short text, numbers, emails or prices."
       ],
       "whenNotToUse": [
         {
@@ -441,7 +774,7 @@
       "examples": [
         {
           "title": "Price field",
-          "code": "<Input label=\"Price\" type=\"number\" inputMode=\"decimal\" prefix=\"€\" hint=\"Buyers see this price plus fees.\" />"
+          "code": "<Input label=\"Price\" type=\"number\" inputMode=\"decimal\" prefix=\"€\" hint=\"Including VAT.\" />"
         },
         {
           "title": "With error",
@@ -453,6 +786,8 @@
         "label"
       ],
       "related": [
+        "Select",
+        "Textarea",
         "Button",
         "Stack"
       ],
@@ -490,14 +825,14 @@
     },
     {
       "name": "ItemCard",
-      "summary": "Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.",
-      "category": "marketplace",
+      "summary": "Product tile for shops and marketplaces: photo, price, title, details, sold/reserved status and favourite toggle.",
+      "category": "commerce",
       "whenToUse": [
-        "Anywhere a listing is shown in a feed, search results, a seller's wardrobe or 'similar items'."
+        "Anywhere a product is shown in a feed, search results, a shop page or 'similar items'."
       ],
       "whenNotToUse": [
         {
-          "rule": "Do not rebuild a listing tile from Card, img and Text.",
+          "rule": "Do not rebuild a product tile from Card, img and Text.",
           "instead": "Use ItemCard; price formatting, clamping and the favourite button's a11y are built in."
         },
         {
@@ -519,14 +854,14 @@
         "Provide `href` so the title becomes the link; don't wrap the card in another <a>."
       ],
       "a11y": [
-        "imageAlt is required; describe the garment.",
+        "imageAlt is required; describe the item.",
         "Heading levels must not skip: match `headingLevel` to the page outline.",
         "The favourite button gets an aria-label and aria-pressed automatically."
       ],
       "examples": [
         {
-          "title": "Wardrobe grid under a page heading",
-          "code": "<Stack gap={6}>\n  <Text as=\"h1\" variant=\"heading\">Anna's wardrobe</Text>\n  <Grid columns={3}>\n    <ItemCard\n      title=\"Wool overshirt\"\n      price={24.5}\n      imageSrc=\"/items/123.jpg\"\n      imageAlt=\"Green wool overshirt, front view\"\n      brand=\"COS\"\n      size=\"M\"\n      condition=\"Very good\"\n      href=\"/items/123\"\n      status=\"reserved\"\n      headingLevel={2}\n      favourited={isFav}\n      onFavouriteToggle={setFav}\n    />\n  </Grid>\n</Stack>"
+          "title": "Product grid under a page heading",
+          "code": "<Stack gap={6}>\n  <Text as=\"h1\" variant=\"heading\">New in</Text>\n  <Grid columns={3}>\n    <ItemCard\n      title=\"Wool overshirt\"\n      price={24.5}\n      imageSrc=\"/items/123.jpg\"\n      imageAlt=\"Green wool overshirt, front view\"\n      brand=\"COS\"\n      size=\"M\"\n      condition=\"Very good\"\n      href=\"/items/123\"\n      status=\"reserved\"\n      headingLevel={2}\n      favourited={isFav}\n      onFavouriteToggle={setFav}\n    />\n  </Grid>\n</Stack>"
         }
       ],
       "related": [
@@ -539,7 +874,7 @@
           "name": "title",
           "type": "string",
           "required": true,
-          "description": "Listing title, e.g. \"Wool overshirt\". Clamped to one line."
+          "description": "Product title, e.g. \"Wool overshirt\". Clamped to one line."
         },
         {
           "name": "price",
@@ -585,7 +920,7 @@
           "type": "\"available\" | \"reserved\" | \"sold\"",
           "required": false,
           "default": "\"available\"",
-          "description": "Listing status. Shows a strong label; sold items are dimmed and can't be favourited."
+          "description": "Availability. Shows a strong label; sold items are dimmed and can't be favourited."
         },
         {
           "name": "badge",
@@ -783,6 +1118,240 @@
       "source": "packages/ui/src/components/Modal.tsx"
     },
     {
+      "name": "Progress",
+      "summary": "Bar showing how far a task has got.",
+      "category": "feedback",
+      "whenToUse": [
+        "Uploads, imports and multi-step setup."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for a button that is waiting.",
+          "instead": "Use Button `loading`."
+        }
+      ],
+      "composition": [
+        "Leave out `value` only when the amount cannot be known.",
+        "Use `valueLabel` for countable things: \"3 of 8 files\"."
+      ],
+      "a11y": [
+        "Exposed as role=\"progressbar\" named by `label`."
+      ],
+      "examples": [
+        {
+          "title": "Upload",
+          "code": "<Progress label=\"Uploading photos\" value={3} max={8} valueLabel=\"3 of 8 files\" />"
+        }
+      ],
+      "replacesElements": [
+        "progress"
+      ],
+      "related": [
+        "Button"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is progressing."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Amount done, from 0 to `max`. Omit when the amount is unknown."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "required": false,
+          "description": "Text for the current amount, e.g. \"3 of 8 files\". Defaults to a percentage."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Progress.tsx"
+    },
+    {
+      "name": "RadioGroup",
+      "summary": "Pick exactly one of a few visible options.",
+      "category": "form",
+      "whenToUse": [
+        "2 to 5 options worth comparing side by side: plan, delivery method, visibility."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for long lists.",
+          "instead": "Use Select."
+        },
+        {
+          "rule": "Do not use for a yes/no answer.",
+          "instead": "Use Checkbox."
+        }
+      ],
+      "composition": [
+        "Give a sensible `defaultValue` when there is one.",
+        "`onValueChange` receives the value, not the event."
+      ],
+      "a11y": [
+        "Rendered as a fieldset with the label as its legend; arrow keys move between options."
+      ],
+      "examples": [
+        {
+          "title": "Visibility",
+          "code": "<RadioGroup label=\"Who can see this?\" defaultValue=\"team\" options={[{ value: \"team\", label: \"My team\" }, { value: \"all\", label: \"Everyone\", hint: \"Including guests\" }]} />"
+        }
+      ],
+      "related": [
+        "Select",
+        "Checkbox"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Question or name of the group, shown above the choices."
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: string; hint?: string; disabled?: boolean }[]",
+          "required": true,
+          "description": "Choices, in display order."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name. Generated when omitted."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Selected value (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initially selected value (uncontrolled)."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message for the whole group."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/RadioGroup.tsx"
+    },
+    {
+      "name": "Select",
+      "summary": "Labelled native dropdown for choosing one option from a list.",
+      "category": "form",
+      "whenToUse": [
+        "Choosing one of about 6 or more known options: country, category, time zone."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for 5 options or fewer when there is room.",
+          "instead": "Use RadioGroup, which shows every choice."
+        },
+        {
+          "rule": "Do not use for on/off settings.",
+          "instead": "Use Switch or Checkbox."
+        }
+      ],
+      "composition": [
+        "Pass choices through `options`; it takes no children.",
+        "Use `placeholder` instead of a fake first option."
+      ],
+      "a11y": [
+        "Uses the native control, so keyboard and mobile pickers work.",
+        "`label` is required."
+      ],
+      "examples": [
+        {
+          "title": "With a placeholder",
+          "code": "<Select label=\"Country\" placeholder=\"Choose a country\" options={[{ value: \"lt\", label: \"Lithuania\" }, { value: \"lv\", label: \"Latvia\" }]} />"
+        }
+      ],
+      "replacesElements": [
+        "select"
+      ],
+      "related": [
+        "RadioGroup",
+        "Input"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label."
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: string; disabled?: boolean }[]",
+          "required": true,
+          "description": "Choices, in display order."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "description": "Unselectable first entry shown until a choice is made, e.g. \"Choose a country\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Helper text shown under the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message. Sets aria-invalid and replaces the hint."
+        }
+      ],
+      "extends": [
+        "Omit<SelectHTMLAttributes<HTMLSelectElement>, \"style\" | \"size\" | \"multiple\" | \"children\">"
+      ],
+      "source": "packages/ui/src/components/Select.tsx"
+    },
+    {
       "name": "Stack",
       "summary": "Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.",
       "category": "layout",
@@ -813,7 +1382,7 @@
       "examples": [
         {
           "title": "Header row with an action",
-          "code": "<Stack direction=\"row\" justify=\"between\" align=\"center\">\n  <Text as=\"h2\" variant=\"title\">Your wardrobe</Text>\n  <Button variant=\"secondary\" size=\"sm\">Edit</Button>\n</Stack>"
+          "code": "<Stack direction=\"row\" justify=\"between\" align=\"center\">\n  <Text as=\"h2\" variant=\"title\">Your projects</Text>\n  <Button variant=\"secondary\" size=\"sm\">Edit</Button>\n</Stack>"
         }
       ],
       "related": [
@@ -889,6 +1458,202 @@
       ],
       "extends": [],
       "source": "packages/ui/src/components/Stack.tsx"
+    },
+    {
+      "name": "Switch",
+      "summary": "Turns one setting on or off, effective immediately.",
+      "category": "form",
+      "whenToUse": [
+        "Settings that apply as soon as they are flipped: notifications, dark mode."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use inside a form that needs a Save button.",
+          "instead": "Use Checkbox."
+        }
+      ],
+      "composition": [
+        "The label sits left and the switch right; stack several with a divided Stack."
+      ],
+      "a11y": [
+        "Exposed as role=\"switch\". Keep the label the same in both states."
+      ],
+      "examples": [
+        {
+          "title": "Setting",
+          "code": "<Switch label=\"Email notifications\" hint=\"Mentions and replies\" defaultChecked />"
+        }
+      ],
+      "related": [
+        "Checkbox"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is on when the switch is on. Must not change with the state."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Extra explanation under the label."
+        }
+      ],
+      "extends": [
+        "Omit<InputHTMLAttributes<HTMLInputElement>, \"style\" | \"type\" | \"size\" | \"role\">"
+      ],
+      "source": "packages/ui/src/components/Switch.tsx"
+    },
+    {
+      "name": "Table",
+      "summary": "Rows and columns of data that people compare or look up.",
+      "category": "display",
+      "whenToUse": [
+        "Data with the same fields in every row: invoices, members, results."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for page layout.",
+          "instead": "Use Grid or Stack."
+        },
+        {
+          "rule": "Do not use for a single column.",
+          "instead": "Use a divided Stack."
+        }
+      ],
+      "composition": [
+        "Put the identifying column first; it becomes the row header.",
+        "Use align: \"end\" for numbers. Cells take any content, such as a Badge or Link."
+      ],
+      "a11y": [
+        "`caption` is required and names the table.",
+        "Wide tables scroll inside their own focusable region."
+      ],
+      "examples": [
+        {
+          "title": "Invoices",
+          "code": "<Table caption=\"Invoices\" columns={[{ key: \"no\", header: \"Number\" }, { key: \"total\", header: \"Total\", align: \"end\" }]} rows={[{ id: \"1\", no: \"2026-014\", total: \"€120.00\" }]} />"
+        }
+      ],
+      "replacesElements": [
+        "table"
+      ],
+      "related": [
+        "Grid",
+        "Stack"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "caption",
+          "type": "string",
+          "required": true,
+          "description": "Describes the table. Always read by screen readers; shown above the table unless `hideCaption`."
+        },
+        {
+          "name": "hideCaption",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "columns",
+          "type": "{ key: string; header: string; align?: \"start\" | \"end\" }[]",
+          "required": true,
+          "description": "Columns in display order. `align: \"end\"` is for numbers. The first column names the row."
+        },
+        {
+          "name": "rows",
+          "type": "({ id: string } & Record<string, ReactNode>)[]",
+          "required": true,
+          "description": "One object per row, keyed by column `key`. `id` identifies the row."
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false,
+          "default": "\"Nothing here yet\"",
+          "description": "Shown in place of rows when there are none."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Table.tsx"
+    },
+    {
+      "name": "Tabs",
+      "summary": "Switches between views of the same subject without leaving the page.",
+      "category": "navigation",
+      "whenToUse": [
+        "2 to 6 parallel views that are not needed at the same time."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use to move between pages.",
+          "instead": "Use Link."
+        },
+        {
+          "rule": "Do not use for steps that must be done in order.",
+          "instead": "Show one step at a time with Progress."
+        }
+      ],
+      "composition": [
+        "Labels are one or two words. Put the content in `items[].content`."
+      ],
+      "a11y": [
+        "Arrow keys, Home and End move between tabs; Tab moves into the panel.",
+        "`label` names the set for screen readers."
+      ],
+      "examples": [
+        {
+          "title": "Project views",
+          "code": "<Tabs label=\"Project\" items={[{ id: \"overview\", label: \"Overview\", content: <Text>Summary</Text> }, { id: \"activity\", label: \"Activity\", content: <Text>History</Text> }]} />"
+        }
+      ],
+      "related": [
+        "Disclosure",
+        "Link"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the tab list."
+        },
+        {
+          "name": "items",
+          "type": "{ id: string; label: string; content: ReactNode }[]",
+          "required": true,
+          "description": "Tabs in display order. `id` must be unique within the set."
+        },
+        {
+          "name": "defaultTab",
+          "type": "string",
+          "required": false,
+          "description": "`id` of the tab open at first. Defaults to the first one."
+        },
+        {
+          "name": "onTabChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "extends": [],
+      "source": "packages/ui/src/components/Tabs.tsx"
     },
     {
       "name": "Text",
@@ -990,6 +1755,71 @@
         "Omit<HTMLAttributes<HTMLElement>, \"style\">"
       ],
       "source": "packages/ui/src/components/Text.tsx"
+    },
+    {
+      "name": "Textarea",
+      "summary": "Labelled multi-line text field with hint and error support.",
+      "category": "form",
+      "whenToUse": [
+        "Free text longer than a line: descriptions, comments, messages."
+      ],
+      "whenNotToUse": [
+        {
+          "rule": "Do not use for a single line of text.",
+          "instead": "Use Input."
+        }
+      ],
+      "composition": [
+        "Stack with other fields at gap={4}. Set `rows` to the length you expect."
+      ],
+      "a11y": [
+        "`label` is required.",
+        "Pass `error` for problems; it sets aria-invalid and aria-describedby."
+      ],
+      "examples": [
+        {
+          "title": "Message",
+          "code": "<Textarea label=\"Message\" rows={5} hint=\"We reply within one working day.\" />"
+        }
+      ],
+      "replacesElements": [
+        "textarea"
+      ],
+      "related": [
+        "Input"
+      ],
+      "importFrom": "@gija/ui",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label. Required: placeholders are not labels."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Helper text shown under the field."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message. Sets aria-invalid and replaces the hint."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "default": "4",
+          "description": "Visible lines before the field scrolls."
+        }
+      ],
+      "extends": [
+        "Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, \"style\" | \"cols\">"
+      ],
+      "source": "packages/ui/src/components/Textarea.tsx"
     }
   ],
   "tokens": [

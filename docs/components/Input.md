@@ -7,7 +7,7 @@ import { Input } from "@gija/ui";
 ```
 
 ## When to use
-- Collecting short text, numbers, emails or prices from a member.
+- Collecting short text, numbers, emails or prices.
 
 ## When not to use
 - Do not use raw <input> or <label> elements. **Instead:** Use Input; it wires label, hint and error to the control for screen readers.
@@ -34,7 +34,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "size">`.
 ## Examples
 ### Price field
 ```tsx
-<Input label="Price" type="number" inputMode="decimal" prefix="€" hint="Buyers see this price plus fees." />
+<Input label="Price" type="number" inputMode="decimal" prefix="€" hint="Including VAT." />
 ```
 
 ### With error
@@ -42,4 +42,4 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "size">`.
 <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error="Add a title of at least 5 characters" />
 ```
 
-Related: Button, Stack
+Related: Select, Textarea, Button, Stack

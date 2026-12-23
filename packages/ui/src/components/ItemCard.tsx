@@ -5,7 +5,7 @@ import { cx, formatPrice } from "../internal.ts";
 import { Badge } from "./Badge.tsx";
 
 export interface ItemCardProps {
-  /** Listing title, e.g. "Wool overshirt". Clamped to one line. */
+  /** Product title, e.g. "Wool overshirt". Clamped to one line. */
   title: string;
   /** Price in major units (24.5 = €24.50). */
   price: number;
@@ -17,7 +17,7 @@ export interface ItemCardProps {
   brand?: string;
   size?: string;
   condition?: string;
-  /** Listing status. Shows a strong label; sold items are dimmed and can't be favourited. */
+  /** Availability. Shows a strong label; sold items are dimmed and can't be favourited. */
   status?: "available" | "reserved" | "sold";
   /** Extra label over the image (e.g. "New"). Not for Sold/Reserved: use `status`. Hidden when a status label is shown. */
   badge?: ReactNode;

@@ -10,7 +10,7 @@ import { Figure } from "@gija/ui";
 - Images that belong to the content: screenshots, size charts, measurement guides.
 
 ## When not to use
-- Do not use Figure for listing photos in a grid. **Instead:** Use ItemCard; it crops, labels and links the photo.
+- Do not use Figure for product photos in a grid. **Instead:** Use ItemCard; it crops, labels and links the photo.
 
 ## Composition
 - Place it in a column Stack with the text it illustrates; it fills the width it is given.

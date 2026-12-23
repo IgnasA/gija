@@ -1,6 +1,6 @@
 # Card
 
-Bordered surface that groups related content (order summary, seller info, settings section).
+Bordered surface that groups related content (order summary, profile, settings section).
 
 ```tsx
 import { Card } from "@gija/ui";
@@ -10,7 +10,7 @@ import { Card } from "@gija/ui";
 - Grouping a block of related content that should read as one unit.
 
 ## When not to use
-- Do not build item/listing tiles from Card. **Instead:** Use ItemCard, which encodes the listing layout.
+- Do not build product tiles from Card. **Instead:** Use ItemCard, which encodes that layout.
 - Do not nest Cards inside Cards. **Instead:** Use a Stack with gap inside a single Card, or Card surface="subtle" for an inset.
 
 ## Composition

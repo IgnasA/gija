@@ -1,6 +1,6 @@
 # Gija design system
 
-> React component library for a second-hand marketplace. Build UI only from these components and tokens. Source hash 5061f9f1b545.
+> General-purpose React component library for product, content and commerce UI. Build UI only from these components and tokens. Source hash 22b6445d0c2a.
 
 ## Setup
 - import "@gija/tokens/tokens.css"; import "@gija/ui/styles.css"; once at the app root.
@@ -8,7 +8,7 @@
 
 ## Rules
 - Import every component from "@gija/ui". Do not use other UI libraries, Tailwind, CSS-in-JS or custom CSS files.
-- For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <label>, <dialog>, <h1>–<h6> or <p>: use Button, Input, Modal and Text.
+- For navigation use Link (pass your router's link as `as`). Never write raw <button>, <input>, <textarea>, <select>, <table>, <details>, <dialog>, <h1>–<h6> or <p>: use Button, the form components (Input, Textarea, Select, Checkbox, RadioGroup, Switch), Table, Disclosure, Modal and Text.
 - Never use inline `style` for spacing or colour. Spacing comes from Stack `gap`/`padding` and Card `padding`; colour comes from component props (`tone`, `variant`).
 - If you truly need a raw value, use a semantic CSS variable (var(--gija-color-…)); never hex/rgb literals and never var(--gija-palette-…) primitives.
 - Do not use internal `gija-*` class names; they are private to the component library.
@@ -16,25 +16,117 @@
 - Every image needs meaningful alt text; every form field needs a visible label.
 
 ## Components
-- [Badge](components/Badge.md): Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+- [Alert](components/Alert.md): Inline message about the state of the page or the result of an action.
+- [Avatar](components/Avatar.md): Round photo or initials for a person or organisation.
+- [Badge](components/Badge.md): Small non-interactive status label (Active, Draft, Overdue, Verified).
+- [Breadcrumbs](components/Breadcrumbs.md): Shows where the page sits in the hierarchy, with links back up.
 - [Button](components/Button.md): Triggers an action. Variants express emphasis: primary, secondary, ghost, critical, inline.
-- [Card](components/Card.md): Bordered surface that groups related content (order summary, seller info, settings section).
+- [Card](components/Card.md): Bordered surface that groups related content (order summary, profile, settings section).
+- [Checkbox](components/Checkbox.md): A single yes/no choice, or one of several independent choices, in a form.
+- [Disclosure](components/Disclosure.md): One line that expands to show more.
 - [Figure](components/Figure.md): A framed, full-width image such as a screenshot or size chart, with an optional caption.
-- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
+- [Grid](components/Grid.md): Two-dimensional grid of equal-width cells: cards, galleries, search results.
 - [Input](components/Input.md): Labelled single-line text field with hint, error and prefix support.
-- [ItemCard](components/ItemCard.md): Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
+- [ItemCard](components/ItemCard.md): Product tile for shops and marketplaces: photo, price, title, details, sold/reserved status and favourite toggle.
 - [Link](components/Link.md): Navigates to another page or site, inline in text or on its own.
 - [Modal](components/Modal.md): Blocking dialog for a short, focused task or confirmation (make an offer, confirm delete).
+- [Progress](components/Progress.md): Bar showing how far a task has got.
+- [RadioGroup](components/RadioGroup.md): Pick exactly one of a few visible options.
+- [Select](components/Select.md): Labelled native dropdown for choosing one option from a list.
 - [Stack](components/Stack.md): Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
+- [Switch](components/Switch.md): Turns one setting on or off, effective immediately.
+- [Table](components/Table.md): Rows and columns of data that people compare or look up.
+- [Tabs](components/Tabs.md): Switches between views of the same subject without leaving the page.
 - [Text](components/Text.md): All typography: headings, body copy, captions and metadata, with semantic tone colours.
+- [Textarea](components/Textarea.md): Labelled multi-line text field with hint and error support.
 
 ## Tokens
 - [Semantic tokens](tokens.md): colour, space, radius, font and shadow CSS variables.
 
 
+# Alert
+
+Inline message about the state of the page or the result of an action.
+
+```tsx
+import { Alert } from "@gija/ui";
+```
+
+## When to use
+- Confirming a result, warning about a consequence, or explaining a failure next to where it matters.
+
+## When not to use
+- Do not use for one invalid field. **Instead:** Use the field's `error`.
+- Do not use to ask for a decision. **Instead:** Use Modal.
+- Do not use for a one-word status. **Instead:** Use Badge.
+
+## Composition
+- Put it above the content it is about. At most one `action`.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `tone` | `"neutral" \| "success" \| "warning" \| "critical"` | no | `"neutral"` | Meaning, which drives colour. |
+| `title` | `string` | yes |  | Short statement of what happened. |
+| `children` | `ReactNode` | no |  | What it means or what to do next. |
+| `action` | `ReactNode` | no |  | One action, usually a small Button or a Link. |
+| `live` | `boolean` | no | `false` | Announce to screen readers. Set it when the alert appears after an action, not when it is there on load. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Set `live` when it appears after a user action so it is announced; critical alerts interrupt, others wait.
+- The title carries the meaning; colour only supports it.
+
+## Examples
+### Payment failed
+```tsx
+<Alert tone="critical" title="Payment failed" live action={<Button size="sm" variant="secondary">Try again</Button>}>Your card was declined.</Alert>
+```
+
+Related: Badge, Modal
+
+
+# Avatar
+
+Round photo or initials for a person or organisation.
+
+```tsx
+import { Avatar } from "@gija/ui";
+```
+
+## When to use
+- Next to a name, in comments and member lists.
+
+## When not to use
+- Do not use for product photos. **Instead:** Use ItemCard or Figure.
+
+## Composition
+- Put it in a row Stack with the name, align="center", and set `decorative`.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `name` | `string` | yes |  | Person or organisation. Used for the initials and as the accessible name. |
+| `src` | `string` | no |  | Photo or logo. Initials are shown without one. |
+| `size` | `"sm" \| "md" \| "lg"` | no | `"md"` |  |
+| `decorative` | `boolean` | no | `false` | Hide from screen readers when the name is already written next to it. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Uses `name` as its text alternative; set `decorative` when the name is visible beside it.
+
+## Examples
+### With a name
+```tsx
+<Stack direction="row" gap={2} align="center"><Avatar name="Ona Petraitė" decorative /><Text>Ona Petraitė</Text></Stack>
+```
+
+Related: Stack, Text
+
+
 # Badge
 
-Small non-interactive status label (Sold, Reserved, New with tags, Verified).
+Small non-interactive status label (Active, Draft, Overdue, Verified).
 
 ```tsx
 import { Badge } from "@gija/ui";
@@ -48,7 +140,7 @@ import { Badge } from "@gija/ui";
 - Do not use a badge for long text. **Instead:** Use Text variant="caption".
 
 ## Composition
-- Sold/Reserved on listings: use ItemCard `status`, not a Badge.
+- Sold/Reserved on products: use ItemCard `status`, not a Badge.
 - Use emphasis="strong" only for states that must be seen at a glance; one strong badge per item at most.
 
 ## Props
@@ -74,6 +166,43 @@ import { Badge } from "@gija/ui";
 ```
 
 Related: ItemCard
+
+
+# Breadcrumbs
+
+Shows where the page sits in the hierarchy, with links back up.
+
+```tsx
+import { Breadcrumbs } from "@gija/ui";
+```
+
+## When to use
+- Pages two or more levels deep.
+
+## When not to use
+- Do not use on top-level pages or for step-by-step flows. **Instead:** Leave it out; use Progress for flows.
+
+## Composition
+- Place above the page heading. With a router pass `linkAs`.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `items` | `{ label: string; href?: string }[]` | yes |  | Path from the top level to the current page. The last entry is the current page and is not a link. |
+| `linkAs` | `ElementType` | no |  | Router link component, e.g. Next.js `Link`. |
+| `label` | `string` | no | `"Breadcrumb"` | Accessible name of the navigation. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- A labelled nav; the last item is marked as the current page.
+
+## Examples
+### Settings page
+```tsx
+<Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Settings", href: "/settings" }, { label: "Billing" }]} />
+```
+
+Related: Link
 
 
 # Button
@@ -135,7 +264,7 @@ Related: Link, Modal, Stack
 
 # Card
 
-Bordered surface that groups related content (order summary, seller info, settings section).
+Bordered surface that groups related content (order summary, profile, settings section).
 
 ```tsx
 import { Card } from "@gija/ui";
@@ -145,7 +274,7 @@ import { Card } from "@gija/ui";
 - Grouping a block of related content that should read as one unit.
 
 ## When not to use
-- Do not build item/listing tiles from Card. **Instead:** Use ItemCard, which encodes the listing layout.
+- Do not build product tiles from Card. **Instead:** Use ItemCard, which encodes that layout.
 - Do not nest Cards inside Cards. **Instead:** Use a Stack with gap inside a single Card, or Card surface="subtle" for an inset.
 
 ## Composition
@@ -182,6 +311,84 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 Related: Stack, ItemCard
 
 
+# Checkbox
+
+A single yes/no choice, or one of several independent choices, in a form.
+
+```tsx
+import { Checkbox } from "@gija/ui";
+```
+
+## When to use
+- Agreeing to something, or picking any number of options, saved when the form is submitted.
+
+## When not to use
+- Do not use for a setting that applies at once. **Instead:** Use Switch.
+- Do not use when only one of several can be chosen. **Instead:** Use RadioGroup.
+
+## Composition
+- Stack related checkboxes at gap={2} under a Text heading.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Visible label, clickable. |
+| `hint` | `string` | no |  | Extra explanation under the label. |
+| `error` | `string` | no |  | Error message. Sets aria-invalid and replaces the hint. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "type" | "size">`.
+
+## Accessibility
+- The label states what is true when ticked.
+
+## Examples
+### Consent
+```tsx
+<Checkbox label="Email me product updates" hint="At most once a month." />
+```
+
+Related: Switch, RadioGroup
+
+
+# Disclosure
+
+One line that expands to show more.
+
+```tsx
+import { Disclosure } from "@gija/ui";
+```
+
+## When to use
+- Secondary detail most people skip: FAQs, advanced options.
+
+## When not to use
+- Do not hide anything needed to finish the task. **Instead:** Show it.
+- Do not use to switch between equal views. **Instead:** Use Tabs.
+
+## Composition
+- Stack several for an FAQ; give them the same `name` to keep only one open.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `summary` | `string` | yes |  | Always-visible line that opens and closes the content. |
+| `defaultOpen` | `boolean` | no | `false` | Start open. |
+| `name` | `string` | no |  | Give several the same name to allow only one open at a time. |
+| `children` | `ReactNode` | yes |  |  |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Built on details/summary, so keyboard use and find-in-page work.
+
+## Examples
+### FAQ entry
+```tsx
+<Disclosure summary="Can I change plans later?"><Text>Yes, at any time.</Text></Disclosure>
+```
+
+Related: Tabs
+
+
 # Figure
 
 A framed, full-width image such as a screenshot or size chart, with an optional caption.
@@ -194,7 +401,7 @@ import { Figure } from "@gija/ui";
 - Images that belong to the content: screenshots, size charts, measurement guides.
 
 ## When not to use
-- Do not use Figure for listing photos in a grid. **Instead:** Use ItemCard; it crops, labels and links the photo.
+- Do not use Figure for product photos in a grid. **Instead:** Use ItemCard; it crops, labels and links the photo.
 
 ## Composition
 - Place it in a column Stack with the text it illustrates; it fills the width it is given.
@@ -224,7 +431,7 @@ Related: ItemCard, Stack
 
 # Grid
 
-Two-dimensional grid of equal-width cells: listing feeds, wardrobes, search results.
+Two-dimensional grid of equal-width cells: cards, galleries, search results.
 
 ```tsx
 import { Grid } from "@gija/ui";
@@ -256,7 +463,7 @@ import { Grid } from "@gija/ui";
 - When the items are semantically a list, use as="ul" and wrap each child in <li>.
 
 ## Examples
-### Wardrobe of six listings
+### Six product tiles
 ```tsx
 <Grid columns={3} gap={4}>
   {items.map((item) => (
@@ -277,7 +484,7 @@ import { Input } from "@gija/ui";
 ```
 
 ## When to use
-- Collecting short text, numbers, emails or prices from a member.
+- Collecting short text, numbers, emails or prices.
 
 ## When not to use
 - Do not use raw <input> or <label> elements. **Instead:** Use Input; it wires label, hint and error to the control for screen readers.
@@ -304,7 +511,7 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "size">`.
 ## Examples
 ### Price field
 ```tsx
-<Input label="Price" type="number" inputMode="decimal" prefix="€" hint="Buyers see this price plus fees." />
+<Input label="Price" type="number" inputMode="decimal" prefix="€" hint="Including VAT." />
 ```
 
 ### With error
@@ -312,22 +519,22 @@ Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "size">`.
 <Input label="Title" value={title} onChange={(e) => setTitle(e.target.value)} error="Add a title of at least 5 characters" />
 ```
 
-Related: Button, Stack
+Related: Select, Textarea, Button, Stack
 
 
 # ItemCard
 
-Marketplace listing tile: photo, price, title, brand/size/condition, sold/reserved status and favourite toggle.
+Product tile for shops and marketplaces: photo, price, title, details, sold/reserved status and favourite toggle.
 
 ```tsx
 import { ItemCard } from "@gija/ui";
 ```
 
 ## When to use
-- Anywhere a listing is shown in a feed, search results, a seller's wardrobe or 'similar items'.
+- Anywhere a product is shown in a feed, search results, a shop page or 'similar items'.
 
 ## When not to use
-- Do not rebuild a listing tile from Card, img and Text. **Instead:** Use ItemCard; price formatting, clamping and the favourite button's a11y are built in.
+- Do not rebuild a product tile from Card, img and Text. **Instead:** Use ItemCard; price formatting, clamping and the favourite button's a11y are built in.
 - Do not format prices yourself. **Instead:** Pass `price` as a number and `currency`; ItemCard formats it.
 - Do not pass Sold or Reserved through `badge`. **Instead:** Use `status="sold"` or `status="reserved"`; it adds a strong label, dims sold items and removes their favourite button.
 - Do not use for an order line in checkout. **Instead:** Use Card + Stack + Text.
@@ -340,7 +547,7 @@ import { ItemCard } from "@gija/ui";
 ## Props
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `title` | `string` | yes |  | Listing title, e.g. "Wool overshirt". Clamped to one line. |
+| `title` | `string` | yes |  | Product title, e.g. "Wool overshirt". Clamped to one line. |
 | `price` | `number` | yes |  | Price in major units (24.5 = €24.50). |
 | `currency` | `string` | no | `"EUR"` | ISO 4217 currency code. |
 | `imageSrc` | `string` | yes |  |  |
@@ -348,7 +555,7 @@ import { ItemCard } from "@gija/ui";
 | `brand` | `string` | no |  |  |
 | `size` | `string` | no |  |  |
 | `condition` | `string` | no |  |  |
-| `status` | `"available" \| "reserved" \| "sold"` | no | `"available"` | Listing status. Shows a strong label; sold items are dimmed and can't be favourited. |
+| `status` | `"available" \| "reserved" \| "sold"` | no | `"available"` | Availability. Shows a strong label; sold items are dimmed and can't be favourited. |
 | `badge` | `ReactNode` | no |  | Extra label over the image (e.g. "New"). Not for Sold/Reserved: use `status`. Hidden when a status label is shown. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | no | `3` | Heading level of the title: one below the section heading the card sits under. |
 | `href` | `string` | no |  | Link to the item page. The whole card becomes clickable. |
@@ -357,15 +564,15 @@ import { ItemCard } from "@gija/ui";
 | `className` | `string` | no |  |  |
 
 ## Accessibility
-- imageAlt is required; describe the garment.
+- imageAlt is required; describe the item.
 - Heading levels must not skip: match `headingLevel` to the page outline.
 - The favourite button gets an aria-label and aria-pressed automatically.
 
 ## Examples
-### Wardrobe grid under a page heading
+### Product grid under a page heading
 ```tsx
 <Stack gap={6}>
-  <Text as="h1" variant="heading">Anna's wardrobe</Text>
+  <Text as="h1" variant="heading">New in</Text>
   <Grid columns={3}>
     <ItemCard
       title="Wool overshirt"
@@ -490,6 +697,132 @@ import { Modal } from "@gija/ui";
 Related: Button, Input
 
 
+# Progress
+
+Bar showing how far a task has got.
+
+```tsx
+import { Progress } from "@gija/ui";
+```
+
+## When to use
+- Uploads, imports and multi-step setup.
+
+## When not to use
+- Do not use for a button that is waiting. **Instead:** Use Button `loading`.
+
+## Composition
+- Leave out `value` only when the amount cannot be known.
+- Use `valueLabel` for countable things: "3 of 8 files".
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | What is progressing. |
+| `value` | `number` | no |  | Amount done, from 0 to `max`. Omit when the amount is unknown. |
+| `max` | `number` | no | `100` |  |
+| `valueLabel` | `string` | no |  | Text for the current amount, e.g. "3 of 8 files". Defaults to a percentage. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Exposed as role="progressbar" named by `label`.
+
+## Examples
+### Upload
+```tsx
+<Progress label="Uploading photos" value={3} max={8} valueLabel="3 of 8 files" />
+```
+
+Related: Button
+
+
+# RadioGroup
+
+Pick exactly one of a few visible options.
+
+```tsx
+import { RadioGroup } from "@gija/ui";
+```
+
+## When to use
+- 2 to 5 options worth comparing side by side: plan, delivery method, visibility.
+
+## When not to use
+- Do not use for long lists. **Instead:** Use Select.
+- Do not use for a yes/no answer. **Instead:** Use Checkbox.
+
+## Composition
+- Give a sensible `defaultValue` when there is one.
+- `onValueChange` receives the value, not the event.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Question or name of the group, shown above the choices. |
+| `options` | `{ value: string; label: string; hint?: string; disabled?: boolean }[]` | yes |  | Choices, in display order. |
+| `name` | `string` | no |  | Form field name. Generated when omitted. |
+| `value` | `string` | no |  | Selected value (controlled). |
+| `defaultValue` | `string` | no |  | Initially selected value (uncontrolled). |
+| `onValueChange` | `(value: string) => void` | no |  |  |
+| `error` | `string` | no |  | Error message for the whole group. |
+| `required` | `boolean` | no |  |  |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Rendered as a fieldset with the label as its legend; arrow keys move between options.
+
+## Examples
+### Visibility
+```tsx
+<RadioGroup label="Who can see this?" defaultValue="team" options={[{ value: "team", label: "My team" }, { value: "all", label: "Everyone", hint: "Including guests" }]} />
+```
+
+Related: Select, Checkbox
+
+
+# Select
+
+Labelled native dropdown for choosing one option from a list.
+
+```tsx
+import { Select } from "@gija/ui";
+```
+
+## When to use
+- Choosing one of about 6 or more known options: country, category, time zone.
+
+## When not to use
+- Do not use for 5 options or fewer when there is room. **Instead:** Use RadioGroup, which shows every choice.
+- Do not use for on/off settings. **Instead:** Use Switch or Checkbox.
+
+## Composition
+- Pass choices through `options`; it takes no children.
+- Use `placeholder` instead of a fake first option.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Visible label. |
+| `options` | `{ value: string; label: string; disabled?: boolean }[]` | yes |  | Choices, in display order. |
+| `placeholder` | `string` | no |  | Unselectable first entry shown until a choice is made, e.g. "Choose a country". |
+| `hint` | `string` | no |  | Helper text shown under the field. |
+| `error` | `string` | no |  | Error message. Sets aria-invalid and replaces the hint. |
+
+Also accepts: `Omit<SelectHTMLAttributes<HTMLSelectElement>, "style" | "size" | "multiple" | "children">`.
+
+## Accessibility
+- Uses the native control, so keyboard and mobile pickers work.
+- `label` is required.
+
+## Examples
+### With a placeholder
+```tsx
+<Select label="Country" placeholder="Choose a country" options={[{ value: "lt", label: "Lithuania" }, { value: "lv", label: "Latvia" }]} />
+```
+
+Related: RadioGroup, Input
+
+
 # Stack
 
 Flexbox layout primitive: arranges children in a row or column with token-based gap and padding.
@@ -534,12 +867,131 @@ import { Stack } from "@gija/ui";
 ### Header row with an action
 ```tsx
 <Stack direction="row" justify="between" align="center">
-  <Text as="h2" variant="title">Your wardrobe</Text>
+  <Text as="h2" variant="title">Your projects</Text>
   <Button variant="secondary" size="sm">Edit</Button>
 </Stack>
 ```
 
 Related: Card, Text
+
+
+# Switch
+
+Turns one setting on or off, effective immediately.
+
+```tsx
+import { Switch } from "@gija/ui";
+```
+
+## When to use
+- Settings that apply as soon as they are flipped: notifications, dark mode.
+
+## When not to use
+- Do not use inside a form that needs a Save button. **Instead:** Use Checkbox.
+
+## Composition
+- The label sits left and the switch right; stack several with a divided Stack.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | What is on when the switch is on. Must not change with the state. |
+| `hint` | `string` | no |  | Extra explanation under the label. |
+
+Also accepts: `Omit<InputHTMLAttributes<HTMLInputElement>, "style" | "type" | "size" | "role">`.
+
+## Accessibility
+- Exposed as role="switch". Keep the label the same in both states.
+
+## Examples
+### Setting
+```tsx
+<Switch label="Email notifications" hint="Mentions and replies" defaultChecked />
+```
+
+Related: Checkbox
+
+
+# Table
+
+Rows and columns of data that people compare or look up.
+
+```tsx
+import { Table } from "@gija/ui";
+```
+
+## When to use
+- Data with the same fields in every row: invoices, members, results.
+
+## When not to use
+- Do not use for page layout. **Instead:** Use Grid or Stack.
+- Do not use for a single column. **Instead:** Use a divided Stack.
+
+## Composition
+- Put the identifying column first; it becomes the row header.
+- Use align: "end" for numbers. Cells take any content, such as a Badge or Link.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `caption` | `string` | yes |  | Describes the table. Always read by screen readers; shown above the table unless `hideCaption`. |
+| `hideCaption` | `boolean` | no | `false` |  |
+| `columns` | `{ key: string; header: string; align?: "start" \| "end" }[]` | yes |  | Columns in display order. `align: "end"` is for numbers. The first column names the row. |
+| `rows` | `({ id: string } & Record<string, ReactNode>)[]` | yes |  | One object per row, keyed by column `key`. `id` identifies the row. |
+| `empty` | `ReactNode` | no | `"Nothing here yet"` | Shown in place of rows when there are none. |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- `caption` is required and names the table.
+- Wide tables scroll inside their own focusable region.
+
+## Examples
+### Invoices
+```tsx
+<Table caption="Invoices" columns={[{ key: "no", header: "Number" }, { key: "total", header: "Total", align: "end" }]} rows={[{ id: "1", no: "2026-014", total: "€120.00" }]} />
+```
+
+Related: Grid, Stack
+
+
+# Tabs
+
+Switches between views of the same subject without leaving the page.
+
+```tsx
+import { Tabs } from "@gija/ui";
+```
+
+## When to use
+- 2 to 6 parallel views that are not needed at the same time.
+
+## When not to use
+- Do not use to move between pages. **Instead:** Use Link.
+- Do not use for steps that must be done in order. **Instead:** Show one step at a time with Progress.
+
+## Composition
+- Labels are one or two words. Put the content in `items[].content`.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Accessible name of the tab list. |
+| `items` | `{ id: string; label: string; content: ReactNode }[]` | yes |  | Tabs in display order. `id` must be unique within the set. |
+| `defaultTab` | `string` | no |  | `id` of the tab open at first. Defaults to the first one. |
+| `onTabChange` | `(id: string) => void` | no |  |  |
+| `className` | `string` | no |  |  |
+
+## Accessibility
+- Arrow keys, Home and End move between tabs; Tab moves into the panel.
+- `label` names the set for screen readers.
+
+## Examples
+### Project views
+```tsx
+<Tabs label="Project" items={[{ id: "overview", label: "Overview", content: <Text>Summary</Text> }, { id: "activity", label: "Activity", content: <Text>History</Text> }]} />
+```
+
+Related: Disclosure, Link
 
 
 # Text
@@ -592,6 +1044,46 @@ Also accepts: `Omit<HTMLAttributes<HTMLElement>, "style">`.
 ```
 
 Related: Link, Stack
+
+
+# Textarea
+
+Labelled multi-line text field with hint and error support.
+
+```tsx
+import { Textarea } from "@gija/ui";
+```
+
+## When to use
+- Free text longer than a line: descriptions, comments, messages.
+
+## When not to use
+- Do not use for a single line of text. **Instead:** Use Input.
+
+## Composition
+- Stack with other fields at gap={4}. Set `rows` to the length you expect.
+
+## Props
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `string` | yes |  | Visible label. Required: placeholders are not labels. |
+| `hint` | `string` | no |  | Helper text shown under the field. |
+| `error` | `string` | no |  | Error message. Sets aria-invalid and replaces the hint. |
+| `rows` | `number` | no | `4` | Visible lines before the field scrolls. |
+
+Also accepts: `Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "style" | "cols">`.
+
+## Accessibility
+- `label` is required.
+- Pass `error` for problems; it sets aria-invalid and aria-describedby.
+
+## Examples
+### Message
+```tsx
+<Textarea label="Message" rows={5} hint="We reply within one working day." />
+```
+
+Related: Input
 
 
 # Tokens

@@ -7,7 +7,7 @@ export interface ComponentMeta {
   name: string;
   /** One sentence. Shown in list_components; write it for an agent choosing between components. */
   summary: string;
-  category: "layout" | "typography" | "action" | "form" | "display" | "overlay" | "marketplace";
+  category: "layout" | "typography" | "action" | "form" | "navigation" | "feedback" | "display" | "overlay" | "commerce";
   whenToUse: string[];
   /** Each rule should say what to use instead — agents follow redirects better than prohibitions. */
   whenNotToUse: { rule: string; instead?: string }[];
